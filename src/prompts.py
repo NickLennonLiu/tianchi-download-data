@@ -4,7 +4,7 @@ tool_parameters = """## Tool Parameters:
 
 - **Project Name**: proj-xtrace-c51f21cfdc1332238f714864c014a1b-cn-qingdao
 - **Region**: cn-qingdao
-- **Workspace**: quanxi-tianchi-test
+- **Workspace**: tianchi-2025
 """
 
 agent_rules = """## CORE DIAGNOSTIC RULES:

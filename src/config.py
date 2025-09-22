@@ -22,24 +22,29 @@ model = ChatOpenAI(
 
 client = MultiServerMCPClient(
     {
-        "alibaba_cloud_observability": {
-            "transport": "stdio",
-            "command": "uvx",
-            "args": [
-                "--from",
-                "mcp-server-aliyun-observability==1.0.0a2",
-                "mcp-server-aliyun-observability",
-                "--transport",
-                "stdio",
-            ],
-            "env": {
-                "ALIBABA_CLOUD_ACCESS_KEY_ID": os.getenv("ALIBABA_CLOUD_ACCESS_KEY_ID"),
-                "ALIBABA_CLOUD_ACCESS_KEY_SECRET": os.getenv(
-                    "ALIBABA_CLOUD_ACCESS_KEY_SECRET"
-                ),
-                "ALIBABA_CLOUD_ROLE_ARN": os.getenv("ALIBABA_CLOUD_ROLE_ARN",
-                                                    "acs:ram::1672753017899339:role/tianchi-user-a"),
-            },
-        },
+        # "alibaba_cloud_observability": {
+        #     "transport": "stdio",
+        #     "command": "uvx",
+        #     "args": [
+        #         "--from",
+        #         "mcp-server-aliyun-observability==1.0.0a2",
+        #         "mcp-server-aliyun-observability",
+        #         "--transport",
+        #         "stdio",
+        #     ],
+        #     "env": {
+        #         "ALIBABA_CLOUD_ACCESS_KEY_ID": os.getenv("ALIBABA_CLOUD_ACCESS_KEY_ID"),
+        #         "ALIBABA_CLOUD_ACCESS_KEY_SECRET": os.getenv(
+        #             "ALIBABA_CLOUD_ACCESS_KEY_SECRET"
+        #         ),
+        #         "ALIBABA_CLOUD_ROLE_ARN": os.getenv("ALIBABA_CLOUD_ROLE_ARN",
+        #                                             "acs:ram::1672753017899339:role/tianchi-user-a"),
+        #     },
+        # },
+        "dora": {
+            "transport": "streamable_http",
+            "url": "http://8.153.195.170:8080/mcp",
+            "headers": {"X-User-ID": "1819385687343877"},
+        }
     }
 )
