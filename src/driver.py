@@ -37,7 +37,6 @@ async def solve(
                 "problem_id": problem_data.problem_id,
                 "root_causes": result.root_causes,
                 "evidence_chain": result.evidence_chain,
-                "evidence_explanation": result.evidence_explanation,
             }
 
             with open(submission_file, "a") as f_sub:

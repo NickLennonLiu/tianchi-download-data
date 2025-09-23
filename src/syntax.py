@@ -1,9 +1,32 @@
 #!/usr/bin/env python
 
-import json
-import re
 from pydantic import BaseModel, Field, AfterValidator
-from typing import List, Dict, Any, Tuple, Annotated
+from typing import List, Dict, Any, Annotated
+
+
+class Action(BaseModel):
+    tool_name: str = Field(description="Name of the tool that was called")
+    tool_args: Dict[str, Any] = Field(description="Arguments passed to the tool")
+    result_summary: str = Field(description="Summary of the tool's result")
+
+
+class EvidenceChain(BaseModel):
+    motivation: List[str] = Field(
+        default_factory=list,
+        description="List of questions the agent wants to address and investigate"
+    )
+    actions: List[Action] = Field(
+        default_factory=list,
+        description="List of actions taken during the analysis"
+    )
+    observations: List[str] = Field(
+        default_factory=list,
+        description="List of strings describing observations made during analysis"
+    )
+    decision: List[str] = Field(
+        default_factory=list,
+        description="List of decisions made - either the next investigation step or that the root cause has been located"
+    )
 
 
 class ProblemData(BaseModel):
@@ -42,28 +65,9 @@ def create_analysis_class(candidate_root_causes: List[str]) -> type[BaseModel]:
             - Provide factual data that supports or refutes the candidate root causes
             """
         )
-        evidence_chain: List[Dict[str, Any]] = Field(
-            default_factory=list,
-            description="""The evidence chain from the analysis. Each step should include:
-            - step_name: Analysis step name
-            - tool_calls: [{"tool_name": "tool", "key_findings": "findings"}]
-            - observations: {
-                "metrics_found": "baseline_avg vs incident_avg, percentage_change, significance",
-                "relative_analysis": "MANDATORY: Calculate percentage changes for all metrics"
-              }
-            - hypotheses: {"supported": "evidence", "refuted": "evidence"}"""
-        )
-        evidence_explanation: Dict[str, Any] = Field(
-            default_factory=dict,
-            description="""The evidence explanation from the analysis with detailed evaluation:
-            - causal_analysis: {"symptom_vs_root_cause": "Distinguish symptoms from root causes based on evidence"}
-            - hypothesis_evaluation: {
-                "candidates_considered": "All candidates investigated",
-                "evidence_for": "Supporting evidence with specific metric values and percentage changes", 
-                "evidence_against": "Ruling out evidence - resource candidates need actual metrics",
-                "resource_investigation_status": "Confirm ALL .cpu/.memory/.networkLatency investigated with metrics",
-                "baseline_comparison": "MANDATORY: baseline_avg, incident_avg, percentage_change, significance_level"
-              }"""
+        evidence_chain: EvidenceChain = Field(
+            default_factory=EvidenceChain,
+            description="The evidence chain from the analysis structured as motivation, actions, observations, and decisions"
         )
 
     return Analysis

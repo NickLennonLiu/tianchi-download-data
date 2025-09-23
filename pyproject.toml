@@ -3,7 +3,7 @@ name = "agent-example"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11, <3.13"
 dependencies = [
     "aliyun-bootstrap>=1.0.4",
     "langchain-mcp-adapters>=0.1.9",
