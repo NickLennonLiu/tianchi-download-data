@@ -33,6 +33,15 @@ def create_analysis_class(candidate_root_causes: List[str]) -> type[BaseModel]:
         root_causes: Annotated[List[str], AfterValidator(validate_root_causes)] = Field(
             description=f"The root causes of the issue. Must be a non-empty subset of the candidate root causes: {candidate_root_causes}."
         )
+        evidences: List[str] = Field(
+            default_factory=list,
+            description="""Natural language descriptions of evidence collected during analysis. Each evidence should be:
+            - A clear, factual statement about observed anomalies, metrics, or system behavior
+            - Include specific values, timestamps, and percentage changes when available
+            - Focus on concrete observations rather than interpretations
+            - Provide factual data that supports or refutes the candidate root causes
+            """
+        )
         evidence_chain: List[Dict[str, Any]] = Field(
             default_factory=list,
             description="""The evidence chain from the analysis. Each step should include:

@@ -6,6 +6,7 @@ import os
 import random
 import sys
 import threading
+import traceback
 from typing import Any, AsyncGenerator, Dict, List
 
 from langchain.output_parsers.retry import NAIVE_RETRY_WITH_ERROR_PROMPT
@@ -117,7 +118,7 @@ async def create_agent(
                         ),
                     )
                     messages: List[BaseMessage] = result["messages"]
-                    for i, message in messages:
+                    for i, message in enumerate(messages):
                         logger.debug(
                             f"Message #{i} / {len(messages)}:\n{message.pretty_repr()}")
                     completion = extract_final_ai_message(result)
@@ -182,7 +183,8 @@ async def compute(
         return analysis
 
     except Exception as e:
-        logger.error(f"Analysis failed: {e}")
+        logger.error(f"Analysis failed: {str(e)}")
+        logger.error(f"Traceback: {traceback.format_exc()}")
         from src.syntax import create_analysis_class
         Analysis = create_analysis_class(candidate_root_causes)
         return Analysis(root_causes=random.choices(candidate_root_causes))

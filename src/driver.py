@@ -30,6 +30,7 @@ async def solve(
             submission_data = {
                 "problem_id": problem_data.problem_id,
                 "root_causes": result.root_causes,
+                "evidences": result.evidences,
             }
 
             analysis_data = {
