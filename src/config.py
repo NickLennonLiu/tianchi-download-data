@@ -2,6 +2,7 @@
 
 import os
 import logging
+from langchain_core.rate_limiters import InMemoryRateLimiter
 from langchain_openai import ChatOpenAI
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from opentelemetry import trace
@@ -18,6 +19,7 @@ model = ChatOpenAI(
         "OPENAI_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"
     ),
     extra_body={"max_input_tokens": 997952},
+    max_retries=10,
 )
 
 client = MultiServerMCPClient(
