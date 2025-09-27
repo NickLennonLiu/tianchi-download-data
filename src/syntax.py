@@ -1,7 +1,13 @@
 #!/usr/bin/env python
 
-from pydantic import BaseModel, Field, AfterValidator
-from typing import List, Dict, Any, Annotated
+from pydantic import BaseModel, Field, validator
+import warnings
+import os
+
+# 设置Pydantic验证器重用
+os.environ['PYDANTIC_ALLOW_REUSE'] = 'True'
+warnings.filterwarnings("ignore", message="duplicate validator function")
+from typing import List, Dict, Any, Type
 
 
 class Action(BaseModel):
@@ -36,26 +42,27 @@ class ProblemData(BaseModel):
         description="List of potential root causes to investigate")
 
 
-def create_analysis_class(candidate_root_causes: List[str]) -> type[BaseModel]:
-
-    def validate_root_causes(v: List[str]) -> List[str]:
-        if not v or len(v) == 0:
-            raise ValueError("root_causes must not be empty")
-
-        invalid_causes = [
-            cause for cause in v if cause not in candidate_root_causes]
-        if invalid_causes:
-            raise ValueError(
-                f"root_causes contains invalid entries not in candidate_root_causes: {invalid_causes}. "
-                f"Valid candidates are: {candidate_root_causes}"
-            )
-
-        return v
+def create_analysis_class(candidate_root_causes: List[str]) -> Type[BaseModel]:
 
     class Analysis(BaseModel):
-        root_causes: Annotated[List[str], AfterValidator(validate_root_causes)] = Field(
+        root_causes: List[str] = Field(
             description=f"The root causes of the issue. Must be a non-empty subset of the candidate root causes: {candidate_root_causes}."
         )
+        
+        @validator('root_causes')
+        def validate_root_causes(cls, v):
+            if not v or len(v) == 0:
+                raise ValueError("root_causes must not be empty")
+
+            invalid_causes = [
+                cause for cause in v if cause not in candidate_root_causes]
+            if invalid_causes:
+                raise ValueError(
+                    f"root_causes contains invalid entries not in candidate_root_causes: {invalid_causes}. "
+                    f"Valid candidates are: {candidate_root_causes}"
+                )
+
+            return v
         evidences: List[str] = Field(
             default_factory=list,
             description="""Natural language descriptions of evidence collected during analysis. Each evidence should be:

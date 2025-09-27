@@ -1,0 +1,24 @@
+{
+  "baseline_metrics": {
+    "success_rate": 0.1,
+    "avg_response_time": 13.43,
+    "connection_stability": 0.0,
+    "data_quality_score": 0.0
+  },
+  "test_history": [
+    {
+      "timestamp": "2025-09-26T10:21:01.853409",
+      "success_rate": 1.0,
+      "connection_stability": 0.0,
+      "data_quality_score": 0.0,
+      "avg_response_time": 0.0
+    },
+    {
+      "timestamp": "2025-09-26T10:42:38.959130",
+      "success_rate": 0.9993636107444763,
+      "connection_stability": 1.0,
+      "data_quality_score": 0.49610932064056396,
+      "avg_response_time": 0.06363892555236816
+    }
+  ]
+}

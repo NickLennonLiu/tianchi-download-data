@@ -103,6 +103,7 @@ async def solve_plan_execute(
                 problem_data.candidate_root_causes,
                 input_description=f"Investigate system failure during {problem_data.time_range}. "
                 f"Analyze candidate root causes: {problem_data.candidate_root_causes}",
+                problem_id=problem_data.problem_id,
             )
 
             # Now we get a structured analysis object just like the regular compute function

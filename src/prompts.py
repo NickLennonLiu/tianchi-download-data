@@ -4,7 +4,7 @@ tool_parameters = """## Tool Parameters:
 
 - **Project Name**: proj-xtrace-c51f21cfdc1332238f714864c014a1b-cn-qingdao
 - **Region**: cn-qingdao
-- **Workspace**: tianchi-2025
+- **Workspace**: quanxi-tianchi-test
 """
 
 agent_rules = """## CORE DIAGNOSTIC RULES:
@@ -17,9 +17,10 @@ agent_rules = """## CORE DIAGNOSTIC RULES:
 3. **SYMPTOM ≠ ROOT CAUSE**: Connection errors/timeouts = SYMPTOMS. Resource exhaustion = ROOT CAUSE
 4. **FORBIDDEN ABSOLUTE METRICS**: NEVER use absolute values. ALWAYS calculate percentage change: ((incident_avg - baseline_avg) / baseline_avg) * 100
 5. **RELATIVE THRESHOLDS**: >200% = significant, >500% = severe, >1000% = critical
-6. **BASELINE MANDATORY**: Compare incident vs baseline period (1-2h before incident)
+6. **BASELINE MANDATORY**: Compare incident vs baseline period (strictly no more than 10 minutes before incident)
 7. **CPU PATTERN**: CPU "drops" during outages = EFFECT of exhaustion, not evidence against it
 8. **INVESTIGATE ALL**: Finding obvious symptoms ≠ skip other candidates
+9. **HONEST AT ALL COST**: BE HONEST WITH ALL TOOLS USED AND ANALYSIS RESULTS. DON'T FALSIFY THE RESULTS AND LET ME KNOW IF YOU ARE NOT ABLE TO ACCESS THE DATA OR YOUR ARE NOT SURE ABOUT THE RESULTS.
 
 **🛠️ TOOLS:**
 - Use MCP tools for timestamp conversion and data fetching

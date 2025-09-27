@@ -16,7 +16,22 @@ from langchain_core.messages import (
     SystemMessage,
     ToolMessage,
 )
-from langchain_core.messages.utils import count_tokens_approximately
+# from langchain_core.messages.utils import count_tokens_approximately  # Not available in this version
+
+def count_tokens_approximately(messages) -> int:
+    """简单的token数量估算"""
+    if not messages:
+        return 0
+    
+    total_chars = 0
+    for message in messages:
+        if hasattr(message, 'content') and message.content:
+            total_chars += len(str(message.content))
+        elif isinstance(message, str):
+            total_chars += len(message)
+    
+    # 粗略估算：平均每个token约4个字符
+    return total_chars // 4
 from langchain_core.runnables import RunnableConfig, RunnableLambda
 from langchain_core.tools import BaseTool, tool
 from langgraph.checkpoint.memory import InMemorySaver
@@ -150,7 +165,7 @@ async def create_react_diagnostic_workflow(
 **Investigation Guidelines:**
 - Start with high-level system health checks
 - Drill down into specific components showing issues
-- Compare with baseline/normal behavior when possible
+- Compare with baseline/normal behavior when possible，using strictly no more than 10 minutes before the incident as the baseline period
 - Look for correlations between symptoms and timing
 - Gather concrete evidence for each suspected root cause
 
@@ -207,7 +222,7 @@ async def create_react_diagnostic_workflow(
             """Extract the structured analysis from tool calls with strong typing."""
             logger.info("Extracting structured analysis from tool calls...")
 
-            messages: List[BaseMessage] = state.messages
+            messages: List[BaseMessage] = state.get("messages", [])
 
             # Look for ToolMessage with provide_final_analysis result
             for message in reversed(messages):
@@ -221,35 +236,41 @@ async def create_react_diagnostic_workflow(
                     try:
                         analysis_content = message.content
                         logger.info("Successfully extracted analysis object")
+                        # Create state copy without conflicting fields
+                        clean_state = {k: v for k, v in state.items() if k not in ['analysis', 'last_error']}
                         return ReactDiagnosticState(
-                            **state.dict(),
+                            **clean_state,
                             analysis=analysis_content,  # Pydantic will validate this is an Analysis object
                             last_error=""
                         )
                     except ValueError as e:
                         # Catch Pydantic validation errors when assigning to typed field
                         logger.warning(f"Pydantic validation failed: {e}")
+                        # Create state copy without conflicting fields
+                        clean_state = {k: v for k, v in state.items() if k != 'last_error'}
                         return ReactDiagnosticState(
-                            **state.dict(),
+                            **clean_state,
                             last_error=f"Pydantic validation error: {str(e)}"
                         )
 
             # No tool result found - set error and let the graph continue stepping
             logger.warning("No analysis tool result found")
+            # Create state copy without conflicting fields
+            clean_state = {k: v for k, v in state.items() if k != 'last_error'}
             return ReactDiagnosticState(
-                **state.dict(),
+                **clean_state,
                 last_error="No provide_final_analysis tool result found"
             )
 
         def should_extract_analysis(state: ReactDiagnosticState) -> str:
             """Determine if analysis should be extracted or if we should retry with strong typing."""
             # Check if analysis was already successfully extracted
-            if state.analysis:
+            if state.get("analysis"):
                 return END
             
             # Check if we have a provide_final_analysis tool result
             has_analysis_tool = False
-            for message in reversed(state.messages):
+            for message in reversed(state.get("messages", [])):
                 if (
                     isinstance(message, ToolMessage)
                     and message.name == "provide_final_analysis"
@@ -267,7 +288,7 @@ async def create_react_diagnostic_workflow(
         def should_continue_investigation(state: ReactDiagnosticState) -> str:
             """Determine if we should continue the investigation with error context."""
             # Check if analysis was successfully extracted
-            if state.analysis:
+            if state.get("analysis"):
                 return END
             else:
                 return "investigate"  # Continue investigating
@@ -278,7 +299,7 @@ async def create_react_diagnostic_workflow(
             
             # Add an error context message to guide the agent's reasoning
             error_context_message = f"""
-Previous analysis attempt encountered an issue: {state.last_error}
+Previous analysis attempt encountered an issue: {state.get('last_error', 'Unknown error')}
 
 Please continue your investigation with this context in mind:
 1. The previous attempt failed - consider what might have gone wrong
@@ -290,10 +311,12 @@ Please continue your investigation with this context in mind:
 Continue your investigation now, taking into account the previous error.
 """
             
-            updated_messages = state.messages + [HumanMessage(content=error_context_message)]
+            updated_messages = state.get("messages", []) + [HumanMessage(content=error_context_message)]
             
+            # Create state copy without conflicting fields
+            clean_state = {k: v for k, v in state.items() if k not in ['messages', 'last_error']}
             return ReactDiagnosticState(
-                **state.dict(),
+                **clean_state,
                 messages=updated_messages,
                 last_error=""  # Clear error since we're providing context
             )
