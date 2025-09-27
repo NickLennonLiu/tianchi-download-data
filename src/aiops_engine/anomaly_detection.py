@@ -142,6 +142,7 @@ class AnomalyDetectionEngine:
         self.logger.info("🔍 开始全面异常检测")
         
         anomalies = []
+        import pdb; pdb.set_trace()
         
         # 1. K8s指标异常检测
         k8s_anomalies = self._detect_k8s_metrics_anomalies(
@@ -182,75 +183,43 @@ class AnomalyDetectionEngine:
         
         return anomalies
     
-    def _detect_k8s_metrics_anomalies(self, current_metrics, 
-                                     baseline_metrics,
-                                     timestamp: datetime) -> List[Anomaly]:
-        """检测K8s指标异常 - 支持新旧两种数据格式"""
-        
-        anomalies = []
-        
-        # 检测数据格式：新格式 vs 旧格式
-        if self._is_new_k8s_format(current_metrics):
-            # 🔧 新格式：{pod_name: {metric_name: {timestamps, values, service}}}
-            anomalies.extend(self._detect_k8s_anomalies_new_format(
-                current_metrics, baseline_metrics, timestamp
-            ))
-        else:
-            # 旧格式：{metric_name: [values]}  
-            anomalies.extend(self._detect_k8s_anomalies_old_format(
-                current_metrics, baseline_metrics, timestamp
-            ))
-        
-        return anomalies
     
-    def _is_new_k8s_format(self, metrics_data) -> bool:
-        """检测是否为新的K8s数据格式"""
-        if not metrics_data:
-            return False
-        
-        # 检查第一个值的结构
-        first_value = next(iter(metrics_data.values()))
-        if isinstance(first_value, dict):
-            # 新格式的第二层应该是metric_name -> {timestamps, values, service}
-            first_metric = next(iter(first_value.values()), {})
-            return isinstance(first_metric, dict) and 'values' in first_metric and 'timestamps' in first_metric
-        
-        return False
     
-    def _detect_k8s_anomalies_new_format(self, current_metrics, baseline_metrics, timestamp: datetime) -> List[Anomaly]:
+    def _detect_k8s_metrics_anomalies(self, current_metrics, baseline_metrics, timestamp: datetime) -> List[Anomaly]:
         """检测K8s异常 - 新格式：按Pod分别分析"""
         
         anomalies = []
-        
-        for pod_name, pod_current_metrics in current_metrics.items():
-            pod_baseline_metrics = baseline_metrics.get(pod_name, {})
-            
-            for metric_name, metric_data in pod_current_metrics.items():
-                if not isinstance(metric_data, dict) or 'values' not in metric_data:
-                    continue
+        for service, service_current_metrics in current_metrics.items():
+            service_baseline_metrics = baseline_metrics.get(service, {})
+            for pod, pod_current_metrics in service_current_metrics.items():            
+                pod_baseline_metrics = service_baseline_metrics.get(pod, {})
+                for metric_name, metric_data in pod_current_metrics.items():
+                    if metric_name == 'entity_id':
+                        continue
+                    if not isinstance(metric_data, dict) or 'values' not in metric_data:
+                        continue
+                        
+                    current_values = metric_data['values']
+                    current_timestamp = metric_data['timestamps']
+                    if not current_values:
+                        continue
                     
-                current_values = metric_data['values']
-                service = metric_data.get('service', 'unknown')
-                
-                if not current_values:
-                    continue
-                
-                # 获取基线数据
-                baseline_metric_data = pod_baseline_metrics.get(metric_name, {})
-                baseline_values = baseline_metric_data.get('values', []) if isinstance(baseline_metric_data, dict) else []
-                
-                if len(baseline_values) < 3:  # 基线数据不足
-                    continue
-                
-                # 执行异常检测
-                anomaly = self._analyze_single_metric_anomaly(
-                    pod_name, metric_name, service, current_values, baseline_values, timestamp
-                )
-                
-                if anomaly:
-                    anomalies.append(anomaly)
-                    if self.debug:
-                        self.logger.info(f"🔍 检测到K8s异常: {pod_name} - {metric_name} ({service})")
+                    # 获取基线数据
+                    baseline_metric_data = pod_baseline_metrics.get(metric_name, {})
+                    baseline_values = baseline_metric_data.get('values', []) if isinstance(baseline_metric_data, dict) else []
+                    
+                    if len(baseline_values) < 3:  # 基线数据不足
+                        continue
+                    
+                    # 执行异常检测
+                    anomaly = self._analyze_single_metric_anomaly(
+                        pod, metric_name, service, current_values, baseline_values, current_timestamp
+                    )
+                    
+                    if anomaly:
+                        anomalies.append(anomaly)
+                        if self.debug:
+                            self.logger.info(f"🔍 检测到K8s异常: {service} - {pod} - {metric_name}")
         
         return anomalies
     
@@ -300,7 +269,8 @@ class AnomalyDetectionEngine:
         
         if baseline_std == 0:  # 避免除零
             return None
-            
+
+        
         # Z-Score检测
         z_score = abs((current_mean - baseline_mean) / baseline_std)
         percentage_change = ((current_mean - baseline_mean) / baseline_mean) * 100
@@ -405,7 +375,7 @@ class AnomalyDetectionEngine:
             # 获取基线数据
             baseline_values = baseline_metrics.get(metric_key, [])
             current_mean = statistics.mean(current_values)
-            
+            import pdb; pdb.set_trace()
             # 🔧 修复：处理基线数据缺失的情况
             if len(baseline_values) < 2:
                 # 对于error类指标，基线为空可能表示健康状态（无错误）

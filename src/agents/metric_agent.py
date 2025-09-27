@@ -6,7 +6,7 @@ from datetime import datetime
 from typing import List, Dict, Any
 from ..mcp.minimal_mcp_client import MinimalMCPClient
 from ..utils.evidence_chain import EvidenceChain
-
+import ast
 
 class MinimalMetricAgent:
     """Minimal metric agent for data collection - 支持本地模式."""
@@ -142,8 +142,8 @@ class MinimalMetricAgent:
                         for item in content:
                             # 🔧 修复：直接按pod组织K8s时间序列数据，保留时间戳和pod标识
                             pod_metrics = {"values": [], "timestamps": []}
-                            pod_metrics['values'] = item.get('__value__', '[0]')
-                            pod_metrics['timestamps'] = item.get('__ts__', '[0]')
+                            pod_metrics['values'] = ast.literal_eval(item.get('__value__', '[0]'))
+                            pod_metrics['timestamps'] = ast.literal_eval(item.get('__ts__', '[0]'))
                             k8s_metrics[app][pod['name']][item['metric']] = pod_metrics  
                             
                             if self.debug:                                
@@ -319,8 +319,8 @@ class MinimalMetricAgent:
                 for item in content:
                     metric_name = item.get('metric', 'unknown')
                     apm_metrics[service_name][metric_name] = {
-                        'values': item.get('__value__', '[0]'),
-                        'timestamps': item.get('__ts__', '[0]')
+                        'values': ast.literal_eval(item.get('__value__', '[0]')),
+                        'timestamps': ast.literal_eval(item.get('__ts__', '[0]'))
                     }
                     
                     if self.debug:

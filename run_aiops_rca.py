@@ -130,10 +130,12 @@ async def run_single_rca(problem_id: str, time_range: str, candidates: List[str]
         traceback.print_exc()
         return None
 
-async def run_batch_rca(problems_file: str):
+async def run_batch_rca(problems_file: str, local_mode: bool = False):
     """批量运行RCA分析"""
     
+    mode_desc = "本地模式" if local_mode else "MCP模式"
     print("🚀 批量RCA分析")
+    print(f"📊 数据模式: {mode_desc}")
     print("=" * 60)
     
     try:
@@ -154,7 +156,8 @@ async def run_batch_rca(problems_file: str):
                 problem_id=problem['problem_id'],
                 time_range=problem['time_range'], 
                 candidates=problem['candidate_root_causes'],
-                description=f"Problem {problem['problem_id']} - {problem.get('alarm_rules', [])}"
+                description=f"Problem {problem['problem_id']} - {problem.get('alarm_rules', [])}",
+                local_mode=local_mode
             )
             
             if result:
@@ -241,7 +244,7 @@ async def main():
             print(f"❌ 文件不存在: {problems_file}")
             return
             
-        await run_batch_rca(problems_file, local_mode=local_mode)
+        await run_batch_rca(problems_file, local_mode)
 
 if __name__ == "__main__":
     asyncio.run(main())

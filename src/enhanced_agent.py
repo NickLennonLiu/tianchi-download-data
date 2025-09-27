@@ -18,7 +18,8 @@ async def enhanced_compute_plan_execute(
     input_description: str = "Investigate system failure and identify root causes",
     problem_id: str = "unknown",
     use_aiops: bool = True,
-    debug: bool = False
+    debug: bool = False,
+    local_mode: bool = False
 ) -> Any:
     """增强版的计算分析函数
     
@@ -31,6 +32,7 @@ async def enhanced_compute_plan_execute(
         problem_id: 问题ID
         use_aiops: 是否使用AIOps引擎
         debug: 调试模式
+        local_mode: 是否使用本地模式数据
         
     Returns:
         Analysis对象，与原始框架兼容
@@ -38,8 +40,10 @@ async def enhanced_compute_plan_execute(
     
     logger = logging.getLogger(__name__)
     
+    mode_desc = "本地模式" if local_mode else "MCP模式"
     logger.info(f"🚀 Enhanced计算分析开始")
     logger.info(f"   Use AIOps: {use_aiops}")
+    logger.info(f"   Data Mode: {mode_desc}")
     logger.info(f"   Problem: {problem_id}")
     logger.info(f"   Time Range: {time_range}")
     logger.info(f"   Candidates: {candidate_root_causes}")
@@ -47,7 +51,7 @@ async def enhanced_compute_plan_execute(
     if use_aiops:
         try:
             # 使用AIOps引擎进行分析
-            adapter = AIOpsIntegrationAdapter(debug=debug)
+            adapter = AIOpsIntegrationAdapter(debug=debug, local_mode=local_mode, problem_id=problem_id)
             
             result = await adapter.enhanced_root_cause_analysis(
                 time_range=time_range,
