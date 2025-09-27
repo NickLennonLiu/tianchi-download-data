@@ -6,7 +6,7 @@ nacos-data/
 __pycache__/
 *.py[codz]
 *$py.class
-
+logs/*
 # C extensions
 *.so
 data/*
