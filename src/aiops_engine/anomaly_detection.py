@@ -82,11 +82,11 @@ class AnomalyDetectionEngine:
         
         # 异常检测阈值配置
         self.thresholds = {
-            # CPU相关阈值
+            # CPU相关阈值 - Phase 1优化：适度降低阈值提高敏感度
             'cpu_usage': {
-                'z_score': 2.5,
-                'percentage_change': 150,  # 150%变化视为异常
-                'absolute_high': 0.85      # 绝对值85%以上
+                'z_score': 2.0,            # 从2.5降低到2.0，提高敏感度
+                'percentage_change': 100,  # 从150%降低到100%，捕获更多CPU异常  
+                'absolute_high': 0.75      # 从0.85降低到0.75，更早检测高CPU
             },
             
             # 内存相关阈值
@@ -142,7 +142,7 @@ class AnomalyDetectionEngine:
         self.logger.info("🔍 开始全面异常检测")
         
         anomalies = []
-        import pdb; pdb.set_trace()
+        # 移除调试断点
         
         # 1. K8s指标异常检测
         k8s_anomalies = self._detect_k8s_metrics_anomalies(
@@ -200,7 +200,6 @@ class AnomalyDetectionEngine:
                         continue
                         
                     current_values = metric_data['values']
-                    current_timestamp = metric_data['timestamps']
                     if not current_values:
                         continue
                     
@@ -210,10 +209,12 @@ class AnomalyDetectionEngine:
                     
                     if len(baseline_values) < 3:  # 基线数据不足
                         continue
+                    # if service == "ad":
+                    #     import pdb; pdb.set_trace()
                     
                     # 执行异常检测
                     anomaly = self._analyze_single_metric_anomaly(
-                        pod, metric_name, service, current_values, baseline_values, current_timestamp
+                        pod, metric_name, service, current_values, baseline_values, timestamp
                     )
                     
                     if anomaly:
@@ -223,35 +224,6 @@ class AnomalyDetectionEngine:
         
         return anomalies
     
-    def _detect_k8s_anomalies_old_format(self, current_metrics: Dict[str, List[float]], 
-                                       baseline_metrics: Dict[str, List[float]], 
-                                       timestamp: datetime) -> List[Anomaly]:
-        """检测K8s异常 - 旧格式：兼容性处理"""
-        
-        anomalies = []
-        
-        for metric_name, current_values in current_metrics.items():
-            if not current_values:
-                continue
-                
-            # 提取服务名称（从metric_name中）
-            service = self._extract_service_from_k8s_metric(metric_name)
-            
-            # 获取基线数据
-            baseline_values = baseline_metrics.get(metric_name, [])
-            
-            if len(baseline_values) < 3:  # 基线数据不足
-                continue
-            
-            # 执行异常检测
-            anomaly = self._analyze_single_metric_anomaly(
-                'cluster', metric_name, service, current_values, baseline_values, timestamp
-            )
-            
-            if anomaly:
-                anomalies.append(anomaly)
-        
-        return anomalies
     
     def _analyze_single_metric_anomaly(self, pod_name: str, metric_name: str, service: str,
                                      current_values: List[float], baseline_values: List[float], 
@@ -259,6 +231,7 @@ class AnomalyDetectionEngine:
         """分析单个指标的异常情况"""
         
         # 计算统计信息
+
         current_mean = statistics.mean(current_values)
         baseline_mean = statistics.mean(baseline_values)
         
@@ -283,7 +256,8 @@ class AnomalyDetectionEngine:
             
             # 计算严重程度
             severity = self._calculate_severity(z_score, abs(percentage_change), current_mean)
-            confidence = min(z_score / 5, 1.0)  # 归一化置信度
+            # Phase 1优化：统一置信度计算，确保CPU异常公平竞争
+            confidence = min(z_score / 4, 1.0)  # 与APM异常保持一致的置信度计算
             
             return Anomaly(
                 service=service,
@@ -358,95 +332,111 @@ class AnomalyDetectionEngine:
             }
         )
     
-    def _detect_apm_metrics_anomalies(self, current_metrics: Dict[str, List[float]],
-                                     baseline_metrics: Dict[str, List[float]], 
+    def _detect_apm_metrics_anomalies(self, current_metrics: Dict[str, Dict],
+                                     baseline_metrics: Dict[str, Dict], 
                                      timestamp: datetime) -> List[Anomaly]:
-        """检测APM应用指标异常"""
+        """检测APM应用指标异常 - 适配新数据格式
+        
+        新格式: {
+            service_name: {
+                metric_name: {
+                    'values': [100, 120, ...],
+                    'timestamps': [timestamp1, timestamp2, ...]  # 不使用，仅values用于异常检测
+                }
+            }
+        }
+        """
         
         anomalies = []
         
-        for metric_key, current_values in current_metrics.items():
-            if not current_values or ':' not in metric_key:
-                continue
+        for service_name, service_current_metrics in current_metrics.items():
+            service_baseline_metrics = baseline_metrics.get(service_name, {})
             
-            # 解析服务和指标名
-            service, metric_name = metric_key.split(':', 1)
-            
-            # 获取基线数据
-            baseline_values = baseline_metrics.get(metric_key, [])
-            current_mean = statistics.mean(current_values)
-            import pdb; pdb.set_trace()
-            # 🔧 修复：处理基线数据缺失的情况
-            if len(baseline_values) < 2:
-                # 对于error类指标，基线为空可能表示健康状态（无错误）
-                if self._is_error_metric(metric_name):
-                    baseline_mean = 0.0
-                    baseline_std = 0.0
-                    
-                    # 如果当前有错误而基线无错误，这是明显异常
-                    if current_mean > 0:
-                        z_score = float('inf')  # 无限大表示极端异常
-                        percentage_change = float('inf') if baseline_mean == 0 else ((current_mean - baseline_mean) / baseline_mean) * 100
-                        
-                        # 直接标记为高风险异常
-                        anomaly = self._create_error_spike_anomaly(
-                            service, metric_name, current_mean, baseline_mean, 
-                            z_score, percentage_change, timestamp, current_values
-                        )
-                        anomalies.append(anomaly)
-                    
-                continue  # 其他类型指标仍然跳过
-            
-            # 统计计算（有充分基线数据的情况）
-            baseline_mean = statistics.mean(baseline_values) 
-            baseline_std = statistics.stdev(baseline_values) if len(baseline_values) > 1 else 0
-            
-            if baseline_std == 0:
-                # 基线标准差为0但有数据，可能是稳定期
-                if baseline_mean == 0 and current_mean > 0:
-                    # 从0到有值的突变，特别是error类指标
-                    z_score = float('inf')
-                    percentage_change = float('inf')
-                else:
-                    percentage_change = ((current_mean - baseline_mean) / baseline_mean) * 100 if baseline_mean != 0 else 0
-                    z_score = 0  # 稳定期无法计算z_score
+            for metric_name, metric_data in service_current_metrics.items():
+                if not isinstance(metric_data, dict) or 'values' not in metric_data:
                     continue
-            else:
-                z_score = abs((current_mean - baseline_mean) / baseline_std)
-                percentage_change = ((current_mean - baseline_mean) / baseline_mean) * 100
-            
-            # APM指标异常类型识别
-            anomaly_type = self._classify_apm_anomaly_type(metric_name, percentage_change)
-            threshold_config = self._get_threshold_config(anomaly_type, metric_name)
-            
-            if (z_score > threshold_config['z_score'] and 
-                abs(percentage_change) > threshold_config['percentage_change']):
+                    
+                current_values = metric_data['values']
+                if not current_values:
+                    continue
+                    
+                # 获取基线数据
+                baseline_metric_data = service_baseline_metrics.get(metric_name, {})
+                baseline_values = baseline_metric_data.get('values', []) if isinstance(baseline_metric_data, dict) else []
                 
-                severity = self._calculate_severity(z_score, abs(percentage_change), current_mean)
-                confidence = min(z_score / 4, 1.0)
+                current_mean = statistics.mean(current_values)
                 
-                anomaly = Anomaly(
-                    service=service,
-                    metric_name=metric_name,
-                    anomaly_type=anomaly_type,
-                    severity=severity, 
-                    confidence=confidence,
-                    current_value=current_mean,
-                    baseline_mean=baseline_mean,
-                    baseline_std=baseline_std,
-                    z_score=z_score,
-                    percentage_change=percentage_change,
-                    timestamp=timestamp,
-                    duration_minutes=5,
-                    evidence=f"{service} {metric_name}: {current_mean:.3f} vs baseline {baseline_mean:.3f} ({percentage_change:+.1f}%)",
-                    raw_data={
-                        'current_values': current_values,
-                        'baseline_values': baseline_values,
-                        'metric_type': 'apm'
-                    }
-                )
+                # 🔧 修复：处理基线数据缺失的情况
+                if len(baseline_values) < 2:
+                    # 对于error类指标，基线为空可能表示健康状态（无错误）
+                    if self._is_error_metric(metric_name):
+                        baseline_mean = 0.0
+                        baseline_std = 0.0
+                        
+                        # 如果当前有错误而基线无错误，这是明显异常
+                        if current_mean > 0:
+                            z_score = float('inf')  # 无限大表示极端异常
+                            percentage_change = float('inf') if baseline_mean == 0 else ((current_mean - baseline_mean) / baseline_mean) * 100
+                            
+                            # 直接标记为高风险异常
+                            anomaly = self._create_error_spike_anomaly(
+                                service_name, metric_name, current_mean, baseline_mean, 
+                                z_score, percentage_change, timestamp, current_values
+                            )
+                            anomalies.append(anomaly)
+                        
+                    continue  # 其他类型指标仍然跳过
                 
-                anomalies.append(anomaly)
+                # 统计计算（有充分基线数据的情况）
+                baseline_mean = statistics.mean(baseline_values) 
+                baseline_std = statistics.stdev(baseline_values) if len(baseline_values) > 1 else 0
+                
+                if baseline_std == 0:
+                    # 基线标准差为0但有数据，可能是稳定期
+                    if baseline_mean == 0 and current_mean > 0:
+                        # 从0到有值的突变，特别是error类指标
+                        z_score = float('inf')
+                        percentage_change = float('inf')
+                    else:
+                        percentage_change = ((current_mean - baseline_mean) / baseline_mean) * 100 if baseline_mean != 0 else 0
+                        z_score = 0  # 稳定期无法计算z_score
+                        continue
+                else:
+                    z_score = abs((current_mean - baseline_mean) / baseline_std)
+                    percentage_change = ((current_mean - baseline_mean) / baseline_mean) * 100
+                
+                # APM指标异常类型识别
+                anomaly_type = self._classify_apm_anomaly_type(metric_name, percentage_change)
+                threshold_config = self._get_threshold_config(anomaly_type, metric_name)
+                
+                if (z_score > threshold_config['z_score'] and 
+                    abs(percentage_change) > threshold_config['percentage_change']):
+                    
+                    severity = self._calculate_severity(z_score, abs(percentage_change), current_mean)
+                    confidence = min(z_score / 4, 1.0)
+                    
+                    anomaly = Anomaly(
+                        service=service_name,
+                        metric_name=metric_name,
+                        anomaly_type=anomaly_type,
+                        severity=severity, 
+                        confidence=confidence,
+                        current_value=current_mean,
+                        baseline_mean=baseline_mean,
+                        baseline_std=baseline_std,
+                        z_score=z_score,
+                        percentage_change=percentage_change,
+                        timestamp=timestamp,
+                        duration_minutes=5,
+                        evidence=f"{service_name} {metric_name}: {current_mean:.3f} vs baseline {baseline_mean:.3f} ({percentage_change:+.1f}%)",
+                        raw_data={
+                            'current_values': current_values,
+                            'baseline_values': baseline_values,
+                            'metric_type': 'apm'
+                        }
+                    )
+                    
+                    anomalies.append(anomaly)
         
         return anomalies
     
@@ -702,9 +692,15 @@ class AnomalyDetectionEngine:
             SeverityLevel.LOW: 1
         }
         
-        # 按严重程度和置信度排序
+        # 按严重程度和置信度排序 - Phase 1优化：CPU异常轻微加权
         def sort_key(anomaly):
-            return (severity_weights[anomaly.severity], anomaly.confidence, anomaly.z_score)
+            # 基础排序权重
+            base_score = (severity_weights[anomaly.severity], anomaly.confidence, anomaly.z_score)
+            
+            # CPU异常轻微加权：在相近置信度下优先考虑CPU作为根本原因
+            cpu_bonus = 0.00
+            
+            return (base_score[0], base_score[1] + cpu_bonus, base_score[2])
         
         return sorted(anomalies, key=sort_key, reverse=True)
     
@@ -730,8 +726,9 @@ class AnomalyDetectionEngine:
         self.logger.info(f"   受影响服务: {dict(service_counts)}")
         
         # 显示前5个最严重的异常
+        # import pdb; pdb.set_trace()
         self.logger.info("🔥 最严重的异常:")
-        for i, anomaly in enumerate(anomalies[:10], 1):
+        for i, anomaly in enumerate(anomalies[:30], 1):
             self.logger.info(f"   {i}. {anomaly.service} - {anomaly.anomaly_type.value} ({anomaly.severity.value}) - {anomaly.evidence}")
 
 

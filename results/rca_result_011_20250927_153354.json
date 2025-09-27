@@ -1,0 +1,16 @@
+{
+  "problem_id": "011",
+  "time_range": "2025-08-28 23:18:32 ~ 2025-08-28 23:22:32",
+  "execution_time": 53.134114,
+  "root_causes": [
+    "checkout.Failure",
+    "checkout.cpu"
+  ],
+  "evidences": [
+    "checkout.Failure (置信度: 0.62)",
+    "检测到checkout服务cpu_spike: checkout pod checkout-5d79bbcb9-lqj4s cpu_spike: 58.38 vs baseline 9.52 (+513.5%)",
+    "checkout.cpu (置信度: 0.62)"
+  ],
+  "analysis_timestamp": "2025-09-27T15:33:54.045738",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250927_152731.log"
+}

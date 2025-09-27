@@ -1,0 +1,20 @@
+{
+  "problem_id": "009",
+  "time_range": "2025-08-29 18:20:22 ~ 2025-08-29 18:35:22",
+  "execution_time": 51.406998,
+  "root_causes": [
+    "recommendation.Failure",
+    "recommendation.cpu",
+    "recommendation.networkLatency"
+  ],
+  "evidences": [
+    "recommendation.Failure (置信度: 0.62)",
+    "检测到recommendation服务latency_spike: recommendation avg_request_latency_seconds: 1.108 vs baseline 0.051 (+2061.5%)",
+    "检测到recommendation服务cpu_spike: recommendation pod recommendation-9bb4bd56d-gpkth cpu_spike: 66.87 vs baseline 19.53 (+242.3%)",
+    "recommendation.cpu (置信度: 0.62)",
+    "recommendation.networkLatency (置信度: 0.40)",
+    "检测到recommendation服务latency_spike: recommendation high latency: avg 1074ms, p95 4294ms"
+  ],
+  "analysis_timestamp": "2025-09-27T15:32:00.345624",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250927_152731.log"
+}

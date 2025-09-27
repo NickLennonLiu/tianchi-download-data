@@ -1,0 +1,17 @@
+{
+  "problem_id": "007",
+  "time_range": "2025-08-31 12:07:14 ~ 2025-08-31 12:12:14",
+  "execution_time": 33.733778,
+  "root_causes": [
+    "ad.Failure"
+  ],
+  "evidences": [
+    "ad.Failure (置信度: 0.44)",
+    "检测到ad服务latency_spike: ad avg_request_latency_seconds: 0.010 vs baseline 0.001 (+1554.7%)",
+    "检测到ad服务error_burst: ad error spike: from 0.0 to 1.4 errors (baseline was healthy with no errors)",
+    "匹配专家规则: error_burst_pattern",
+    "ad.networkLatency (置信度: 0.30)"
+  ],
+  "analysis_timestamp": "2025-09-27T15:48:48.652805",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250927_154530.log"
+}
