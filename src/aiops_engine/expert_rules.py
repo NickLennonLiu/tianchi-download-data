@@ -237,13 +237,17 @@ class ExpertRulesEngine:
                     match_score = 0.5
             
             elif failure_type == "networkLatency":
-                if anomaly.anomaly_type in [AnomalyType.NETWORK_TIMEOUT, AnomalyType.LATENCY_SPIKE]:
+                # 只有真正的网络延迟才匹配networkLatency候选根因
+                if anomaly.anomaly_type == AnomalyType.NETWORK_LATENCY:
                     match_score = 0.5
             
             elif failure_type == "Failure":
                 # 通用故障可以匹配多种异常类型
                 if anomaly.anomaly_type == AnomalyType.ERROR_BURST:
                     match_score = 0.4
+                elif anomaly.anomaly_type == AnomalyType.SERVICE_LATENCY:
+                    # 服务延迟症状匹配服务故障候选根因
+                    match_score = 0.4  
                 elif anomaly.severity in [SeverityLevel.HIGH, SeverityLevel.CRITICAL]:
                     match_score = 0.3
             
@@ -500,7 +504,7 @@ class ExpertRulesEngine:
                 name="network_timeout_pattern", 
                 description="网络超时级联故障模式",
                 target_candidates=["payment.networkLatency", "checkout.networkLatency", "inventory.networkLatency"],
-                required_anomaly_types=[AnomalyType.NETWORK_TIMEOUT, AnomalyType.LATENCY_SPIKE],
+                required_anomaly_types=[AnomalyType.NETWORK_LATENCY, AnomalyType.SERVICE_LATENCY],
                 required_services=[],
                 min_anomaly_count=1,
                 min_severity=SeverityLevel.MEDIUM,

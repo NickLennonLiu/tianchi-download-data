@@ -1,15 +1,21 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """
-增强版Agent - 集成AIOps引擎的新入口点
-方案A渐进式优化的主要接口
+Enhanced Agent - 直接基于异常检测结果进行智能RCA分析
+避免复杂的专家规则，让LLM直接推理异常数据
 """
 
 import asyncio
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List, Any, Dict
+import json
 
-from .aiops_engine.integration_adapter import AIOpsIntegrationAdapter
+from src.react_agent import compute_anomaly_based_rca
+from src.aiops_engine.anomaly_detection import AnomalyDetectionEngine
+from src.aiops_engine.aiops_rca_engine import AIOpsRCAEngine
+from src.syntax import ProblemData
+
+logger = logging.getLogger(__name__)
 
 
 async def enhanced_compute_plan_execute(
@@ -19,41 +25,54 @@ async def enhanced_compute_plan_execute(
     problem_id: str = "unknown",
     use_aiops: bool = True,
     debug: bool = False,
-    local_mode: bool = False
+    local_mode: bool = False,
+    use_react_agent: bool = True  # 新参数：是否使用基于异常的ReactAgent
 ) -> Any:
-    """增强版的计算分析函数
-    
-    这是方案A的主要入口点，可以选择使用AIOps引擎或回退到原始方法
+    """Enhanced计算分析 - 支持传统AIOps和基于异常的ReactAgent两种模式
     
     Args:
-        time_range: 时间范围，如 "2025-08-28 15:08:03 ~ 2025-08-28 15:13:03"
+        time_range: 时间范围
         candidate_root_causes: 候选根因列表
         input_description: 问题描述
         problem_id: 问题ID
         use_aiops: 是否使用AIOps引擎
-        debug: 调试模式
-        local_mode: 是否使用本地模式数据
+        debug: 是否调试模式
+        local_mode: 是否本地模式
+        use_react_agent: 是否使用基于异常的ReactAgent
         
     Returns:
-        Analysis对象，与原始框架兼容
+        分析结果
     """
     
     logger = logging.getLogger(__name__)
     
     mode_desc = "本地模式" if local_mode else "MCP模式"
+    rca_mode = "ReactAgent异常分析" if use_react_agent else ("AIOps引擎" if use_aiops else "传统方法")
+    
     logger.info(f"🚀 Enhanced计算分析开始")
-    logger.info(f"   Use AIOps: {use_aiops}")
+    logger.info(f"   RCA方式: {rca_mode}")
     logger.info(f"   Data Mode: {mode_desc}")
     logger.info(f"   Problem: {problem_id}")
     logger.info(f"   Time Range: {time_range}")
     logger.info(f"   Candidates: {candidate_root_causes}")
     
-    if use_aiops:
-        try:
-            # 使用AIOps引擎进行分析
-            adapter = AIOpsIntegrationAdapter(debug=debug, local_mode=local_mode, problem_id=problem_id)
+    try:
+        if use_react_agent:
+            # 新模式：基于异常的ReactAgent分析
+            return await enhanced_anomaly_based_rca(
+                time_range=time_range,
+                candidate_root_causes=candidate_root_causes,
+                problem_id=problem_id,
+                debug=debug,
+                local_mode=local_mode
+            )
+        
+        elif use_aiops:
+            # 传统AIOps引擎模式
+            from src.aiops_engine.integration_adapter import AIOpsIntegrationAdapter
             
-            result = await adapter.enhanced_root_cause_analysis(
+            adapter = AIOpsIntegrationAdapter(debug=debug, local_mode=local_mode, problem_id=problem_id)
+            analysis = await adapter.analyze(
                 time_range=time_range,
                 candidate_root_causes=candidate_root_causes,
                 input_description=input_description,
@@ -61,145 +80,151 @@ async def enhanced_compute_plan_execute(
             )
             
             logger.info("✅ AIOps分析完成")
-            return result
+            return analysis
+        
+        else:
+            # 传统计划执行方法
+            from src.agent import compute_plan_execute
+            
+            return await compute_plan_execute(
+                time_range=time_range,
+                candidate_root_causes=candidate_root_causes,
+                input_description=input_description,
+                problem_id=problem_id
+            )
+            
+    except Exception as e:
+        logger.error(f"❌ Enhanced分析失败: {str(e)}")
+        raise
+
+
+async def enhanced_anomaly_based_rca(
+    time_range: str,
+    candidate_root_causes: List[str],
+    problem_id: str = "unknown",
+    debug: bool = False,
+    local_mode: bool = False
+) -> Any:
+    """基于异常检测的智能RCA分析
+    
+    核心流程：
+    1. 使用异常检测引擎获取所有异常
+    2. 将异常数据直接输入到ReactAgent
+    3. 让LLM基于异常进行智能推理，避免复杂规则
+    
+    Args:
+        time_range: 时间范围
+        candidate_root_causes: 候选根因列表
+        problem_id: 问题ID
+        debug: 调试模式
+        local_mode: 本地模式
+        
+    Returns:
+        分析结果
+    """
+    
+    logger.info(f"🧠 开始基于异常的智能RCA分析")
+    logger.info(f"   问题ID: {problem_id}")
+    logger.info(f"   时间范围: {time_range}")
+    
+    try:
+        # Step 1: 解析时间范围
+        start_time_str, end_time_str = time_range.split(' ~ ')
+        start_time = datetime.strptime(start_time_str.strip(), "%Y-%m-%d %H:%M:%S")
+        end_time = datetime.strptime(end_time_str.strip(), "%Y-%m-%d %H:%M:%S")
+        
+        # Step 2: 运行异常检测
+        logger.info("🔍 Step 1: 运行异常检测...")
+        
+        # 创建AIOps引擎仅用于数据收集和异常检测
+        aiops_engine = AIOpsRCAEngine(debug=debug, local_mode=local_mode, problem_id=problem_id)
+        
+        # 收集数据
+        data_bundle = await aiops_engine.data_coordinator.collect_comprehensive_data(
+            time_range=time_range,
+            candidates=candidate_root_causes
+        )
+        
+        # 执行异常检测
+        anomalies = aiops_engine.anomaly_detector.detect_all_anomalies(data_bundle)
+        
+        logger.info(f"✅ 异常检测完成: 发现 {len(anomalies)} 个异常")
+        
+        # Step 3: 使用ReactAgent进行智能分析
+        logger.info("🧠 Step 2: 使用ReactAgent进行智能分析...")
+        
+        if not anomalies:
+            logger.warning("⚠️  未检测到任何异常，使用默认分析")
+            # 如果没有异常，可以返回一个默认结果或抛出异常
+            raise RuntimeError("未检测到系统异常，无法进行根因分析")
+        
+        # 使用新的基于异常的RCA分析
+        analysis = await compute_anomaly_based_rca(
+            anomalies=anomalies,
+            time_range=time_range,
+            candidate_root_causes=candidate_root_causes,
+            problem_id=problem_id
+        )
+        
+        logger.info("✅ 基于异常的智能RCA分析完成")
+        logger.info(f"🎯 识别根因: {analysis['root_causes']}")
+        
+        return analysis
+        
+    except Exception as e:
+        logger.error(f"❌ 基于异常的智能RCA分析失败: {str(e)}")
+        raise
+
+
+# 为了保持向后兼容性，保留原有函数签名
+async def enhanced_compute_plan_execute_legacy(
+    time_range: str,
+    candidate_root_causes: List[str], 
+    input_description: str = "Investigate system failure and identify root causes",
+    problem_id: str = "unknown",
+    use_aiops: bool = True,
+    debug: bool = False,
+    local_mode: bool = False
+) -> Any:
+    """Legacy接口，调用新的enhanced_compute_plan_execute"""
+    return await enhanced_compute_plan_execute(
+        time_range=time_range,
+        candidate_root_causes=candidate_root_causes,
+        input_description=input_description,
+        problem_id=problem_id,
+        use_aiops=use_aiops,
+        debug=debug,
+        local_mode=local_mode,
+        use_react_agent=True  # 默认使用新的ReactAgent模式
+    )
+
+
+if __name__ == "__main__":
+    # 测试示例
+    async def test_enhanced_rca():
+        """测试基于异常的智能RCA分析"""
+        
+        time_range = "2025-08-28 16:14:30 ~ 2025-08-28 16:19:30"
+        candidate_root_causes = [
+            "ad.Failure", "ad.cpu", "ad.memory", "ad.networkLatency",
+            "cart.Failure", "cart.cpu", "checkout.cpu", "checkout.Failure"
+        ]
+        
+        try:
+            result = await enhanced_compute_plan_execute(
+                time_range=time_range,
+                candidate_root_causes=candidate_root_causes,
+                problem_id="test_005",
+                use_react_agent=True,  # 使用新的基于异常的分析
+                debug=True,
+                local_mode=False
+            )
+            
+            print(f"🎯 分析结果: {result.root_causes}")
+            print(f"📄 证据: {result.evidences}")
             
         except Exception as e:
-            logger.error(f"❌ AIOps分析失败，回退到原始方法: {e}")
-            
-            # 回退到原始方法
-            from .agent import compute_plan_execute as original_compute
-            return await original_compute(
-                None,  # workflow 参数
-                time_range,
-                candidate_root_causes,
-                input_description,
-                problem_id
-            )
+            print(f"❌ 测试失败: {e}")
     
-    else:
-        # 直接使用原始方法
-        logger.info("使用原始计算方法")
-        from .agent import compute_plan_execute as original_compute
-        return await original_compute(
-            None,  # workflow 参数
-            time_range,
-            candidate_root_causes,
-            input_description,
-            problem_id
-        )
-
-
-class EnhancedPerformanceMonitor:
-    """增强版性能监控器"""
-    
-    def __init__(self):
-        self.logger = logging.getLogger(__name__)
-        self.comparison_stats = {
-            'aiops_analyses': 0,
-            'original_analyses': 0,
-            'aiops_avg_time': 0.0,
-            'original_avg_time': 0.0,
-            'aiops_success_rate': 0.0,
-            'original_success_rate': 0.0
-        }
-    
-    async def benchmark_comparison(self, test_cases: List[Dict[str, Any]]) -> Dict[str, Any]:
-        """基准测试对比AIOps vs 原始方法"""
-        
-        self.logger.info(f"🔬 开始基准测试，{len(test_cases)}个测试用例")
-        
-        aiops_results = []
-        original_results = []
-        
-        for i, test_case in enumerate(test_cases):
-            self.logger.info(f"测试用例 {i+1}/{len(test_cases)}: {test_case.get('problem_id', f'test_{i}')}")
-            
-            # 测试AIOps方法
-            aiops_start = datetime.now()
-            try:
-                aiops_result = await enhanced_compute_plan_execute(
-                    time_range=test_case['time_range'],
-                    candidate_root_causes=test_case['candidates'],
-                    problem_id=test_case.get('problem_id', f'test_{i}'),
-                    use_aiops=True
-                )
-                aiops_time = (datetime.now() - aiops_start).total_seconds()
-                aiops_results.append({
-                    'success': True,
-                    'time': aiops_time,
-                    'result': aiops_result
-                })
-            except Exception as e:
-                aiops_time = (datetime.now() - aiops_start).total_seconds()
-                aiops_results.append({
-                    'success': False,
-                    'time': aiops_time,
-                    'error': str(e)
-                })
-            
-            # 等待一小段时间避免资源竞争
-            await asyncio.sleep(1)
-            
-            # 测试原始方法
-            original_start = datetime.now()
-            try:
-                original_result = await enhanced_compute_plan_execute(
-                    time_range=test_case['time_range'],
-                    candidate_root_causes=test_case['candidates'],
-                    problem_id=test_case.get('problem_id', f'test_{i}'),
-                    use_aiops=False
-                )
-                original_time = (datetime.now() - original_start).total_seconds()
-                original_results.append({
-                    'success': True,
-                    'time': original_time,
-                    'result': original_result
-                })
-            except Exception as e:
-                original_time = (datetime.now() - original_start).total_seconds()
-                original_results.append({
-                    'success': False,
-                    'time': original_time,
-                    'error': str(e)
-                })
-        
-        # 计算统计结果
-        return self._calculate_benchmark_stats(aiops_results, original_results)
-    
-    def _calculate_benchmark_stats(self, aiops_results: List[Dict], 
-                                  original_results: List[Dict]) -> Dict[str, Any]:
-        """计算基准测试统计"""
-        
-        # AIOps统计
-        aiops_successes = [r for r in aiops_results if r['success']]
-        aiops_success_rate = len(aiops_successes) / len(aiops_results) if aiops_results else 0
-        aiops_avg_time = sum(r['time'] for r in aiops_successes) / len(aiops_successes) if aiops_successes else 0
-        
-        # 原始方法统计
-        original_successes = [r for r in original_results if r['success']]
-        original_success_rate = len(original_successes) / len(original_results) if original_results else 0
-        original_avg_time = sum(r['time'] for r in original_successes) / len(original_successes) if original_successes else 0
-        
-        # 性能比较
-        speedup = original_avg_time / aiops_avg_time if aiops_avg_time > 0 else 0
-        
-        stats = {
-            'test_cases_count': len(aiops_results),
-            'aiops_performance': {
-                'success_rate': aiops_success_rate,
-                'avg_execution_time': aiops_avg_time,
-                'total_successes': len(aiops_successes)
-            },
-            'original_performance': {
-                'success_rate': original_success_rate,
-                'avg_execution_time': original_avg_time,
-                'total_successes': len(original_successes)
-            },
-            'comparison': {
-                'speedup_ratio': speedup,
-                'success_rate_improvement': aiops_success_rate - original_success_rate,
-                'time_improvement_percentage': ((original_avg_time - aiops_avg_time) / original_avg_time * 100) if original_avg_time > 0 else 0
-            }
-        }
-        
-        return stats
+    # 运行测试
+    asyncio.run(test_enhanced_rca())

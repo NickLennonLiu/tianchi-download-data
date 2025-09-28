@@ -14,14 +14,20 @@ import statistics
 
 
 class AnomalyType(Enum):
-    """异常类型枚举"""
-    CPU_SPIKE = "cpu_spike"
-    MEMORY_LEAK = "memory_leak" 
-    NETWORK_TIMEOUT = "network_timeout"
-    GC_PRESSURE = "gc_pressure"
-    DISK_IO = "disk_io"
-    ERROR_BURST = "error_burst"
-    LATENCY_SPIKE = "latency_spike"
+    """异常类型枚举 - 重构：区分根本原因和症状"""
+    
+    # === 根本原因类型（资源/系统层面问题）===
+    CPU_SPIKE = "cpu_spike"                 # CPU问题导致的性能下降
+    MEMORY_LEAK = "memory_leak"             # 内存问题（泄漏、不足、GC压力等）
+    NETWORK_LATENCY = "network_latency"     # 纯粹的网络传输延迟
+    DISK_IO = "disk_io"                     # 磁盘IO瓶颈
+    GC_PRESSURE = "gc_pressure"             # 垃圾回收压力
+    
+    # === 症状类型（表现层面问题，需要进一步分析根因）===
+    SERVICE_LATENCY = "service_latency"     # 服务响应延迟（症状，需查找根因）
+    ERROR_BURST = "error_burst"             # 错误激增（症状，需查找根因）
+    
+    # === 其他 ===
     UNKNOWN = "unknown"
 
 
@@ -84,21 +90,21 @@ class AnomalyDetectionEngine:
         self.thresholds = {
             # CPU相关阈值 - Phase 1优化：适度降低阈值提高敏感度
             'cpu_usage': {
-                'z_score': 2.0,            # 从2.5降低到2.0，提高敏感度
+                'z_score': 1.5,            # 从2.5降低到2.0，提高敏感度
                 'percentage_change': 100,  # 从150%降低到100%，捕获更多CPU异常  
-                'absolute_high': 0.75      # 从0.85降低到0.75，更早检测高CPU
+                'absolute_high': 0.70      # 从0.85降低到0.75，更早检测高CPU
             },
             
             # 内存相关阈值
             'memory_usage': {
-                'z_score': 2.0,
+                'z_score': 1.5,
                 'percentage_change': 100,  # 100%变化视为异常
-                'absolute_high': 0.90      # 绝对值90%以上
+                'absolute_high': 0.70      # 绝对值90%以上
             },
             
             # 网络延迟阈值
             'latency': {
-                'z_score': 2.5,
+                'z_score': 1.5,
                 'percentage_change': 200,  # 200%变化视为异常
                 'absolute_high': 2.0       # 绝对值2秒以上
             },
@@ -175,8 +181,14 @@ class AnomalyDetectionEngine:
         )
         anomalies.extend(trace_anomalies)
         
+        # 5. 🔗 执行因果分析：资源问题优先为根因
+        causal_analyzed_anomalies = self._perform_causal_analysis(anomalies)
+        
+        if self.debug:
+            self.logger.info(f"🔗 因果分析: {len(anomalies)} → {len(causal_analyzed_anomalies)} 异常")
+        
         # 按严重程度和置信度排序
-        anomalies = self._rank_anomalies(anomalies)
+        anomalies = self._rank_anomalies(causal_analyzed_anomalies)
         
         self.logger.info(f"✅ 异常检测完成: 发现 {len(anomalies)} 个异常")
         self._log_anomaly_summary(anomalies)
@@ -518,7 +530,7 @@ class AnomalyDetectionEngine:
                 anomaly = Anomaly(
                     service=service,
                     metric_name='trace_latency',
-                    anomaly_type=AnomalyType.LATENCY_SPIKE,
+                    anomaly_type=AnomalyType.SERVICE_LATENCY,
                     severity=severity,
                     confidence=0.7,
                     current_value=mean_latency,
@@ -550,40 +562,110 @@ class AnomalyDetectionEngine:
             return AnomalyType.CPU_SPIKE, self.thresholds['cpu_usage']
         elif 'memory' in metric_lower:
             return AnomalyType.MEMORY_LEAK, self.thresholds['memory_usage']
-        elif 'network' in metric_lower or 'latency' in metric_lower:
-            return AnomalyType.NETWORK_TIMEOUT, self.thresholds['latency']
+        elif 'network' in metric_lower:
+            return AnomalyType.NETWORK_LATENCY, self.thresholds['latency']
         else:
             return AnomalyType.UNKNOWN, self.thresholds['cpu_usage']  # 默认
     
     def _classify_apm_anomaly_type(self, metric_name: str, percentage_change: float) -> AnomalyType:
-        """分类APM指标异常类型"""
+        """分类APM指标异常类型 - 重构：正确区分根因和症状"""
         metric_lower = metric_name.lower()
         
         if 'error' in metric_lower:
-            return AnomalyType.ERROR_BURST
+            return AnomalyType.ERROR_BURST  # 症状：错误激增
         elif 'latency' in metric_lower or 'response_time' in metric_lower:
-            return AnomalyType.LATENCY_SPIKE
+            return AnomalyType.SERVICE_LATENCY  # 症状：服务响应延迟（不是网络延迟！）
         elif 'request' in metric_lower and percentage_change < 0:
-            return AnomalyType.NETWORK_TIMEOUT  # 请求下降可能是超时
+            return AnomalyType.SERVICE_LATENCY  # 请求下降可能导致服务响应问题
         elif 'gc' in metric_lower:
-            return AnomalyType.GC_PRESSURE
+            return AnomalyType.GC_PRESSURE  # 根因：GC压力
         else:
             return AnomalyType.UNKNOWN
     
     def _get_threshold_config(self, anomaly_type: AnomalyType, metric_name: str) -> Dict:
-        """获取阈值配置"""
+        """获取阈值配置 - 更新：支持新的异常类型"""
         if anomaly_type == AnomalyType.CPU_SPIKE:
             return self.thresholds['cpu_usage']
         elif anomaly_type == AnomalyType.MEMORY_LEAK:
             return self.thresholds['memory_usage']
-        elif anomaly_type == AnomalyType.LATENCY_SPIKE:
+        elif anomaly_type == AnomalyType.NETWORK_LATENCY:
             return self.thresholds['latency']
+        elif anomaly_type == AnomalyType.SERVICE_LATENCY:
+            return self.thresholds['latency']  # 服务延迟使用延迟阈值
         elif anomaly_type == AnomalyType.ERROR_BURST:
             return self.thresholds['error_rate']
         elif anomaly_type == AnomalyType.GC_PRESSURE:
             return self.thresholds['gc_time']
         else:
             return self.thresholds['cpu_usage']  # 默认
+    
+    def _is_root_cause_type(self, anomaly_type: AnomalyType) -> bool:
+        """判断异常类型是否为根本原因类型"""
+        root_cause_types = {
+            AnomalyType.CPU_SPIKE,
+            AnomalyType.MEMORY_LEAK,
+            AnomalyType.NETWORK_LATENCY,
+            AnomalyType.DISK_IO,
+            AnomalyType.GC_PRESSURE
+        }
+        return anomaly_type in root_cause_types
+    
+    def _is_symptom_type(self, anomaly_type: AnomalyType) -> bool:
+        """判断异常类型是否为症状类型"""
+        symptom_types = {
+            AnomalyType.SERVICE_LATENCY,
+            AnomalyType.ERROR_BURST
+        }
+        return anomaly_type in symptom_types
+    
+    def _perform_causal_analysis(self, anomalies: List[Anomaly]) -> List[Anomaly]:
+        """执行因果分析：资源问题优先为根因，症状次之
+        
+        核心逻辑：
+        1. 如果同时存在资源异常和症状异常，优先选择资源异常为根因
+        2. 如果症状异常无对应资源异常，症状本身为根因
+        3. 资源异常始终保留为根因
+        """
+        
+        if not anomalies:
+            return anomalies
+            
+        # 按服务分组分析
+        service_anomalies = {}
+        for anomaly in anomalies:
+            service = anomaly.service
+            if service not in service_anomalies:
+                service_anomalies[service] = []
+            service_anomalies[service].append(anomaly)
+        
+        final_anomalies = []
+        
+        for service, service_anomaly_list in service_anomalies.items():
+            # 分离根因异常和症状异常
+            root_cause_anomalies = [a for a in service_anomaly_list if self._is_root_cause_type(a.anomaly_type)]
+            symptom_anomalies = [a for a in service_anomaly_list if self._is_symptom_type(a.anomaly_type)]
+            other_anomalies = [a for a in service_anomaly_list if not self._is_root_cause_type(a.anomaly_type) and not self._is_symptom_type(a.anomaly_type)]
+            
+            # 1. 资源异常始终保留（根因优先）
+            final_anomalies.extend(root_cause_anomalies)
+            
+            # 2. 处理症状异常
+            if root_cause_anomalies:
+                # 有根因异常时，症状异常被解释为由根因导致，不单独报告
+                if self.debug:
+                    root_causes = [a.anomaly_type.value for a in root_cause_anomalies]
+                    symptoms = [a.anomaly_type.value for a in symptom_anomalies]
+                    self.logger.info(f"🔗 服务 {service} 因果分析: 根因 {root_causes} 解释症状 {symptoms}")
+            else:
+                # 无根因异常时，症状本身为根因
+                final_anomalies.extend(symptom_anomalies)
+                if self.debug and symptom_anomalies:
+                    self.logger.info(f"🔍 服务 {service} 症状异常无对应根因，症状本身为根因")
+            
+            # 3. 其他未分类异常保留
+            final_anomalies.extend(other_anomalies)
+        
+        return final_anomalies
     
     def _calculate_severity(self, z_score: float, percentage_change: float, current_value: float) -> SeverityLevel:
         """计算异常严重程度"""
@@ -692,15 +774,18 @@ class AnomalyDetectionEngine:
             SeverityLevel.LOW: 1
         }
         
-        # 按严重程度和置信度排序 - Phase 1优化：CPU异常轻微加权
+        # 按严重程度和置信度排序 - 重构：根因优先于症状
         def sort_key(anomaly):
             # 基础排序权重
             base_score = (severity_weights[anomaly.severity], anomaly.confidence, anomaly.z_score)
             
-            # CPU异常轻微加权：在相近置信度下优先考虑CPU作为根本原因
-            cpu_bonus = 0.00
+            # 根本原因类型获得优先权重（资源问题优先为根因）
+            if self._is_root_cause_type(anomaly.anomaly_type):
+                root_cause_bonus = 0.1  # 根因获得显著优先权
+            else:
+                root_cause_bonus = 0.0
             
-            return (base_score[0], base_score[1] + cpu_bonus, base_score[2])
+            return (base_score[0], base_score[1] + root_cause_bonus, base_score[2])
         
         return sorted(anomalies, key=sort_key, reverse=True)
     

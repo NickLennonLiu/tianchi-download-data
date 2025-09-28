@@ -89,17 +89,17 @@ async def run_single_rca(problem_id: str, time_range: str, candidates: List[str]
         execution_time = (end_time - start_time).total_seconds()
         
         print(f"\n✅ RCA分析完成 ({execution_time:.2f}秒)")
-        print(f"🎯 推荐根因: {result.root_causes}")
-        print(f"📊 证据数量: {len(result.evidences)}")
+        print(f"🎯 推荐根因: {result['root_causes']}")
+        print(f"📊 证据数量: {len(result['evidences'])}")
         
         # 显示详细结果
         print(f"\n📋 详细分析结果:")
-        for i, root_cause in enumerate(result.root_causes[:5], 1):
+        for i, root_cause in enumerate(result['root_causes'][:5], 1):
             print(f"   {i}. {root_cause}")
         
-        if result.evidences:
+        if result['evidences']:
             print(f"\n🔍 关键证据:")
-            for i, evidence in enumerate(result.evidences[:3], 1):
+            for i, evidence in enumerate(result['evidences'][:3], 1):
                 print(f"   {i}. {evidence[:100]}..." if len(evidence) > 100 else f"   {i}. {evidence}")
         
         # 保存结果
@@ -110,8 +110,8 @@ async def run_single_rca(problem_id: str, time_range: str, candidates: List[str]
             'problem_id': problem_id,
             'time_range': time_range,
             'execution_time': execution_time,
-            'root_causes': result.root_causes,
-            'evidences': result.evidences,
+            'root_causes': result['root_causes'],
+            'evidences': result['evidences'],
             'analysis_timestamp': end_time.isoformat(),
             'log_file_path': log_file_path  # 添加日志文件路径
         }
