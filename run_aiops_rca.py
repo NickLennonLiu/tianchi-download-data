@@ -17,6 +17,7 @@ project_root = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, project_root)
 
 from src.enhanced_agent import enhanced_compute_plan_execute
+from src.simple_tracing import rca_problem_agent
 
 # 配置日志 - 同时输出到控制台和文件
 def setup_logging():
@@ -144,60 +145,64 @@ async def run_single_rca(problem_id: str, time_range: str, candidates: List[str]
     try:
         start_time = datetime.now()
         
-        # 使用指定的RCA方法进行分析
-        result = await enhanced_compute_plan_execute(
-            time_range=time_range,
-            candidate_root_causes=candidates,
-            input_description=description or f"RCA analysis for problem {problem_id}",
+        # Create RCA agent following ARMS documentation pattern
+        async with rca_problem_agent(
             problem_id=problem_id,
+            time_range=time_range,
+            candidates=candidates,
+            input_description=description or f"RCA analysis for problem {problem_id}",
             use_aiops=True,  # 启用数据收集和异常检测
             use_react_agent=use_react_agent,  # 🔑 关键参数：选择分析方法
             debug=True,
             local_mode=local_mode  # 传递本地模式参数
-        )
-        
-        end_time = datetime.now()
-        execution_time = (end_time - start_time).total_seconds()
-        
-        print(f"\n✅ RCA分析完成 ({execution_time:.2f}秒)")
-        
-        # 🔧 格式适配：检测结果类型并使用正确的访问方式
-        root_causes, evidences = _extract_result_data(result)
-        
-        print(f"🎯 推荐根因: {root_causes}")
-        print(f"📊 证据数量: {len(evidences)}")
-        
-        # 显示详细结果
-        print(f"\n📋 详细分析结果:")
-        for i, root_cause in enumerate(root_causes[:5], 1):
-            print(f"   {i}. {root_cause}")
-        
-        if evidences:
-            print(f"\n🔍 关键证据:")
-            for i, evidence in enumerate(evidences[:3], 1):
-                print(f"   {i}. {evidence[:100]}..." if len(evidence) > 100 else f"   {i}. {evidence}")
-        
-        # 保存结果
-        result_file = f"results/rca_result_{problem_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
-        os.makedirs(os.path.dirname(result_file), exist_ok=True)
-        
-        result_data = {
-            'problem_id': problem_id,
-            'time_range': time_range,
-            'execution_time': execution_time,
-            'root_causes': root_causes,
-            'evidences': evidences,
-            'analysis_timestamp': end_time.isoformat(),
-            'log_file_path': log_file_path  # 添加日志文件路径
-        }
-        
-        with open(result_file, 'w', encoding='utf-8') as f:
-            json.dump(result_data, f, ensure_ascii=False, indent=2)
-        
-        print(f"💾 结果已保存至: {result_file}")
-        print(f"📝 完整日志已保存至: {log_file_path}")
-        
-        return result
+        ) as agent:
+            # Execute the analysis using the agent (like agent.ainvoke() in docs)
+            result = await agent.analyze()
+            end_time = datetime.now()
+            execution_time = (end_time - start_time).total_seconds()
+            
+            print(f"\n✅ RCA分析完成 ({execution_time:.2f}秒)")
+            
+            # 🔧 格式适配：检测结果类型并使用正确的访问方式
+            root_causes, evidences = _extract_result_data(result)
+            
+            print(f"🎯 推荐根因: {root_causes}")
+            print(f"📊 证据数量: {len(evidences)}")
+            
+            # 显示详细结果
+            print("\n📋 详细分析结果:")
+            for i, root_cause in enumerate(root_causes[:5], 1):
+                print(f"   {i}. {root_cause}")
+            
+            if evidences:
+                print(f"\n🔍 关键证据:")
+                for i, evidence in enumerate(evidences[:3], 1):
+                    print(f"   {i}. {evidence[:100]}..." if len(evidence) > 100 else f"   {i}. {evidence}")
+            
+            # 保存结果
+            result_file = f"results/rca_result_{problem_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            os.makedirs(os.path.dirname(result_file), exist_ok=True)
+            
+            # Get log file path for the current session
+            log_file_path = os.path.join(project_root, f"logs/aiops_rca_{datetime.now().strftime('%Y%m%d_%H%M%S')}.log")
+            
+            result_data = {
+                'problem_id': problem_id,
+                'time_range': time_range,
+                'execution_time': execution_time,
+                'root_causes': root_causes,
+                'evidences': evidences,
+                'analysis_timestamp': end_time.isoformat(),
+                'log_file_path': log_file_path
+            }
+            
+            with open(result_file, 'w', encoding='utf-8') as f:
+                json.dump(result_data, f, ensure_ascii=False, indent=2)
+            
+            print(f"💾 结果已保存至: {result_file}")
+            print(f"📝 完整日志已保存至: {log_file_path}")
+            
+            return result
         
     except Exception as e:
         print(f"❌ RCA分析失败: {e}")

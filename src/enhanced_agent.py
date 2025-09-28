@@ -150,13 +150,13 @@ async def enhanced_anomaly_based_rca(
         
         logger.info(f"✅ 异常检测完成: 发现 {len(anomalies)} 个异常")
         
-        # Step 3: 使用ReactAgent进行智能分析
-        logger.info("🧠 Step 2: 使用ReactAgent进行智能分析...")
-        
+        # Step 3: 检查异常数量
         if not anomalies:
-            logger.warning("⚠️  未检测到任何异常，使用默认分析")
-            # 如果没有异常，可以返回一个默认结果或抛出异常
+            logger.warning("⚠️  未检测到任何异常，无法进行根因分析")
             raise RuntimeError("未检测到系统异常，无法进行根因分析")
+        
+        # Step 4: 使用ReactAgent进行智能分析
+        logger.info("🧠 Step 2: 使用ReactAgent进行智能分析...")
         
         # 使用新的基于异常的RCA分析
         analysis = await compute_anomaly_based_rca(
