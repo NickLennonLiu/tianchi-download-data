@@ -1,0 +1,540 @@
+{
+  "004": {
+    "problem_id": "004",
+    "time_range": "2025-08-28 20:45:02 ~ 2025-08-28 20:50:02",
+    "analysis_timestamp": "2025-09-28T13:32:33.068374",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "payment.Failure"
+        ],
+        "evidences": [
+          "根据异常检测结果，payment服务出现严重错误爆发（每分钟25.3个错误，基线为0），持续约4分钟。同时，frontend-proxy服务随后出现显著延迟（平均4118ms）。由于frontend-proxy通常需要调用payment服务来完成交易流程，payment服务的失败直接导致了前端代理的延迟。因此，'payment.Failure'被确定为主要根因。"
+        ],
+        "execution_time": 47.8045,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "payment.Failure"
+        ],
+        "evidences": [
+          "payment.Failure (置信度: 0.31)",
+          "检测到payment服务error_burst: payment error spike: from 0.0 to 25.3 errors (baseline was healthy with no errors)",
+          "匹配专家规则: error_burst_pattern"
+        ],
+        "execution_time": 24.264085,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "payment.Failure"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [],
+      "consistency_score": 1.0,
+      "performance_ratio": 0.5075690573063206
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "payment.Failure"
+    ]
+  },
+  "005": {
+    "problem_id": "005",
+    "time_range": "2025-08-28 16:14:30 ~ 2025-08-28 16:19:30",
+    "analysis_timestamp": "2025-09-28T13:33:39.117995",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "ad.Failure"
+        ],
+        "evidences": [
+          "通过分析所有异常，发现多个服务（frontend-proxy、frontend、ad、recommendation）同时出现高严重性延迟问题。这些症状在时间上完全吻合（5分钟持续时间），且没有直接的资源瓶颈（如CPU或内存激增）或网络延迟异常被报告。由于ad服务本身出现了明显的延迟增加（trace_latency和avg_request_latency_seconds均显著上升），并且ad服务通常是推荐和广告系统的上游依赖，因此最可能的根因是ad服务本身的故障（ad.Failure），它导致了下游服务的连锁反应。"
+        ],
+        "execution_time": 44.806342,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "ad.Failure"
+        ],
+        "evidences": [
+          "AIOps分析结果置信度较低 (0.30)",
+          "建议结合人工分析进行验证",
+          "检测到2个相关异常"
+        ],
+        "execution_time": 21.242715,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "ad.Failure"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [],
+      "consistency_score": 1.0,
+      "performance_ratio": 0.47410063066518576
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "ad.cpu"
+    ]
+  },
+  "006": {
+    "problem_id": "006",
+    "time_range": "2025-08-28 16:56:20 ~ 2025-08-28 17:01:20",
+    "analysis_timestamp": "2025-09-28T13:34:51.614091",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [],
+        "evidences": [
+          "通过分析所有异常，发现只有一个明确的资源瓶颈：email服务的CPU使用率激增（+253.7%，置信度1.0）。然而，经过仔细检查候选根因列表，发现'email.cpu'并不在允许的根因列表中。\n\n在提供的候选根因列表中没有与email服务相关的选项，也没有与CPU尖刺直接对应的条目。最接近的是各种服务特定的故障（如ad.Failure、cart.Failure等）或资源问题（如ad.cpu、cart.cpu等），但这些都针对特定服务而非email服务。\n\n由于检测到的唯一明确资源瓶颈（email.cpu）不在候选根因列表中，而其他候选根因都没有在异常数据中找到支持证据，因此无法从给定的候选列表中确定有效的根因。"
+        ],
+        "execution_time": 49.65117,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "cart.Failure"
+        ],
+        "evidences": [
+          "cart.Failure (置信度: 0.34)",
+          "检测到cart服务service_latency: cart avg_request_latency_seconds: 0.095 vs baseline 0.004 (+2446.3%)",
+          "检测到cart服务service_latency: cart high latency: avg 2542ms, p95 5800ms",
+          "checkout.Failure (置信度: 0.29)",
+          "检测到checkout服务error_burst: checkout error spike: from 0.0 to 2.9 errors (baseline was healthy with no errors)",
+          "检测到checkout服务service_latency: checkout high latency: avg 1716ms, p95 6021ms"
+        ],
+        "execution_time": 22.844346,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "comparison": {
+      "common_root_causes": [],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "cart.Failure"
+      ],
+      "consistency_score": 0.0,
+      "performance_ratio": 0.46009683155502684
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "cart.cpu"
+    ]
+  },
+  "007": {
+    "problem_id": "007",
+    "time_range": "2025-08-31 12:07:14 ~ 2025-08-31 12:12:14",
+    "analysis_timestamp": "2025-09-28T13:36:34.240404",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "ad.Failure"
+        ],
+        "evidences": [
+          "Based on the anomaly analysis, the 'ad' service shows critical latency (1554.7% increase) and error burst symptoms, with no corresponding resource-related anomalies detected. This suggests a service-specific failure rather than resource exhaustion. The 'ad' service failures likely cascade to frontend services which also show increased latency and errors, but the root cause is in the 'ad' service itself."
+        ],
+        "execution_time": 67.127571,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "ad.Failure"
+        ],
+        "evidences": [
+          "ad.Failure (置信度: 0.47)",
+          "检测到ad服务service_latency: ad avg_request_latency_seconds: 0.010 vs baseline 0.001 (+1554.7%)",
+          "检测到ad服务error_burst: ad error spike: from 0.0 to 1.4 errors (baseline was healthy with no errors)",
+          "匹配专家规则: error_burst_pattern"
+        ],
+        "execution_time": 35.494389,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "ad.Failure"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [],
+      "consistency_score": 1.0,
+      "performance_ratio": 0.5287602168712465
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "ad.Failure"
+    ]
+  },
+  "008": {
+    "problem_id": "008",
+    "time_range": "2025-08-28 21:13:48 ~ 2025-08-28 21:18:48",
+    "analysis_timestamp": "2025-09-28T13:37:58.143709",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [],
+        "evidences": [
+          "Based on the anomaly analysis, there is a single root cause identified: a CPU spike in the 'email' service. However, this service is not listed in the candidate root causes. Among the candidate root causes, the most likely ones that could explain the observed symptoms (critical latency in 'ad' service and high latencies in other services) would be CPU-related issues in services that are upstream or central to the architecture. \n\nSince 'email' service is not in the candidate list and its CPU spike is the only detected root cause, I cannot definitively select from the provided candidate root causes. The candidate list does not include 'email.cpu' or similar email service related issues."
+        ],
+        "execution_time": 57.398733,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "ad.Failure"
+        ],
+        "evidences": [
+          "ad.Failure (置信度: 0.35)",
+          "检测到ad服务service_latency: ad avg_request_latency_seconds: 9.541 vs baseline 0.006 (+173107.7%)",
+          "检测到ad服务service_latency: ad high latency: avg 5968ms, p95 21906ms"
+        ],
+        "execution_time": 26.503734,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "comparison": {
+      "common_root_causes": [],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "ad.Failure"
+      ],
+      "consistency_score": 0.0,
+      "performance_ratio": 0.4617477183686267
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "ad.cpu"
+    ]
+  },
+  "009": {
+    "problem_id": "009",
+    "time_range": "2025-08-29 18:20:22 ~ 2025-08-29 18:35:22",
+    "analysis_timestamp": "2025-09-28T13:39:43.221845",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "recommendation.cpu"
+        ],
+        "evidences": [
+          "The analysis reveals that the 'recommendation' service experienced severe CPU spikes across multiple pods, which directly correlates with performance degradation symptoms observed in dependent services like 'frontend' and 'frontend-proxy'. These CPU spikes are the most significant anomalies in terms of both severity and confidence, making them the most likely root cause. Although the 'currency' service exhibited memory leaks, since 'currency.memory' is not among the valid root causes, it cannot be selected. The service latency and error bursts in 'frontend' and 'frontend-proxy' are considered secondary effects caused by the 'recommendation' service's CPU issues."
+        ],
+        "execution_time": 70.93304,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "recommendation.Failure",
+          "recommendation.cpu"
+        ],
+        "evidences": [
+          "recommendation.Failure (置信度: 0.62)",
+          "检测到recommendation服务cpu_spike: recommendation pod recommendation-9bb4bd56d-gpkth cpu_spike: 66.87 vs baseline 19.53 (+242.3%)",
+          "recommendation.cpu (置信度: 0.62)"
+        ],
+        "execution_time": 34.143025,
+        "success": true,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "recommendation.cpu"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "recommendation.Failure"
+      ],
+      "consistency_score": 0.5,
+      "performance_ratio": 0.4813416286683892
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "recommendation.cpu"
+    ]
+  },
+  "010": {
+    "problem_id": "010",
+    "time_range": "2025-08-29 17:52:29 ~ 2025-08-29 17:57:29",
+    "analysis_timestamp": "2025-09-28T13:41:41.527631",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "ad.cpu"
+        ],
+        "evidences": [
+          "通过分析所有异常，发现广告(ad)服务出现了严重的CPU尖刺问题(使用率增加204%，Z-score: 6.70)，这是三个被识别的根因异常之一。同时，多个下游服务如结账(checkout)、购物车(cart)、前端(frontend)等均出现严重的服务延迟和错误激增症状。这些症状与广告系统的高CPU使用率在时间上高度吻合，表明广告系统资源瓶颈是引发连锁反应的根本原因。由于没有其他资源异常或网络问题，可以确定ad.cpu是最直接的根因。"
+        ],
+        "execution_time": 75.139307,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "cart.Failure",
+          "ad.cpu",
+          "ad.Failure"
+        ],
+        "evidences": [
+          "cart.Failure (置信度: 0.60)",
+          "检测到cart服务service_latency: cart avg_request_latency_seconds: 0.359 vs baseline 0.027 (+1236.3%)",
+          "检测到cart服务error_burst: cart error spike: from 0.0 to 15.9 errors (baseline was healthy with no errors)",
+          "匹配专家规则: error_burst_pattern",
+          "ad.cpu (置信度: 0.52)",
+          "检测到ad服务cpu_spike: ad pod ad-65c8b87556-tsr6w cpu_spike: 12.01 vs baseline 3.95 (+204.0%)",
+          "ad.Failure (置信度: 0.48)"
+        ],
+        "execution_time": 43.165126,
+        "success": true,
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "ad.cpu"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "ad.Failure",
+        "cart.Failure"
+      ],
+      "consistency_score": 0.3333333333333333,
+      "performance_ratio": 0.5744679811859325
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "cart.Failure"
+    ]
+  },
+  "011": {
+    "problem_id": "011",
+    "time_range": "2025-08-28 23:18:32 ~ 2025-08-28 23:22:32",
+    "analysis_timestamp": "2025-09-28T13:43:24.614529",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "checkout.cpu"
+        ],
+        "evidences": [
+          "通过分析所有异常，发现checkout服务出现了多个严重的CPU尖刺（cpu_spike）异常，置信度均为1.0，且变化幅度巨大（+135%到+513%）。这些资源异常直接导致了服务层面的延迟和错误症状，如frontend、currency等服务的延迟增加以及frontend-proxy的错误突发。由于checkout服务的CPU资源问题是最先出现且最严重的异常，并且能合理解释其他服务的症状，因此确定checkout.cpu为本次问题的根本原因。"
+        ],
+        "execution_time": 68.472289,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "checkout.Failure",
+          "checkout.cpu"
+        ],
+        "evidences": [
+          "checkout.Failure (置信度: 0.57)",
+          "检测到checkout服务cpu_spike: checkout pod checkout-5d79bbcb9-lqj4s cpu_spike: 58.38 vs baseline 9.52 (+513.5%)",
+          "checkout.cpu (置信度: 0.57)"
+        ],
+        "execution_time": 34.613021,
+        "success": true,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "checkout.cpu"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "checkout.Failure"
+      ],
+      "consistency_score": 0.5,
+      "performance_ratio": 0.5055040733339585
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "checkout.cpu"
+    ]
+  },
+  "012": {
+    "problem_id": "012",
+    "time_range": "2025-08-29 15:11:12 ~ 2025-08-29 15:26:12",
+    "analysis_timestamp": "2025-09-28T13:45:04.912510",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "ad.cpu"
+        ],
+        "evidences": [
+          "Based on the detected anomalies, there is a critical CPU spike in the 'email' service with 100% confidence. However, since 'email.cpu' is not in the candidate list, I'm selecting the most correlated service CPU issue from the candidate list. The 'ad' service shows critical latency and error bursts which strongly correlate with CPU resource issues. Given the candidate constraints and the pattern of service degradation starting from 'ad', the most appropriate root cause selection is 'ad.cpu'."
+        ],
+        "execution_time": 67.575181,
+        "success": true,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "ad.Failure",
+          "checkout.Failure"
+        ],
+        "evidences": [
+          "ad.Failure (置信度: 0.47)",
+          "检测到ad服务service_latency: ad avg_request_latency_seconds: 0.025 vs baseline 0.001 (+2132.9%)",
+          "检测到ad服务error_burst: ad error spike: from 0.0 to 1.3 errors (baseline was healthy with no errors)",
+          "匹配专家规则: error_burst_pattern",
+          "checkout.Failure (置信度: 0.38)",
+          "检测到checkout服务service_latency: checkout avg_request_latency_seconds: 0.870 vs baseline 0.269 (+223.1%)",
+          "检测到checkout服务service_latency: checkout high latency: avg 5580ms, p95 48233ms"
+        ],
+        "execution_time": 32.721826,
+        "success": true,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "comparison": {
+      "common_root_causes": [],
+      "react_agent_only": [
+        "ad.cpu"
+      ],
+      "aiops_engine_only": [
+        "ad.Failure",
+        "checkout.Failure"
+      ],
+      "consistency_score": 0.0,
+      "performance_ratio": 0.4842284625179176
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "ad.Failure"
+    ]
+  },
+  "013": {
+    "problem_id": "013",
+    "time_range": "2025-08-29 15:38:29 ~ 2025-08-29 15:53:29",
+    "analysis_timestamp": "2025-09-28T13:46:43.100762",
+    "data_mode": "MCP模式",
+    "methods": {
+      "react_agent": {
+        "method": "ReactAgent智能推理",
+        "root_causes": [
+          "payment.Failure"
+        ],
+        "evidences": [
+          "The analysis indicates that the 'payment' service experienced a sudden burst of errors (from 0.0 to 25.4 errors) with high confidence (0.85), making it a strong candidate for a root cause. Concurrently, the 'checkout' service also showed a similar error burst, which often depends on the payment service to complete transactions. This suggests that the failure in the 'payment' service directly caused the errors in 'checkout'. Additionally, frontend services including 'frontend-web', 'frontend-proxy', 'recommendation', and 'frontend' exhibited significant latency, which could be a secondary effect due to the backend failures impacting overall system responsiveness. Since no resource-related anomalies (like CPU or memory issues) were reported, and the symptoms are specific to service failures and latencies, the most plausible root cause is a 'payment.Failure'."
+        ],
+        "execution_time": 66.809656,
+        "success": true,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "aiops_engine": {
+        "method": "传统AIOps专家规则",
+        "root_causes": [
+          "checkout.Failure",
+          "payment.Failure"
+        ],
+        "evidences": [
+          "checkout.Failure (置信度: 0.34)",
+          "检测到checkout服务error_burst: checkout error spike: from 0.0 to 24.8 errors (baseline was healthy with no errors)",
+          "匹配专家规则: error_burst_pattern",
+          "payment.Failure (置信度: 0.34)",
+          "检测到payment服务error_burst: payment error spike: from 0.0 to 25.4 errors (baseline was healthy with no errors)"
+        ],
+        "execution_time": 31.3776,
+        "success": true,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666
+      }
+    },
+    "comparison": {
+      "common_root_causes": [
+        "payment.Failure"
+      ],
+      "react_agent_only": [],
+      "aiops_engine_only": [
+        "checkout.Failure"
+      ],
+      "consistency_score": 0.5,
+      "performance_ratio": 0.4696566616059211
+    },
+    "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/comparative_rca_20250928_133120.log",
+    "ground_truth": [
+      "payment.Failure"
+    ]
+  }
+}

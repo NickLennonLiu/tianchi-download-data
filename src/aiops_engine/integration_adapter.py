@@ -47,11 +47,33 @@ class AIOpsIntegrationAdapter:
             'result_count_limit': 5,             # 最多返回结果数
         }
     
+    async def analyze(self, time_range: str, 
+                     candidate_root_causes: List[str],
+                     input_description: str = "",
+                     problem_id: str = "unknown") -> Any:
+        """根因分析接口 - 兼容enhanced_agent.py的调用
+        
+        Args:
+            time_range: 时间范围字符串
+            candidate_root_causes: 候选根因列表
+            input_description: 输入描述（兼容现有接口）
+            problem_id: 问题ID
+            
+        Returns:
+            Analysis对象 (兼容现有框架的返回格式)
+        """
+        return await self.enhanced_root_cause_analysis(
+            time_range=time_range,
+            candidate_root_causes=candidate_root_causes,
+            input_description=input_description,
+            problem_id=problem_id
+        )
+
     async def enhanced_root_cause_analysis(self, time_range: str, 
                                           candidate_root_causes: List[str],
                                           input_description: str = "",
                                           problem_id: str = "unknown") -> Any:
-        """增强版根因分析
+        """增强版根因分析 - 核心实现
         
         Args:
             time_range: 时间范围字符串

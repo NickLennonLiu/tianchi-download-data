@@ -24,21 +24,21 @@ class MinimalMetricAgent:
         else:
             # MCP模式：初始化MCP客户端
             self.mcp_client = MinimalMCPClient(debug=debug)
-            
-            # Initialize MCP connection
-            if not self.mcp_client._initialize_connection():
-                raise RuntimeError("Failed to initialize MCP connection")
-            
-            # Service to Entity ID mapping (cached)
-            self._service_entity_mapping = None
-            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (MCP模式)")
+        
+        # Initialize MCP connection
+        if not self.mcp_client._initialize_connection():
+            raise RuntimeError("Failed to initialize MCP connection")
+        
+        # Service to Entity ID mapping (cached)
+        self._service_entity_mapping = None
+        self.logger.info(f"✅ MinimalMetricAgent初始化完成 (MCP模式)")
         
         # APM service list (共用)
         self.apm_services = ["accounting", "ad", "cart", "checkout", "currency", 
                             "email", "fraud-detection","frontend", "frontend-proxy", 
                             "frontend-web", "image-provider", "inventory","payment", 
                             "product-catalog", "quote", "recommendation", "shipping"]
-
+        
     def _get_service_entity_mapping(self) -> Dict[str, str]:
         """Get service name to entity ID mapping (cached)."""
         if self._service_entity_mapping is not None:
@@ -73,7 +73,7 @@ class MinimalMetricAgent:
                     
                 if self.debug:                                
                     self.logger.info(f"📊 {item['service']}: ({item['__entity_id__']})")
-
+            
         except Exception as e:
             self.logger.error(f"❌ 获取服务实体映射失败: {e}")
             return {}
@@ -96,18 +96,18 @@ class MinimalMetricAgent:
             # 第1步：获取pod实体信息以建立应用映射
             pod_app_mapping = self._get_pod_application_mapping(start_ts, end_ts)
             
-
+            
             # 第2步：获取K8s golden metrics
             if 'business_apps' not in pod_app_mapping:
                 self.logger.warning("⚠️ 未找到业务应用映射")
                 return {}
-                
+            
             self.logger.info(f"🔍 K8s数据查询")
             self.logger.info(f"   🕐 时间范围: {start_time} ~ {end_time} ({start_ts} ~ {end_ts})")
             self.logger.info(f"   🕐 时间戳差异: {end_ts - start_ts}秒 ({(end_ts - start_ts)/60:.1f}分钟)")
             
             k8s_metrics = {}
-
+            
             for app, pods in pod_app_mapping['business_apps'].items():
                 if app not in self.apm_services:
                     continue
@@ -152,11 +152,11 @@ class MinimalMetricAgent:
             # 返回按Pod组织的K8s指标数据
             self.logger.info(f"✅ K8s指标收集完成: {len(k8s_metrics)}个应用, {sum(len(pod_data) for pod_data in k8s_metrics.values())}个Pod")
             return k8s_metrics
-                
+            
         except Exception as e:
             self.logger.error(f"❌ Failed to fetch K8s metrics with app info: {e}")
             return {}
-
+    
     def _get_pod_application_mapping(self, start_ts: int, end_ts: int) -> Dict[str, Dict]:
         """获取pod到应用的映射关系"""
         business_apps = {}
@@ -199,7 +199,7 @@ class MinimalMetricAgent:
                         business_apps[app_name] = []
                     
                     business_apps[app_name].append({
-                        'name': pod_name,
+                                            'name': pod_name,
                         'entity_id': entity_id,
                         'entity_type': entity_type
                     })
@@ -211,7 +211,7 @@ class MinimalMetricAgent:
                 return {"business_apps": business_apps}
             else:
                 return {"business_apps": {}}
-                
+            
         except Exception as e:
             self.logger.error(f"❌ 获取Pod应用映射失败: {e}")
             return {"business_apps": {}}
@@ -220,19 +220,38 @@ class MinimalMetricAgent:
         """从pod名称中提取服务名称，去除K8s生成的后缀
         
         Examples:
+            'cart-ds-6kgk6' -> 'cart' (DaemonSet格式)
+            'cart-7d8f6c4b5d-xyz12' -> 'cart' (Deployment格式)
+            'cart-abc123' -> 'cart' (一般格式)
             'loongcollector-ds-6kgk6' -> 'loongcollector'
-            'nginx-deployment-7d8f6c4b5d-xyz12' -> 'nginx-deployment'
-            'redis-master-abc123' -> 'redis-master'
+            'frontend-proxy-asdfaasdf-23r23r' -> 'frontend-proxy'
         """
         import re
         
-        # 模式2: Deployment格式 'name-xxxxxxxxx-xxxxx'
-        # 通常deployment会有两层随机后缀
+        # 模式1: DaemonSet格式 'name-ds-xxxxx'
+        ds_match = re.match(r'^(.+?)-ds-[a-z0-9]+$', pod_name)
+        if ds_match:
+            if self.debug:
+                self.logger.info(f"🔍 DaemonSet模式匹配: {pod_name} -> {ds_match.group(1)}")
+            return ds_match.group(1)
+        
+        # 模式2: Deployment格式 'name-xxxxxxxxx-xxxxx' (双层随机后缀)
         deployment_match = re.match(r'^(.+?)-[a-z0-9]{8,}-[a-z0-9]{5}$', pod_name)
         if deployment_match:
+            if self.debug:
+                self.logger.info(f"🔍 Deployment模式匹配: {pod_name} -> {deployment_match.group(1)}")
             return deployment_match.group(1)
+        
+        # 模式3: 一般格式 'name-xxxxx' (单层随机后缀，至少5个字符)
+        general_match = re.match(r'^(.+?)-[a-z0-9]{5,}$', pod_name)
+        if general_match:
+            if self.debug:
+                self.logger.info(f"🔍 一般模式匹配: {pod_name} -> {general_match.group(1)}")
+            return general_match.group(1)
                 
-        # 如果没有匹配到模式，返回原名称
+        # 如果没有匹配到任何模式，返回原名称
+        if self.debug:
+            self.logger.warning(f"⚠️ 无法解析pod名称: {pod_name}，返回原名称")
         return pod_name
 
     def _extract_service_from_pod(self, pod_name: str) -> str:
@@ -241,26 +260,40 @@ class MinimalMetricAgent:
         clean_name = self._clean_pod_name_to_service(pod_name)
         
         # 业务服务映射规则 - 基于实际观察的pod命名规律
+        # 优化：增加精确匹配和部分匹配的优先级
         service_patterns = {
             'payment': ['payment', 'pay'],
             'checkout': ['checkout', 'order'],
             'inventory': ['inventory', 'stock'],
-            'cart': ['cart', 'shopping'],
-            'ad': ['ad', 'advertisement'],
-            'frontend': ['frontend', 'web', 'ui'],
-            'user': ['user', 'account'],
+            'cart': ['cart', 'shopping', 'shopping-cart'],
+            'ad': ['ad', 'advertisement', 'ads'],
+            'frontend': ['frontend', 'web', 'ui', 'frontend-proxy'],
+            'user': ['user', 'account', 'auth'],
             'product': ['product', 'catalog'],
-            'recommendation': ['recommend', 'suggestion'],
+            'recommendation': ['recommendation', 'recommend', 'suggestion'],
             'shipping': ['shipping', 'delivery'],
-            'loongcollector': ['loongcollector', 'collector']
+            'loongcollector': ['loongcollector', 'collector'],
+            'fraud-detection': ['fraud-detection', 'fraud'],
+            'currency': ['currency', 'curr'],
+            'email': ['email', 'mail']
         }
         
         clean_lower = clean_name.lower()
         
-        # 尝试匹配服务模式
+        # 第一轮：精确匹配优先（避免子字符串误匹配）
+        for service, patterns in service_patterns.items():
+            for pattern in patterns:
+                if clean_lower == pattern:
+                    if self.debug:
+                        self.logger.info(f"🎯 精确匹配: {clean_name} -> {service}")
+                    return service
+        
+        # 第二轮：部分匹配（保持向后兼容性）
         for service, patterns in service_patterns.items():
             for pattern in patterns:
                 if pattern in clean_lower:
+                    if self.debug:
+                        self.logger.info(f"🔍 部分匹配: {clean_name} -> {service} (通过模式: {pattern})")
                     return service
         
         # 如果没有匹配的特定服务，使用清理后的名称
@@ -290,7 +323,7 @@ class MinimalMetricAgent:
             if not service_mapping or service_name not in service_mapping:
                 self.logger.warning(f"⚠️ 服务 '{service_name}' 未找到实体映射")
                 return {}
-            
+                
             entity_id = service_mapping[service_name]
             self.logger.info(f"🔍 APM数据查询: {service_name} -> {entity_id}")
             
@@ -330,7 +363,7 @@ class MinimalMetricAgent:
             else:
                 self.logger.warning(f"⚠️ {service_name}: APM指标获取失败")
                 return {}
-                
+            
         except Exception as e:
             self.logger.error(f"❌ APM指标获取异常 {service_name}: {e}")
             return {}
@@ -356,37 +389,37 @@ class MinimalMetricAgent:
             }
         else:
             # MCP模式：从MCP服务获取数据
-            # Fetch K8s golden metrics
+        # Fetch K8s golden metrics
             k8s_metrics = self._try_fetch_k8s_golden_metrics(start_time, end_time)
         
-            # Fetch APM service metrics for key services
-            apm_metrics = {}
-            key_services = self.apm_services
-            
-            for service in key_services:
-                apm_metrics[service] = {}
-                # 新函数一次性获取一个服务的所有指标
-                service_metrics = self._try_fetch_apm_golden_metrics(service, start_time, end_time)                                
-                if service_metrics and service in service_metrics:
-                    service_data = service_metrics[service]
-                    # 只提取目标指标
-                    target_metrics = ["request_count", "error_count", "avg_request_latency_seconds"]
-                    
-                    for metric in target_metrics:
-                        if metric in service_data and isinstance(service_data[metric], dict):
-                            # 提取values列表以保持原有格式兼容性
-                            metric_data = service_data[metric]
-                            if 'values' in metric_data:
-                                apm_metrics[service][metric] = {
-                                    "values": metric_data['values'],
-                                    "timestamps": metric_data['timestamps']
-                                }
+        # Fetch APM service metrics for key services
+        apm_metrics = {}
+        key_services = self.apm_services
         
-            return {
-                'k8s_golden_metrics': k8s_metrics,
-                'apm_service_metrics': apm_metrics
-            }
-    
+        for service in key_services:
+            apm_metrics[service] = {}
+            # 新函数一次性获取一个服务的所有指标
+            service_metrics = self._try_fetch_apm_golden_metrics(service, start_time, end_time)                                
+            if service_metrics and service in service_metrics:
+                service_data = service_metrics[service]
+                # 只提取目标指标
+                target_metrics = ["request_count", "error_count", "avg_request_latency_seconds"]
+                
+                for metric in target_metrics:
+                    if metric in service_data and isinstance(service_data[metric], dict):
+                        # 提取values列表以保持原有格式兼容性
+                        metric_data = service_data[metric]
+                        if 'values' in metric_data:
+                            apm_metrics[service][metric] = {
+                                "values": metric_data['values'],
+                                "timestamps": metric_data['timestamps']
+                            }
+        
+        return {
+            'k8s_golden_metrics': k8s_metrics,
+            'apm_service_metrics': apm_metrics
+        }
+        
     def analyze(self, evidence_chain: EvidenceChain) -> Dict[str, Any]:
         """分析指标数据 - 支持本地模式"""
         mode_desc = "本地模式" if self.local_mode else "MCP模式"

@@ -1,0 +1,13 @@
+{
+  "problem_id": "011",
+  "time_range": "2025-08-28 23:18:32 ~ 2025-08-28 23:22:32",
+  "execution_time": 45.798262,
+  "root_causes": [
+    "checkout.cpu"
+  ],
+  "evidences": [
+    "根据异常检测结果，'checkout'服务出现了多个严重的CPU尖刺（cpu_spike）异常，这些异常的置信度均为1.00，且变化幅度巨大（+513.5%、+254.0%、+135.8%等）。这表明'checkout'服务的CPU资源使用出现了严重瓶颈，是导致该服务性能下降和可能影响其他依赖服务（如currency、frontend等出现延迟）的根本原因。因此，根因为'checkout.cpu'。"
+  ],
+  "analysis_timestamp": "2025-09-28T13:58:31.770131",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_135123.log"
+}

@@ -1,0 +1,133 @@
+{
+  "evaluation_timestamp": "2025-09-28T14:17:16.175591",
+  "summary": {
+    "total_problems": 10,
+    "correct_count": 5,
+    "accuracy": 0.5,
+    "average_f1": 0.5666666666666667,
+    "total_score": 56.666666666666664
+  },
+  "detailed_results": [
+    {
+      "problem_id": "004",
+      "ground_truth": [
+        "payment.Failure"
+      ],
+      "predicted": [
+        "payment.Failure"
+      ],
+      "f1_score": 1.0,
+      "is_correct": true,
+      "execution_time": 58.187983
+    },
+    {
+      "problem_id": "005",
+      "ground_truth": [
+        "ad.cpu"
+      ],
+      "predicted": [
+        "ad.Failure"
+      ],
+      "f1_score": 0.0,
+      "is_correct": false,
+      "execution_time": 46.247291
+    },
+    {
+      "problem_id": "006",
+      "ground_truth": [
+        "cart.cpu"
+      ],
+      "predicted": [
+        "ad.cpu"
+      ],
+      "f1_score": 0.0,
+      "is_correct": false,
+      "execution_time": 42.039774
+    },
+    {
+      "problem_id": "007",
+      "ground_truth": [
+        "ad.Failure"
+      ],
+      "predicted": [
+        "ad.Failure"
+      ],
+      "f1_score": 1.0,
+      "is_correct": true,
+      "execution_time": 62.9884
+    },
+    {
+      "problem_id": "008",
+      "ground_truth": [
+        "ad.cpu"
+      ],
+      "predicted": [
+        "ad.cpu"
+      ],
+      "f1_score": 1.0,
+      "is_correct": true,
+      "execution_time": 52.23592
+    },
+    {
+      "problem_id": "009",
+      "ground_truth": [
+        "recommendation.cpu"
+      ],
+      "predicted": [
+        "recommendation.cpu",
+        "recommendation.memory"
+      ],
+      "f1_score": 0.6666666666666666,
+      "is_correct": false,
+      "execution_time": 56.610229
+    },
+    {
+      "problem_id": "010",
+      "ground_truth": [
+        "cart.Failure"
+      ],
+      "predicted": [
+        "ad.cpu"
+      ],
+      "f1_score": 0.0,
+      "is_correct": false,
+      "execution_time": 64.23829
+    },
+    {
+      "problem_id": "011",
+      "ground_truth": [
+        "checkout.cpu"
+      ],
+      "predicted": [
+        "checkout.cpu"
+      ],
+      "f1_score": 1.0,
+      "is_correct": true,
+      "execution_time": 45.798262
+    },
+    {
+      "problem_id": "012",
+      "ground_truth": [
+        "ad.Failure"
+      ],
+      "predicted": [
+        "ad.cpu"
+      ],
+      "f1_score": 0.0,
+      "is_correct": false,
+      "execution_time": 57.13155
+    },
+    {
+      "problem_id": "013",
+      "ground_truth": [
+        "payment.Failure"
+      ],
+      "predicted": [
+        "payment.Failure"
+      ],
+      "f1_score": 1.0,
+      "is_correct": true,
+      "execution_time": 46.058889
+    }
+  ]
+}
