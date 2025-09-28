@@ -152,8 +152,14 @@ async def enhanced_anomaly_based_rca(
         
         # Step 3: 检查异常数量
         if not anomalies:
-            logger.warning("⚠️  未检测到任何异常，无法进行根因分析")
-            raise RuntimeError("未检测到系统异常，无法进行根因分析")
+            logger.warning("⚠️  未检测到任何异常，返回空的分析结果")
+            return {
+                "root_causes": [],
+                "evidences": ["未检测到系统异常，可能系统运行正常或数据不足"],
+                "analysis_method": "enhanced_anomaly_based_rca",
+                "anomaly_count": 0,
+                "confidence": 0.0
+            }
         
         # Step 4: 使用ReactAgent进行智能分析
         logger.info("🧠 Step 2: 使用ReactAgent进行智能分析...")

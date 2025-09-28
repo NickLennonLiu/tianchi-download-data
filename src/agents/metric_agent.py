@@ -24,14 +24,15 @@ class MinimalMetricAgent:
         else:
             # MCP模式：初始化MCP客户端
             self.mcp_client = MinimalMCPClient(debug=debug)
-        
-        # Initialize MCP connection
-        if not self.mcp_client._initialize_connection():
-            raise RuntimeError("Failed to initialize MCP connection")
+            
+            # Initialize MCP connection
+            if not self.mcp_client._initialize_connection():
+                raise RuntimeError("Failed to initialize MCP connection")
+            
+            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (MCP模式)")
         
         # Service to Entity ID mapping (cached)
         self._service_entity_mapping = None
-        self.logger.info(f"✅ MinimalMetricAgent初始化完成 (MCP模式)")
         
         # APM service list (共用)
         self.apm_services = ["accounting", "ad", "cart", "checkout", "currency", 

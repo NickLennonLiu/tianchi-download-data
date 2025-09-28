@@ -16,7 +16,7 @@ import logging
 from pathlib import Path
 
 # 添加项目路径
-project_root = os.path.dirname(os.path.abspath(__file__))
+project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, project_root)
 
 from src.agents.log_agent import MinimalLogAgent
