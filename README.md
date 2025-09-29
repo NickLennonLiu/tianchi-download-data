@@ -23,8 +23,10 @@ venv\Scripts\activate     # Windows
 
 ### 2. 安装依赖
 
+使用 [uv](https://github.com/astral-sh/uv) 同步项目依赖：
+
 ```bash
-pip install -r requirements.txt
+uv sync
 ```
 
 ### 3. 设置环境变量
@@ -46,7 +48,7 @@ export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 #### **完整版 (需要可视化依赖)**
 ```bash
 # 先安装可视化依赖
-pip install matplotlib pandas seaborn numpy
+uv add matplotlib pandas seaborn numpy
 
 # 全量A榜批量对比分析 (推荐本地模式)
 python run_comparative_rca.py dataset/A榜题目.jsonl --local-mode
@@ -110,6 +112,22 @@ export PYTHONPATH=$(pwd)
 # 运行主程序
 python src/main.py --help
 ```
+
+## 可观测性接入（ARMS）
+
+参考[手动安装Python探针](https://help.aliyun.com/zh/arms/application-monitoring/user-guide/manually-install-the-python-probe#2252f3a2c1i3z)文档，设置环境变量：
+```bash
+export ARMS_APP_NAME=your_app_name
+export ARMS_REGION_ID=your_region_id
+export ARMS_LICENSE_KEY=your_license_key
+```
+
+使用 `aliyun-instrument` 启动应用：
+```bash
+aliyun-instrument python run_aiops_rca.py --single --local-mode
+```
+
+详细使用方法：[LLM 大语言模型应用/推理服务接入 ARMS](https://help.aliyun.com/zh/arms/application-monitoring/user-guide/use-the-arms-agent-for-python-to-monitor-llm-applications)
 
 ## 项目结构
 
