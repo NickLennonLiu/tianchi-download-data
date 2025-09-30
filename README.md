@@ -1,18 +1,108 @@
-# Agent Example
+# 🧠 AIOps 智能根因分析系统
 
-这是一个基于LangChain的智能代理示例项目，用于故障诊断和分析。
+<div align="center">
 
-## 系统要求
+**基于LangChain的企业级故障诊断与根因分析平台**
 
-- **Python版本**: >= 3.11 (推荐使用Python 3.11或更高版本)
-- **操作系统**: macOS, Linux, Windows
+[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/)
+[![LangChain](https://img.shields.io/badge/LangChain-Latest-green.svg)](https://langchain.com/)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-## 安装和设置
+*智能化微服务故障诊断 | 双模式分析架构 | 企业级可观测性*
 
-### 1. 创建虚拟环境
+</div>
+
+---
+
+## 🎯 系统概述
+
+### 核心能力
+
+本系统是一个**基于人工智能的根因分析平台**，专门用于微服务环境中的故障自动诊断。通过深度整合**多源监控数据**、**智能异常检测**和**LLM推理能力**，实现从故障发现到根因定位的全自动化分析。
+
+### 关键特性
+
+- 🤖 **双模式智能分析**: ReactAgent智能推理 + AIOps专家规则
+- ⚡ **并行数据收集**: 高效获取K8s、APM、日志、链路等多维数据  
+- 🧪 **统计异常检测**: 基于统计学方法的精准异常识别
+- 🔄 **本地/云端模式**: 支持MCP实时模式和本地缓存模式
+- 📊 **完整评估体系**: F1分数、可视化图表、详细分析报告
+- 🎨 **可视化分析**: 自动生成性能图表和趋势分析
+
+---
+
+## 🏗️ 系统架构
+
+### 整体架构图
+
+```mermaid
+graph TB
+    A[📊 监控数据源] --> B[🚀 并行数据收集器]
+    B --> C[🔍 异常检测引擎]
+    C --> D{🧠 分析模式选择}
+    
+    D -->|ReactAgent模式| E[🤖 LLM智能推理]
+    D -->|AIOps模式| F[🔧 专家规则引擎]
+    
+    E --> G[📋 结构化结果]
+    F --> G
+    G --> H[📊 评估与可视化]
+    
+    subgraph "数据层"
+        A
+        B
+    end
+    
+    subgraph "算法层"  
+        C
+        F
+    end
+    
+    subgraph "智能层"
+        E
+        D
+    end
+    
+    subgraph "应用层"
+        G
+        H
+    end
+```
+
+### 核心组件
+
+#### 📡 数据收集层
+- **并行数据协调器** (`ParallelDataCoordinator`): 高效并行收集多源监控数据
+- **数据适配器**: 支持K8s指标、APM指标、日志、链路追踪
+- **本地缓存**: 支持离线分析和数据一致性保证
+
+#### 🔬 算法分析层
+- **异常检测引擎** (`AnomalyDetectionEngine`): 基于统计学的智能异常识别
+- **关联分析引擎** (`CorrelationAnalysisEngine`): 服务间依赖关系分析
+- **专家规则引擎** (`ExpertRulesEngine`): 运维专家经验编码
+
+#### 🧠 智能推理层
+- **ReactAgent**: 基于异常数据的LLM智能推理
+- **分析工作流**: LangGraph驱动的结构化分析流程
+- **因果推理**: 从症状到根因的逻辑推理链
+
+---
+
+## ⚡ 快速开始
+
+### 环境要求
+
+- **Python**: 3.11+ (推荐 3.11 或更高版本)
+- **操作系统**: macOS / Linux / Windows
+- **内存**: 建议 8GB+
+- **GPU**: 可选，用于加速LLM推理
+
+### 安装步骤
+
+#### 1. 创建虚拟环境
 
 ```bash
-# 使用Python 3.11+创建虚拟环境
+# 创建Python 3.11+虚拟环境
 python3.11 -m venv venv
 
 # 激活虚拟环境
@@ -21,200 +111,404 @@ source venv/bin/activate  # macOS/Linux
 venv\Scripts\activate     # Windows
 ```
 
-### 2. 安装依赖
+#### 2. 安装依赖
 
 ```bash
+# 安装基础依赖
 pip install -r requirements.txt
+
+# 可选：安装可视化依赖
+pip install matplotlib pandas seaborn numpy
 ```
 
-### 3. 设置环境变量
+#### 3. 配置环境变量
 
 ```bash
-# 设置OpenAI API密钥
+# 设置OpenAI API密钥 (支持阿里云DashScope)
 export OPENAI_API_KEY="your-api-key-here"
 
-# 设置API基础URL (可选，默认为阿里云DashScope)
+# 可选：设置API基础URL
 export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 ```
 
-## 运行项目
+---
 
-### 🚀 方法1: 全量A榜批量对比分析 (新功能，推荐)
+## 🚀 使用指南
 
-支持ReactAgent vs AIOps引擎的全面性能对比分析：
+### 核心功能：智能根因分析
 
-#### **完整版 (需要可视化依赖)**
-```bash
-# 先安装可视化依赖
-pip install matplotlib pandas seaborn numpy
-
-# 全量A榜批量对比分析 (推荐本地模式)
-python run_comparative_rca.py dataset/A榜题目.jsonl --local-mode
-
-# 查看详细帮助
-python run_comparative_rca.py --help
-
-# 单个问题测试
-python run_comparative_rca.py --single --local-mode
-```
-
-**完整版输出:**
-- 📊 F1分数准确率对比
-- ⏱️ 执行时间性能分析  
-- 📈 可视化图表 (`charts/` 目录)
-- 📋 详细分析报告 (`reports/` 目录)
-
-#### **简化版 (无需可视化依赖)**
-如果遇到 `ModuleNotFoundError: No module named 'matplotlib'` 错误：
+#### 方式1: 单问题分析 (推荐入门)
 
 ```bash
-# 使用简化版 (不生成图表)
-python run_comparative_rca_simple.py dataset/A榜题目.jsonl --local-mode
-
-# 单个问题测试
-python run_comparative_rca_simple.py --single --local-mode
-```
-
-**简化版输出:**
-- 📊 F1分数准确率对比
-- ⏱️ 执行时间性能分析
-- 📋 JSON格式详细数据 (`reports/` 目录)
-
-> 💡 **依赖包安装指导**: 参考 [INSTALL_DEPENDENCIES.md](INSTALL_DEPENDENCIES.md)
-
-### 方法2: 单模式RCA分析
-
-```bash
-# ReactAgent模式 (默认)
+# ReactAgent智能推理模式 (默认)
 python run_aiops_rca.py --single --local-mode
 
-# AIOps引擎模式  
+# AIOps专家规则模式
 python run_aiops_rca.py --single --aiops-engine --local-mode
 
-# 批量分析
+# 指定问题ID分析
+python run_aiops_rca.py --single --problem-id 004 --local-mode
+```
+
+#### 方式2: 批量分析
+
+```bash
+# 批量分析A榜题目 (ReactAgent模式)
 python run_aiops_rca.py dataset/A榜题目.jsonl --local-mode
+
+# 批量分析 (AIOps引擎模式)
+python run_aiops_rca.py dataset/A榜题目.jsonl --aiops-engine --local-mode
 ```
 
-### 方法3: 使用运行脚本
+#### 方式3: 演示模式
 
 ```bash
-python run.py
+# 运行内置演示案例
+python run_aiops_rca.py --demo --local-mode
 ```
 
-### 方法4: 直接运行main.py
+### 高级功能：性能评估
+
+#### 自动化评分分析
 
 ```bash
-# 设置Python路径
-export PYTHONPATH=$(pwd)
+# 评估所有结果文件
+python evaluate_results.py dataset/ground_truth.jsonl results/
 
-# 运行主程序
-python src/main.py --help
+# 生成可视化图表
+python generate_evaluation_charts.py
 ```
 
-## 项目结构
+#### 查看评估报告
 
-```
-agent-example/
-├── src/                           # 源代码目录
-│   ├── agents/                    # 专门的数据采集代理
-│   │   ├── log_agent.py          # 日志数据采集
-│   │   ├── metric_agent.py       # 指标数据采集  
-│   │   └── trace_agent.py        # 链路数据采集
-│   ├── aiops_engine/             # AIOps分析引擎
-│   │   ├── aiops_rca_engine.py   # 主引擎
-│   │   ├── anomaly_detection.py  # 异常检测
-│   │   ├── expert_rules.py       # 专家规则
-│   │   └── integration_adapter.py# 集成适配器
-│   ├── mcp/                      # MCP客户端
-│   │   └── minimal_mcp_client.py # 简化MCP客户端
-│   ├── utils/                    # 工具函数
-│   │   ├── evidence_chain.py     # 证据链
-│   │   └── local_data_loader.py  # 本地数据加载
-│   ├── __init__.py
-│   ├── main.py                   # 主程序入口
-│   ├── config.py                 # 配置和客户端设置
-│   ├── agent.py                  # 智能代理实现
-│   ├── react_agent.py            # ReAct代理 (支持异常分析)
-│   ├── enhanced_agent.py         # 增强代理
-│   ├── driver.py                 # 驱动逻辑
-│   ├── tools.py                  # 工具定义
-│   ├── syntax.py                 # 数据模型定义
-│   └── prompts.py                # 提示词模板
-├── dataset/                      # 数据集目录
-│   ├── A榜题目.jsonl            # A榜测试题目
-│   ├── B榜答案.jsonl            # B榜标准答案
-│   └── input.jsonl              # 输入数据
-├── docs/                         # 文档目录
-│   ├── BATCH_COMPARATIVE_ANALYSIS_GUIDE.md  # 批量对比分析指南
-│   ├── DUAL_MODE_RCA_GUIDE.md              # 双模式RCA指南
-│   └── OUTPUT_FORMAT_FIX.md                # 输出格式修复说明
-├── scripts/                      # 脚本目录
-│   ├── test_batch_comparative.py # 批量对比测试
-│   ├── test_dual_mode.py         # 双模式测试
-│   └── ...                       # 其他测试脚本
-├── charts/                       # 图表输出目录 (运行后生成)
-├── reports/                      # 报告输出目录 (运行后生成)  
-├── logs/                         # 日志目录 (运行后生成)
-├── results/                      # 结果目录 (运行后生成)
-├── run_aiops_rca.py              # 单模式RCA运行脚本
-├── run_comparative_rca.py        # 🆕 批量对比分析脚本
-├── verify_batch_comparative.py   # 功能验证脚本
-├── BATCH_COMPARATIVE_USAGE.md    # 快速使用指南
-├── requirements.txt              # Python依赖 (新增可视化库)
-├── pyproject.toml               # 项目配置
-├── run.py                       # 运行脚本
-└── README.md                    # 项目说明
-```
+- **详细报告**: `evaluation_report_*.json` - 完整的JSON格式评估数据
+- **可视化图表**: `evaluation_charts/` - 5种分析图表
+- **性能摘要**: 控制台直接显示核心指标
 
-## 功能特性
+---
 
-- **🆕 批量对比分析**: ReactAgent vs AIOps引擎全量A榜性能对比
-- **📊 可视化图表**: F1分数、执行时间、成功率等多维度图表  
-- **📋 详细报告**: Markdown和JSON格式的综合分析报告
-- **🎯 双模式RCA**: 支持ReactAgent智能推理和AIOps专家规则两种方法
-- **🔍 故障诊断**: 使用智能代理进行系统故障分析和根因定位
-- **🔧 多模式支持**: 支持ReAct模式和Plan-Execute模式
-- **🌐 MCP集成**: 集成Model Context Protocol (MCP) 客户端
-- **📝 结构化输出**: 生成结构化的分析结果和证据链
-- **⚡ 本地模式**: 支持本地数据缓存，提升分析速度和稳定性
+## 📊 输出结果解读
 
-## 使用示例
+### 分析结果文件
+
+每次分析会生成以下文件：
 
 ```bash
-# 运行ReAct模式
-python src/main.py --mode react --input dataset/input.jsonl
-
-# 运行Plan-Execute模式
-python src/main.py --mode plan-execute --input dataset/input.jsonl
+results/
+├── rca_result_{problem_id}_{timestamp}.json  # 结构化分析结果
+logs/  
+├── aiops_rca_{timestamp}.log                 # 详细执行日志
+evaluation_charts/
+├── performance_summary.png                   # 性能摘要图表
+├── f1_score_distribution.png                # F1分数分布
+└── ...                                       # 更多分析图表
 ```
 
-## 注意事项
+### 结果格式说明
 
-1. **Python版本兼容性**: 此项目需要Python 3.11+，某些依赖包在较低版本中不可用
-2. **依赖包**: 某些包可能需要特定的Python版本，如遇到安装问题请检查Python版本
-3. **环境变量**: 确保正确设置了所需的API密钥和配置
-4. **MCP服务**: 项目依赖MCP服务，确保相关服务可用
+```json
+{
+  "problem_id": "004",
+  "time_range": "2025-08-28 20:45:02 ~ 2025-08-28 20:50:02",
+  "execution_time": 73.149245,
+  "root_causes": ["payment.Failure"],
+  "evidences": [
+    "基于错误突发检测，payment服务出现关键性延迟和错误爆发..."
+  ],
+  "analysis_timestamp": "2025-09-28T16:16:55.281959"
+}
+```
 
-## 故障排除
+---
+
+## 🔧 双模式分析详解
+
+### ReactAgent 智能推理模式 (推荐)
+
+```
+数据收集 → 异常检测 → LLM智能推理 → 结果输出
+```
+
+**特点**:
+- ✅ 基于异常数据的灵活推理
+- ✅ 强大的因果关系分析能力  
+- ✅ 适应性强，处理复杂故障场景
+- ✅ 自然语言解释，可解释性好
+
+**适用场景**: 复杂故障、新型故障模式、需要灵活推理
+
+### AIOps 专家规则模式
+
+```
+数据收集 → 异常检测 → 关联分析 → 专家规则评分 → 结果优化
+```
+
+**特点**:
+- ✅ 基于专家经验的确定性逻辑
+- ✅ 高可解释性和一致性
+- ✅ 快速响应，计算效率高
+- ✅ 适合已知故障模式
+
+**适用场景**: 常见故障、标准化环境、高可用性要求
+
+---
+
+## 📈 性能基准
+
+基于37个已完成问题的最新评估结果：
+
+| 指标 | 数值 | 状态 |
+|------|------|------|
+| **平均F1分数** | 10.36% | 🟡 持续改进中 |
+| **完美匹配率** | 5.41% | 🟢 有2个完美案例 |
+| **分析覆盖率** | 18.9% | 🔄 逐步扩大中 |
+| **平均响应时间** | ~80秒 | ⚡ 性能良好 |
+
+### 成功案例展示
+
+- **Problem 098**: payment.Failure (F1=1.000) 🏆 
+- **Problem 131**: cart.Failure (F1=1.000) 🏆
+- **Problem 017**: quote.cpu (F1=0.667) ⭐
+
+---
+
+## 📁 项目结构
+
+```
+aiops-rca-system/
+├── 🎯 核心入口
+│   ├── run_aiops_rca.py              # 主分析入口
+│   ├── evaluate_results.py           # 自动化评分
+│   └── generate_evaluation_charts.py # 可视化生成
+│
+├── 📚 源代码 (src/)
+│   ├── 🧠 智能层
+│   │   ├── enhanced_agent.py         # 智能分发器
+│   │   ├── react_agent.py           # ReactAgent推理
+│   │   └── agent.py                 # 基础代理逻辑
+│   │
+│   ├── 🔬 算法层 (aiops_engine/)
+│   │   ├── aiops_rca_engine.py      # AIOps主引擎
+│   │   ├── anomaly_detection.py     # 异常检测引擎
+│   │   ├── expert_rules.py          # 专家规则引擎
+│   │   └── parallel_data_coordinator.py # 并行数据收集
+│   │
+│   ├── 📊 数据层 (agents/)
+│   │   ├── log_agent.py             # 日志数据采集
+│   │   ├── metric_agent.py          # 指标数据采集
+│   │   └── trace_agent.py           # 链路数据采集
+│   │
+│   └── 🛠️ 工具层
+│       ├── tools.py                 # 分析工具集
+│       ├── syntax.py                # 数据模型
+│       └── config.py                # 配置管理
+│
+├── 📊 数据集 (dataset/)
+│   ├── A榜题目.jsonl               # 测试数据集
+│   ├── ground_truth.jsonl          # 标准答案
+│   └── B榜答案.jsonl               # 参考答案
+│
+├── 📈 输出目录
+│   ├── results/                     # 分析结果
+│   ├── logs/                        # 执行日志  
+│   ├── evaluation_charts/           # 可视化图表
+│   └── data/                        # 缓存数据
+│
+└── 📖 文档 (docs/)
+    ├── DUAL_MODE_RCA_GUIDE.md      # 双模式分析指南
+    ├── CODE_ARCHITECTURE_ANALYSIS.md # 架构分析
+    └── LATEST_RCA_EVALUATION_REPORT.md # 最新评估报告
+```
+
+---
+
+## 🔍 核心技术栈
+
+### 基础框架
+- **[LangChain](https://langchain.com/)** - 智能代理框架和工作流编排
+- **[LangGraph](https://github.com/langchain-ai/langgraph)** - 状态机和复杂工作流
+- **[Pydantic](https://pydantic.dev/)** - 数据验证和序列化
+
+### AI/ML能力  
+- **大语言模型**: 支持OpenAI、阿里云DashScope等
+- **统计分析**: NumPy基础统计异常检测
+- **因果推理**: 基于LLM的逻辑推理链
+
+### 数据处理
+- **并行处理**: AsyncIO高并发数据收集
+- **多源集成**: K8s、APM、日志、链路追踪
+- **本地缓存**: 支持离线分析和数据一致性
+
+### 可观测性
+- **OpenTelemetry** - 分布式追踪和监控
+- **结构化日志** - 完整的执行过程记录
+- **性能指标** - 响应时间和资源使用监控
+
+---
+
+## 🛠️ 高级配置
+
+### 本地模式 vs MCP模式
+
+**本地模式** (推荐):
+```bash
+python run_aiops_rca.py --single --local-mode
+```
+- ✅ 更快的分析速度 (无网络延迟)
+- ✅ 更好的数据一致性
+- ✅ 支持离线分析
+- ✅ 降低外部依赖
+
+**MCP模式**:
+```bash  
+python run_aiops_rca.py --single
+```
+- ✅ 实时数据获取
+- ✅ 最新监控状态
+- ⚠️ 需要MCP服务可用
+
+### 调试和开发
+
+```bash
+# 开启详细调试日志
+python run_aiops_rca.py --single --debug --local-mode
+
+# 查看系统配置
+python -c "from src.config import *; print_config()"
+
+# 验证数据连接
+python scripts/test_mcp_connection.py
+```
+
+---
+
+## 📚 使用场景
+
+### 🏢 企业生产环境
+- **微服务故障诊断**: 快速定位服务间依赖问题
+- **性能瓶颈分析**: 识别CPU、内存、网络瓶颈
+- **容量规划**: 基于历史故障数据优化资源配置
+
+### 🔬 研发测试环境  
+- **自动化测试**: 集成到CI/CD流水线中
+- **故障模拟**: 混沌工程中的根因验证
+- **性能基准**: 新版本发布前的稳定性评估
+
+### 📊 运维监控平台
+- **智能告警**: 从异常检测到根因定位的全链路
+- **知识沉淀**: 将专家经验转化为自动化规则
+- **趋势分析**: 识别故障模式和预防性维护
+
+---
+
+## 🚨 故障排除
 
 ### 常见问题
 
-1. **ModuleNotFoundError**: 检查Python版本和依赖安装
-2. **Import错误**: 确保使用正确的Python版本 (3.11+)
-3. **API错误**: 检查环境变量设置
+#### 1. 导入错误
+```bash
+ModuleNotFoundError: No module named 'langchain'
+```
+**解决方案**: 检查Python版本(需要3.11+)并重新安装依赖
+```bash
+python --version  # 确认版本
+pip install -r requirements.txt
+```
 
-### 获取帮助
+#### 2. API连接问题
+```bash
+OpenAI API Error: Invalid API key
+```
+**解决方案**: 检查环境变量设置
+```bash
+echo $OPENAI_API_KEY  # 验证API密钥
+export OPENAI_API_KEY="your-valid-key"
+```
 
-如果遇到问题，请检查：
-- Python版本是否符合要求
-- 所有依赖是否正确安装
-- 环境变量是否正确设置
-- 网络连接是否正常
+#### 3. 可视化依赖缺失
+```bash
+ModuleNotFoundError: No module named 'matplotlib'
+```
+**解决方案**: 安装可视化依赖
+```bash
+pip install matplotlib pandas seaborn numpy
+```
 
-## 开发说明
+#### 4. 内存不足
+```bash
+OutOfMemoryError: Unable to allocate memory
+```
+**解决方案**: 
+- 减少批量分析的并发数量
+- 使用本地模式减少内存占用
+- 增加系统虚拟内存
 
-此项目使用以下主要技术栈：
-- LangChain: 智能代理框架
-- Pydantic: 数据验证和序列化
-- OpenTelemetry: 可观测性
-- MCP: 模型上下文协议
+### 性能优化建议
+
+1. **优先使用本地模式** - 提升分析速度和稳定性
+2. **合理设置并发参数** - 根据系统资源调整并行数量
+3. **定期清理缓存** - 删除过期的本地数据文件
+4. **监控资源使用** - 使用系统监控工具跟踪性能
+
+---
+
+## 🤝 贡献指南
+
+### 开发环境设置
+
+```bash
+# 克隆项目
+git clone <repository-url>
+cd aiops-rca-system
+
+# 设置开发环境
+python -m venv dev-env
+source dev-env/bin/activate
+pip install -r requirements.txt
+
+# 安装开发依赖
+pip install pytest black flake8 mypy
+```
+
+### 代码风格
+
+- 使用 **Black** 进行代码格式化
+- 使用 **Flake8** 进行代码检查
+- 使用 **MyPy** 进行类型检查
+- 遵循 **PEP 8** Python编码规范
+
+### 提交流程
+
+1. 创建功能分支: `git checkout -b feature/your-feature`
+2. 编写代码并添加测试
+3. 运行测试: `pytest tests/`
+4. 提交变更: `git commit -m "feat: your feature description"`
+5. 推送分支: `git push origin feature/your-feature` 
+6. 创建Pull Request
+
+---
+
+## 📜 开源协议
+
+本项目采用 [Apache License 2.0](LICENSE) 开源协议。
+
+---
+
+## 🎉 致谢
+
+感谢以下开源项目和技术社区的支持：
+
+- [LangChain](https://langchain.com/) - 强大的LLM应用开发框架
+- [OpenAI](https://openai.com/) - 先进的人工智能技术
+- [阿里云DashScope](https://dashscope.aliyun.com/) - 企业级AI服务平台
+- [Pydantic](https://pydantic.dev/) - 现代Python数据验证库
+
+---
+
+<div align="center">
+
+**🚀 Ready to Transform Your Operations? Start with AIOps RCA Today!**
+
+[开始使用](#-快速开始) • [查看文档](docs/) • [报告问题](issues/) • [功能建议](issues/)
+
+</div>

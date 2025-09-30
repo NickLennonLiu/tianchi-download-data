@@ -10,9 +10,13 @@ dependencies = [
     "langchain[openai]<=0.3.27",
     "langgraph>=0.6.7",
     "langmem>=0.0.29",
+    "matplotlib>=3.10.6",
     "mcp-server-aliyun-observability>=1.0.0a2",
+    "numpy>=2.3.3",
     "opentelemetry-api<=1.35.0",
+    "pandas>=2.3.2",
     "pip>=25.2",
+    "seaborn>=0.13.2",
 ]
 [[tool.uv.index]]
 url = "https://mirrors.aliyun.com/pypi/simple/"

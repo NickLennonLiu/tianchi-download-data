@@ -1,0 +1,923 @@
+{
+  "summary": {
+    "total_ground_truth_problems": 196,
+    "total_result_problems": 65,
+    "evaluated_problems": 57,
+    "missing_problems": 139,
+    "extra_problems": 8,
+    "average_f1_score": 0.0935672514619883,
+    "average_precision": 0.08771929824561403,
+    "average_recall": 0.10526315789473684,
+    "perfect_matches": 4,
+    "perfect_match_rate": 0.07017543859649122,
+    "evaluation_timestamp": "2025-09-29T17:50:59.135351"
+  },
+  "detailed_results": [
+    {
+      "problem_id": "002",
+      "predicted": [
+        "cart.cpu"
+      ],
+      "actual": [
+        "product-catalog.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "003",
+      "predicted": [
+        "product-catalog.cpu"
+      ],
+      "actual": [
+        "shipping.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "012",
+      "predicted": [
+        "currency.networkLatency"
+      ],
+      "actual": [
+        "currency.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "015",
+      "predicted": [
+        "payment.Failure"
+      ],
+      "actual": [
+        "payment.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "016",
+      "predicted": [
+        "shipping.cpu"
+      ],
+      "actual": [
+        "shipping.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "017",
+      "predicted": [
+        "quote.cpu",
+        "shipping.cpu"
+      ],
+      "actual": [
+        "quote.cpu"
+      ],
+      "f1_score": 0.6666666666666666,
+      "precision": 0.5,
+      "recall": 1.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "022",
+      "predicted": [
+        "ad.cpu",
+        "ad.memory"
+      ],
+      "actual": [
+        "ad.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "024",
+      "predicted": [
+        "ad.cpu"
+      ],
+      "actual": [
+        "ad.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "026",
+      "predicted": [
+        "load-generator.FloodHomepage"
+      ],
+      "actual": [
+        "frontend.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "028",
+      "predicted": [
+        "shipping.cpu",
+        "shipping.memory"
+      ],
+      "actual": [
+        "shipping.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "029",
+      "predicted": [
+        "load-generator.FloodHomepage"
+      ],
+      "actual": [
+        "checkout.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "031",
+      "predicted": [
+        "ad.Failure"
+      ],
+      "actual": [
+        "ad.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "032",
+      "predicted": [
+        "shipping.cpu",
+        "image-provider.cpu",
+        "payment.cpu"
+      ],
+      "actual": [
+        "ad.networkLoss"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "033",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "recommendation.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "036",
+      "predicted": [
+        "frontend.podKiller"
+      ],
+      "actual": [
+        "quote.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "037",
+      "predicted": [
+        "product-catalog.cpu",
+        "product-catalog.memory",
+        "product-catalog.networkLatency"
+      ],
+      "actual": [
+        "payment.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "038",
+      "predicted": [
+        "frontend.podKiller"
+      ],
+      "actual": [
+        "payment.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "039",
+      "predicted": [
+        "frontend.podKiller"
+      ],
+      "actual": [
+        "accounting.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "040",
+      "predicted": [
+        "ad.Failure"
+      ],
+      "actual": [
+        "ad.Failure"
+      ],
+      "f1_score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "perfect_match": true
+    },
+    {
+      "problem_id": "041",
+      "predicted": [
+        "shipping.cpu"
+      ],
+      "actual": [
+        "image-provider.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "042",
+      "predicted": [
+        "accounting.cpu"
+      ],
+      "actual": [
+        "image-provider.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "043",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "payment.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "044",
+      "predicted": [
+        "ad.cpu",
+        "ad.memory"
+      ],
+      "actual": [
+        "checkout.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "045",
+      "predicted": [
+        "recommendation.networkLatency"
+      ],
+      "actual": [
+        "fraud-detection.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "046",
+      "predicted": [
+        "frontend.cpu",
+        "frontend.memory",
+        "recommendation.cpu",
+        "recommendation.memory"
+      ],
+      "actual": [
+        "checkout.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "047",
+      "predicted": [
+        "cart.cpu"
+      ],
+      "actual": [
+        "recommendation.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "048",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "accounting.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "049",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "checkout.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "050",
+      "predicted": [
+        "recommendation.Failure"
+      ],
+      "actual": [
+        "accounting.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "051",
+      "predicted": [
+        "frontend.podKiller"
+      ],
+      "actual": [
+        "inventory.Failure"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "052",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "email.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "053",
+      "predicted": [
+        "product-catalog.Failure"
+      ],
+      "actual": [
+        "product-catalog.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "054",
+      "predicted": [
+        "ad.Failure"
+      ],
+      "actual": [
+        "payment.Failure"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "055",
+      "predicted": [
+        "ad.cpu"
+      ],
+      "actual": [
+        "currency.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "056",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "email.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "057",
+      "predicted": [
+        "ad.Failure"
+      ],
+      "actual": [
+        "fraud-detection.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "058",
+      "predicted": [
+        "cart.Failure"
+      ],
+      "actual": [
+        "cart.Failure"
+      ],
+      "f1_score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "perfect_match": true
+    },
+    {
+      "problem_id": "098",
+      "predicted": [
+        "payment.Failure"
+      ],
+      "actual": [
+        "payment.Failure"
+      ],
+      "f1_score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "perfect_match": true
+    },
+    {
+      "problem_id": "099",
+      "predicted": [
+        "frontend.networkLatency"
+      ],
+      "actual": [
+        "checkout.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "102",
+      "predicted": [
+        "email.cpu",
+        "email.memory"
+      ],
+      "actual": [
+        "email.cpu"
+      ],
+      "f1_score": 0.6666666666666666,
+      "precision": 0.5,
+      "recall": 1.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "107",
+      "predicted": [
+        "ad.Failure"
+      ],
+      "actual": [
+        "ad.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "112",
+      "predicted": [
+        "frontend.cpu"
+      ],
+      "actual": [
+        "currency.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "115",
+      "predicted": [
+        "product-catalog.Failure"
+      ],
+      "actual": [
+        "product-catalog.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "116",
+      "predicted": [
+        "currency.cpu",
+        "currency.memory"
+      ],
+      "actual": [
+        "currency.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "117",
+      "predicted": [
+        "payment.Unreachable"
+      ],
+      "actual": [
+        "fraud-detection.cpu"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "119",
+      "predicted": [
+        "payment.Failure"
+      ],
+      "actual": [
+        "payment.memory"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "120",
+      "predicted": [
+        "currency.cpu"
+      ],
+      "actual": [
+        "frontend.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "121",
+      "predicted": [
+        "cart.Failure"
+      ],
+      "actual": [
+        "inventory.jvmChaos"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "122",
+      "predicted": [
+        "email.cpu"
+      ],
+      "actual": [
+        "inventory.jvmChaos"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "124",
+      "predicted": [
+        "cart.Failure"
+      ],
+      "actual": [
+        "cart.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "125",
+      "predicted": [
+        "fraud-detection.cpu",
+        "recommendation.cpu"
+      ],
+      "actual": [
+        "inventory.jvmChaos"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "126",
+      "predicted": [
+        "product-catalog.cpu"
+      ],
+      "actual": [
+        "currency.networkLatency"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "128",
+      "predicted": [
+        "checkout.Failure"
+      ],
+      "actual": [
+        "frontend.podKiller"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "129",
+      "predicted": [
+        "accounting.cpu"
+      ],
+      "actual": [
+        "inventory.podKiller"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "130",
+      "predicted": [
+        "cart.Failure"
+      ],
+      "actual": [
+        "inventory.jvmChaos"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    },
+    {
+      "problem_id": "131",
+      "predicted": [
+        "cart.Failure"
+      ],
+      "actual": [
+        "cart.Failure"
+      ],
+      "f1_score": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "perfect_match": true
+    },
+    {
+      "problem_id": "132",
+      "predicted": [
+        "quote.cpu"
+      ],
+      "actual": [
+        "cart.Failure"
+      ],
+      "f1_score": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "perfect_match": false
+    }
+  ],
+  "missing_problems_list": [
+    "059",
+    "060",
+    "061",
+    "064",
+    "065",
+    "067",
+    "070",
+    "071",
+    "072",
+    "073",
+    "074",
+    "079",
+    "082",
+    "085",
+    "086",
+    "095",
+    "097",
+    "103",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145",
+    "146",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "154",
+    "155",
+    "156",
+    "161",
+    "162",
+    "163",
+    "166",
+    "167",
+    "168",
+    "169",
+    "171",
+    "172",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "196",
+    "198",
+    "199",
+    "201",
+    "202",
+    "203",
+    "204",
+    "206",
+    "207",
+    "208",
+    "210",
+    "211",
+    "213",
+    "214",
+    "215",
+    "216",
+    "218",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "241",
+    "242",
+    "243",
+    "244",
+    "245",
+    "246",
+    "247",
+    "248",
+    "249",
+    "250",
+    "251",
+    "252",
+    "253",
+    "254",
+    "255",
+    "256",
+    "257",
+    "258",
+    "259",
+    "260",
+    "261",
+    "262",
+    "263",
+    "264",
+    "265",
+    "266",
+    "267",
+    "268",
+    "271",
+    "273",
+    "274",
+    "275",
+    "276",
+    "277",
+    "279",
+    "280",
+    "281",
+    "282",
+    "283",
+    "284"
+  ],
+  "extra_problems_list": [
+    "004",
+    "005",
+    "006",
+    "007",
+    "009",
+    "010",
+    "011",
+    "013"
+  ]
+}

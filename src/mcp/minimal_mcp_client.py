@@ -14,7 +14,7 @@ class MinimalMCPClient:
         # MCP server configuration
         self.server_url = "http://8.153.195.170:8080/mcp"
         self.user_id = "1819385687343877"
-        self.workspace = "tianchi-2025"
+        self.workspace = "tianchi-2025-0828"
         self.region_id = "cn-qingdao"
         
         # Session state

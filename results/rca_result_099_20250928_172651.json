@@ -1,0 +1,13 @@
+{
+  "problem_id": "099",
+  "time_range": "2025-09-19 12:56:42 ~ 2025-09-19 13:02:37",
+  "execution_time": 93.488224,
+  "root_causes": [
+    "frontend.networkLatency"
+  ],
+  "evidences": [
+    "仅检测到 frontend-web 服务的高延迟症状（平均延迟达7486.82ms，相比基线增长了近14倍），并未发现对应的CPU、内存或磁盘等资源层面的异常。这表明问题并非由本地资源瓶颈引起。在缺乏更深层次资源问题的情况下，考虑到服务间通信或外部依赖可能导致此类纯延迟性问题，“frontend.networkLatency” 被认为是最有可能的根本原因。"
+  ],
+  "analysis_timestamp": "2025-09-28T17:26:51.773365",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_161542.log"
+}

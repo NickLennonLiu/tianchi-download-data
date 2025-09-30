@@ -1,0 +1,13 @@
+{
+  "problem_id": "022",
+  "time_range": "2025-09-17 10:35:11 ~ 2025-09-17 10:51:08",
+  "execution_time": 134.589137,
+  "root_causes": [
+    "fraud-detection.cpu"
+  ],
+  "evidences": [
+    "根据异常检测结果，fraud-detection服务出现了严重的CPU尖刺（使用率从0%飙升至13.56%，变化幅度超过810860.2%），这是唯一被识别出的根因级别的异常。与此同时，ad、frontend和load-generator服务都出现了服务延迟症状。由于这些服务可能依赖于fraud-detection服务或共享系统资源，fraud-detection的CPU尖刺最有可能是导致其他服务出现延迟的根本原因。因此，将'fraud-detection.cpu'确定为本次问题的根因。"
+  ],
+  "analysis_timestamp": "2025-09-28T17:53:02.704509",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_173224.log"
+}

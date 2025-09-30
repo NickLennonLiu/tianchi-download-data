@@ -1,0 +1,14 @@
+{
+  "problem_id": "028",
+  "time_range": "2025-09-17 14:27:46 ~ 2025-09-17 14:38:44",
+  "execution_time": 120.577702,
+  "root_causes": [
+    "email.cpu",
+    "frontend.cpu"
+  ],
+  "evidences": [
+    "The analysis reveals two critical CPU spikes in the 'email' and 'frontend' services with 100% confidence. These resource issues directly correlate with subsequent service degradations across multiple dependent services such as 'shipping', 'checkout', 'payment', and 'load-generator'. Given that CPU spikes are a primary cause of service latency and errors, and no other root causes show similar criticality or direct correlation, these two CPU anomalies are identified as the main root causes."
+  ],
+  "analysis_timestamp": "2025-09-28T16:29:09.637894",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_161542.log"
+}

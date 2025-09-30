@@ -43,6 +43,7 @@ RESPONSE_OUTPUT_CONFIG = {
 
 model = ChatOpenAI(
     model="qwen3-coder-plus",
+    # model="claude-4-sonnet",
     api_key=os.getenv("DASHSCOPE_API_KEY"),
     base_url=os.getenv(
         "OPENAI_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"

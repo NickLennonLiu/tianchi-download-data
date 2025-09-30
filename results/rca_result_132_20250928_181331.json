@@ -1,0 +1,13 @@
+{
+  "problem_id": "132",
+  "time_range": "2025-09-20 00:51:51 ~ 2025-09-20 00:57:46",
+  "execution_time": 145.138277,
+  "root_causes": [
+    "quote.cpu"
+  ],
+  "evidences": [
+    "The analysis reveals a critical CPU spike in the 'quote' service (13.56 vs baseline 0.00) with high confidence (1.00). This resource anomaly directly correlates with multiple service latency symptoms across dependent services including checkout, frontend, email, cart, and load-generator. Since CPU spikes are a primary root cause that can lead to service latency, and no other resource anomalies are detected, 'quote.cpu' is identified as the most likely root cause."
+  ],
+  "analysis_timestamp": "2025-09-28T18:13:31.238766",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_161542.log"
+}

@@ -1,0 +1,13 @@
+{
+  "problem_id": "112",
+  "time_range": "2025-09-19 17:16:27 ~ 2025-09-19 17:27:25",
+  "execution_time": 137.694665,
+  "root_causes": [
+    "frontend.cpu"
+  ],
+  "evidences": [
+    "Based on the detected anomaly, there is a significant service latency issue in the 'frontend-web' service with a 1433.8% increase in latency. While no explicit CPU or memory anomalies were reported, the high severity and confidence level of this symptom, along with the absence of other correlated anomalies, points to a likely underlying CPU resource bottleneck in the frontend service as the root cause."
+  ],
+  "analysis_timestamp": "2025-09-28T17:34:20.793265",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_161542.log"
+}

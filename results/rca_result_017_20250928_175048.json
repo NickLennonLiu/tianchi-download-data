@@ -1,0 +1,14 @@
+{
+  "problem_id": "017",
+  "time_range": "2025-09-17 09:33:22 ~ 2025-09-17 09:44:16",
+  "execution_time": 220.093539,
+  "root_causes": [
+    "quote.cpu",
+    "shipping.cpu"
+  ],
+  "evidences": [
+    "The primary anomalies detected are critical latency issues in the 'quote' and 'shipping' services. Given the absence of direct resource-related anomalies in the detected data, the most plausible root causes are CPU-related issues within these services. High CPU usage in 'quote' and 'shipping' could directly lead to the observed latency symptoms. Other services like 'frontend' and 'load-generator' show latency but with lower confidence, suggesting they might be secondary effects or dependent on the primary issue."
+  ],
+  "analysis_timestamp": "2025-09-28T17:50:48.114995",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250928_173224.log"
+}

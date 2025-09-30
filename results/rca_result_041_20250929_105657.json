@@ -1,0 +1,13 @@
+{
+  "problem_id": "041",
+  "time_range": "2025-09-18 07:45:44 ~ 2025-09-18 07:51:41",
+  "execution_time": 131.805203,
+  "root_causes": [
+    "shipping.cpu"
+  ],
+  "evidences": [
+    "根据异常检测结果，shipping服务出现了严重的CPU尖刺（critical级别，置信度1.00），而frontend和recommendation服务则表现出服务延迟症状。由于shipping是这些服务的上游依赖（在电商场景中通常如此），其CPU资源耗尽可能直接导致下游服务调用延迟。因此，最可能的根本原因是shipping服务的CPU异常。"
+  ],
+  "analysis_timestamp": "2025-09-29T10:56:57.646832",
+  "log_file_path": "/Users/wenxidao/Documents/01工程代码/01Agent/cmsmcp/agent-langchain/agent-example/logs/aiops_rca_20250929_095316.log"
+}
