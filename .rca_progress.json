@@ -2,11 +2,11 @@
   "session_id": "batch_20250929_140256",
   "problems_file": "dataset/B榜题目.jsonl",
   "total_problems": 196,
-  "completed": 8,
-  "failed": 131,
+  "completed": 18,
+  "failed": 121,
   "skipped": 59,
   "start_time": "2025-09-29T14:09:08.027843",
-  "last_update": "2025-09-30T11:30:34.691822",
+  "last_update": "2025-09-30T11:53:59.067504",
   "progress": {
     "004": {
       "status": "skipped",
@@ -338,74 +338,74 @@
       "timestamp": "2025-09-30T11:30:34.690174"
     },
     "071": {
-      "status": "running",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_071_20250930_113409.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-30T11:30:34.691804"
+      "timestamp": "2025-09-30T11:34:09.866094"
     },
     "072": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_072_20250930_113635.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.848302"
+      "timestamp": "2025-09-30T11:36:35.423448"
     },
     "073": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_073_20250930_113853.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.851246"
+      "timestamp": "2025-09-30T11:38:53.564544"
     },
     "074": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_074_20250930_114134.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.854026"
+      "timestamp": "2025-09-30T11:41:34.812036"
     },
     "079": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_079_20250930_114344.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.858228"
+      "timestamp": "2025-09-30T11:43:44.935602"
     },
     "082": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_082_20250930_114556.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.861102"
+      "timestamp": "2025-09-30T11:45:56.201246"
     },
     "085": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_085_20250930_114808.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.864028"
+      "timestamp": "2025-09-30T11:48:08.838120"
     },
     "086": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_086_20250930_115017.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.867380"
+      "timestamp": "2025-09-30T11:50:17.884081"
     },
     "095": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_095_20250930_115158.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.870417"
+      "timestamp": "2025-09-30T11:51:58.592194"
     },
     "097": {
-      "status": "failed",
-      "attempts": 1,
-      "result_file": null,
+      "status": "success",
+      "attempts": 2,
+      "result_file": "results/rca_result_097_20250930_115359.json",
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.873306"
+      "timestamp": "2025-09-30T11:53:59.066334"
     },
     "098": {
       "status": "skipped",
@@ -429,11 +429,11 @@
       "timestamp": "2025-09-30T10:58:56.058255"
     },
     "103": {
-      "status": "failed",
+      "status": "running",
       "attempts": 1,
       "result_file": null,
       "error": "分析返回空结果",
-      "timestamp": "2025-09-29T16:07:20.876558"
+      "timestamp": "2025-09-30T11:53:59.067486"
     },
     "107": {
       "status": "skipped",

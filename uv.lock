@@ -11,32 +11,86 @@ name = "agent-example"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "aliyun-bootstrap" },
+    { name = "aliyun-instrumentation-dashscope" },
+    { name = "aliyun-instrumentation-dify" },
+    { name = "aliyun-instrumentation-langchain" },
+    { name = "aliyun-instrumentation-llama-index" },
+    { name = "aliyun-instrumentation-mcp" },
+    { name = "aliyun-instrumentation-openai" },
+    { name = "aliyun-instrumentation-sglang" },
+    { name = "aliyun-instrumentation-vllm" },
+    { name = "aliyun-opentelemetry-exporter-otlp-proto-common" },
+    { name = "aliyun-opentelemetry-exporter-otlp-proto-http" },
+    { name = "aliyun-opentelemetry-instrumentation" },
+    { name = "aliyun-opentelemetry-instrumentation-aiohttp-client" },
+    { name = "aliyun-opentelemetry-instrumentation-asgi" },
+    { name = "aliyun-opentelemetry-instrumentation-django" },
+    { name = "aliyun-opentelemetry-instrumentation-fastapi" },
+    { name = "aliyun-opentelemetry-instrumentation-flask" },
+    { name = "aliyun-opentelemetry-instrumentation-httpx" },
+    { name = "aliyun-opentelemetry-instrumentation-logging" },
+    { name = "aliyun-opentelemetry-instrumentation-redis" },
+    { name = "aliyun-opentelemetry-instrumentation-requests" },
+    { name = "aliyun-opentelemetry-instrumentation-sqlalchemy" },
+    { name = "aliyun-opentelemetry-instrumentation-wsgi" },
+    { name = "aliyun-opentelemetry-proto" },
+    { name = "aliyun-opentelemetry-sdk" },
+    { name = "aliyun-opentelemetry-semantic-conventions" },
+    { name = "aliyun-opentelemetry-util-http" },
+    { name = "aliyun-sdk-extension-arms" },
+    { name = "aliyun-semantic-conventions" },
     { name = "langchain", extra = ["openai"] },
     { name = "langchain-mcp-adapters" },
     { name = "langgraph" },
     { name = "langmem" },
     { name = "matplotlib" },
     { name = "mcp-server-aliyun-observability" },
-    { name = "numpy" },
+    { name = "openai" },
     { name = "opentelemetry-api" },
-    { name = "pandas" },
+    { name = "opentelemetry-instrumentation-extension-alibaba" },
     { name = "pip" },
     { name = "seaborn" },
 ]
 
 [package.metadata]
 requires-dist = [
-    { name = "aliyun-bootstrap", specifier = ">=1.0.4" },
+    { name = "aliyun-instrumentation-dashscope", path = "aliyun-python-agent/aliyun_instrumentation_dashscope-1.0.0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-dify", path = "aliyun-python-agent/aliyun_instrumentation_dify-1.1.0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-langchain", path = "aliyun-python-agent/aliyun_instrumentation_langchain-1.1.0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-llama-index", path = "aliyun-python-agent/aliyun_instrumentation_llama_index-1.0.3.dev0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-mcp", path = "aliyun-python-agent/aliyun_instrumentation_mcp-1.0.0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-openai", path = "aliyun-python-agent/aliyun_instrumentation_openai-1.0.1-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-sglang", path = "aliyun-python-agent/aliyun_instrumentation_sglang-0.1.0-py3-none-any.whl" },
+    { name = "aliyun-instrumentation-vllm", path = "aliyun-python-agent/aliyun_instrumentation_vllm-0.1.0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-exporter-otlp-proto-common", path = "aliyun-python-agent/aliyun_opentelemetry_exporter_otlp_proto_common-1.25.0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-exporter-otlp-proto-http", path = "aliyun-python-agent/aliyun_opentelemetry_exporter_otlp_proto_http-1.25.0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-aiohttp-client", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_aiohttp_client-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-asgi", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_asgi-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-django", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_django-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-fastapi", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_fastapi-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-flask", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_flask-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-httpx", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_httpx-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-logging", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_logging-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-redis", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_redis-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-requests", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_requests-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-sqlalchemy", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_sqlalchemy-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-instrumentation-wsgi", path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_wsgi-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-proto", path = "aliyun-python-agent/aliyun_opentelemetry_proto-1.25.0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-sdk", path = "aliyun-python-agent/aliyun_opentelemetry_sdk-1.25.0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-semantic-conventions", path = "aliyun-python-agent/aliyun_opentelemetry_semantic_conventions-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-opentelemetry-util-http", path = "aliyun-python-agent/aliyun_opentelemetry_util_http-0.46b0.dev0-py3-none-any.whl" },
+    { name = "aliyun-sdk-extension-arms", path = "aliyun-python-agent/aliyun_sdk_extension_arms-1.0.0-py3-none-any.whl" },
+    { name = "aliyun-semantic-conventions", path = "aliyun-python-agent/aliyun_semantic_conventions-1.2.0-py3-none-any.whl" },
     { name = "langchain", extras = ["openai"], specifier = "<=0.3.27" },
     { name = "langchain-mcp-adapters", specifier = ">=0.1.9" },
     { name = "langgraph", specifier = ">=0.6.7" },
     { name = "langmem", specifier = ">=0.0.29" },
     { name = "matplotlib", specifier = ">=3.10.6" },
     { name = "mcp-server-aliyun-observability", specifier = ">=1.0.0a2" },
-    { name = "numpy", specifier = ">=2.3.3" },
+    { name = "openai", specifier = "<=1.84.0" },
     { name = "opentelemetry-api", specifier = "<=1.35.0" },
-    { name = "pandas", specifier = ">=2.3.2" },
+    { name = "opentelemetry-instrumentation-extension-alibaba", path = "aliyun-python-agent/opentelemetry_instrumentation_extension_alibaba-0.1.0.dev7-py3-none-any.whl" },
     { name = "pip", specifier = ">=25.2" },
     { name = "seaborn", specifier = ">=0.13.2" },
 ]
@@ -323,18 +377,558 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/23/18/35be17103c8f40f9eebec3b1567f51b3eec09c3a47a5dd62bcb413f4e619/alibabacloud_tea_util-0.3.13.tar.gz", hash = "sha256:8cbdfd2a03fbbf622f901439fa08643898290dd40e1d928347f6346e43f63c90" }
 
 [[package]]
-name = "aliyun-bootstrap"
-version = "1.0.4"
-source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+name = "aliyun-instrumentation-dashscope"
+version = "1.0.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_dashscope-1.0.0-py3-none-any.whl" }
 dependencies = [
-    { name = "requests" },
-    { name = "setuptools" },
-    { name = "tqdm" },
+    { name = "aliyun-semantic-conventions" },
     { name = "wrapt" },
 ]
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/3a/5d/bbf869cc6e6d17ed0c4d3bb21091db9368760d7fb0f4c6510e42e53120c6/aliyun_bootstrap-1.0.4-py3-none-any.whl", hash = "sha256:2165b7449fb6dd3ec7c804db96a6b4bbdc829f0e744c61ea630a0a32c0210872" },
+    { filename = "aliyun_instrumentation_dashscope-1.0.0-py3-none-any.whl", hash = "sha256:a6bc1061010125de7cfbf6f76e3132f0f1348c406942878b716a3780cf44306a" },
 ]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "dashscope", marker = "extra == 'instruments'", specifier = ">=1.0.0" },
+    { name = "langchain", marker = "extra == 'test'", specifier = "==0.1.0" },
+    { name = "langchain-community", marker = "extra == 'test'", specifier = "==0.0.10" },
+    { name = "langchain-core", marker = "extra == 'test'", specifier = "==0.1.8" },
+    { name = "langchain-openai", marker = "extra == 'test'", specifier = "==0.0.2" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "respx", marker = "extra == 'test'" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-instrumentation-dify"
+version = "1.1.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_dify-1.1.0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_dify-1.1.0-py3-none-any.whl", hash = "sha256:112c9090ac73b1011843334fc6eca3394eaf1de4b028e4e845e1defdca5e0adf" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "dify", marker = "extra == 'instruments'", specifier = ">=1.0.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "respx", marker = "extra == 'test'" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-instrumentation-langchain"
+version = "1.1.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_langchain-1.1.0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_langchain-1.1.0-py3-none-any.whl", hash = "sha256:cb251d1bf51d1845e126eae525ebf79756e912cdcda27bef3c3ed1f7ebd9722d" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "langchain", marker = "extra == 'test'", specifier = "==0.1.0" },
+    { name = "langchain-community", marker = "extra == 'test'", specifier = "==0.0.10" },
+    { name = "langchain-core", marker = "extra == 'instruments'", specifier = ">=0.1.0" },
+    { name = "langchain-core", marker = "extra == 'test'", specifier = "==0.1.8" },
+    { name = "langchain-core", marker = "extra == 'type-check'", specifier = "==0.1.0" },
+    { name = "langchain-openai", marker = "extra == 'test'", specifier = "==0.0.2" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "respx", marker = "extra == 'test'" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-instrumentation-llama-index"
+version = "1.0.3.dev0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_llama_index-1.0.3.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "typing-extensions" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_llama_index-1.0.3.dev0-py3-none-any.whl", hash = "sha256:a819a3fe9a581375d6dad28f9bbb1e9ac38d9979c1a944e1efb3268d15419875" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "llama-index", marker = "extra == 'instruments'", specifier = ">=0.10.5" },
+    { name = "llama-index", marker = "extra == 'test'", specifier = "==0.10.5" },
+    { name = "llama-index-llms-openai", marker = "extra == 'test'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "respx", marker = "extra == 'test'" },
+    { name = "typing-extensions" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test"]
+
+[[package]]
+name = "aliyun-instrumentation-mcp"
+version = "1.0.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_mcp-1.0.0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_mcp-1.0.0-py3-none-any.whl", hash = "sha256:2f5d49a25750e182df9be3641f7bd3739fbdc130e316ada60ef5acfcb2dd648d" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "fastmcp", marker = "extra == 'test'", specifier = ">=2.10.1" },
+    { name = "mcp", marker = "extra == 'instruments'", specifier = ">=1.3.0,<=1.12.4" },
+    { name = "mcp", marker = "extra == 'test'" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "pillow", marker = "extra == 'test'" },
+    { name = "pydantic", marker = "extra == 'test'" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=8.4.1" },
+    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=1.0.0" },
+    { name = "pytest-cov", marker = "extra == 'test'" },
+    { name = "starlette", marker = "extra == 'test'" },
+    { name = "websockets", marker = "extra == 'test'" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-instrumentation-openai"
+version = "1.0.1"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_openai-1.0.1-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "typing-extensions" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_openai-1.0.1-py3-none-any.whl", hash = "sha256:5c73b0edfae2dca74f535f1db5e3c12098550a65e85206016b80904c48ec3c5b" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "numpy", marker = "extra == 'test'" },
+    { name = "openai", marker = "extra == 'instruments'", specifier = ">=1.0.0" },
+    { name = "openai", marker = "extra == 'test'", specifier = "==1.0.0" },
+    { name = "opentelemetry-instrumentation-httpx", marker = "extra == 'test'" },
+    { name = "opentelemetry-sdk", marker = "extra == 'test'" },
+    { name = "respx", marker = "extra == 'test'" },
+    { name = "typing-extensions" },
+    { name = "wrapt" },
+]
+provides-extras = ["instruments", "test"]
+
+[[package]]
+name = "aliyun-instrumentation-sglang"
+version = "0.1.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_sglang-0.1.0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_sglang-0.1.0-py3-none-any.whl", hash = "sha256:877a2e7be76a550745736fa53d001db5b0a2d71d826858b3779901fb90309849" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "mypy", marker = "extra == 'type-check'", specifier = ">=1.0.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0.0" },
+    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.21.0" },
+    { name = "types-wrapt", marker = "extra == 'type-check'", specifier = ">=1.15.0" },
+    { name = "wrapt", specifier = ">=1.11.0" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-instrumentation-vllm"
+version = "0.1.0"
+source = { path = "aliyun-python-agent/aliyun_instrumentation_vllm-0.1.0-py3-none-any.whl" }
+dependencies = [
+    { name = "aliyun-semantic-conventions" },
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_instrumentation_vllm-0.1.0-py3-none-any.whl", hash = "sha256:6e63a73fe155ae4ea945f2c9e29a42ea39cdb1016231530ab2fb4e400e61db95" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-semantic-conventions", specifier = ">=1.0.0" },
+    { name = "mypy", marker = "extra == 'type-check'", specifier = ">=1.0.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "pytest", marker = "extra == 'test'", specifier = ">=7.0.0" },
+    { name = "pytest-asyncio", marker = "extra == 'test'", specifier = ">=0.21.0" },
+    { name = "types-wrapt", marker = "extra == 'type-check'", specifier = ">=1.15.0" },
+    { name = "wrapt", specifier = ">=1.11.0" },
+]
+provides-extras = ["instruments", "test", "type-check"]
+
+[[package]]
+name = "aliyun-opentelemetry-exporter-otlp-proto-common"
+version = "1.25.0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_exporter_otlp_proto_common-1.25.0-py3-none-any.whl" }
+wheels = [
+    { filename = "aliyun_opentelemetry_exporter_otlp_proto_common-1.25.0-py3-none-any.whl", hash = "sha256:bc9c6d908a4be4e7b1c1a9228ffa940762167434763108b80b56ae03e3da916b" },
+]
+
+[[package]]
+name = "aliyun-opentelemetry-exporter-otlp-proto-http"
+version = "1.25.0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_exporter_otlp_proto_http-1.25.0-py3-none-any.whl" }
+dependencies = [
+    { name = "deprecated" },
+    { name = "googleapis-common-protos" },
+    { name = "opentelemetry-api" },
+    { name = "requests" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_exporter_otlp_proto_http-1.25.0-py3-none-any.whl", hash = "sha256:5481ec1a3742e31de8ae539dd319656960dd60818faeb477a74142aa1bc786e4" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "deprecated", specifier = ">=1.2.6" },
+    { name = "googleapis-common-protos", specifier = "~=1.52" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "requests", specifier = "~=2.7" },
+]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "setuptools" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation-0.46b0.dev0-py3-none-any.whl", hash = "sha256:2185cd055d34ed9c37cdb4eca4c57ef69836ef9a6f33355e6c5cc7a55e903361" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "setuptools", specifier = ">=16.0" },
+    { name = "wrapt", specifier = ">=1.0.0,<2.0.0" },
+]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-aiohttp-client"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_aiohttp_client-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_aiohttp_client-0.46b0.dev0-py3-none-any.whl", hash = "sha256:8814a9b5c2934c53a428e87593c8d9bbba635ed1667f7d8638ee6973c7879d72" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aiohttp", marker = "extra == 'instruments'", specifier = "~=3.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "wrapt", specifier = ">=1.0.0,<2.0.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-asgi"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_asgi-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_asgi-0.46b0.dev0-py3-none-any.whl", hash = "sha256:b548f29062a641293fd68ea7cb1a972abd31f7ca6fcf5b7395a515ba73276b35" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "asgiref", specifier = "~=3.0" },
+    { name = "asgiref", marker = "extra == 'instruments'", specifier = "~=3.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-django"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_django-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_django-0.46b0.dev0-py3-none-any.whl", hash = "sha256:87c2f6814b14c531ed6e20b37538d0ed394ee289d015cc7661190c3314e39c99" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "django", marker = "extra == 'instruments'", specifier = ">=1.10" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "opentelemetry-instrumentation-asgi", marker = "extra == 'asgi'", specifier = "==0.46b0.dev0" },
+]
+provides-extras = ["asgi", "instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-fastapi"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_fastapi-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_fastapi-0.46b0.dev0-py3-none-any.whl", hash = "sha256:33d88f351dd8678a20e35b692dab894eb9d2cccf82506e3c9dc3999070511687" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "fastapi", marker = "extra == 'instruments'", specifier = "~=0.58" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-flask"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_flask-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "importlib-metadata" },
+    { name = "opentelemetry-api" },
+    { name = "packaging" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_flask-0.46b0.dev0-py3-none-any.whl", hash = "sha256:09e8c3cb559a6d228199f8ee9a93a2bcc1b8288757c64e6b898af07f5c4d1fd9" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "flask", marker = "extra == 'instruments'", specifier = ">=1.0" },
+    { name = "importlib-metadata", specifier = ">=4.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "packaging", specifier = ">=21.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-httpx"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_httpx-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_httpx-0.46b0.dev0-py3-none-any.whl", hash = "sha256:6b0c62a0f9f0575df149ee316f2ef5f7976e71b44b1822e47116b2f10c1da9ac" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "httpx", marker = "extra == 'instruments'", specifier = ">=0.18.0" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-logging"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_logging-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_logging-0.46b0.dev0-py3-none-any.whl", hash = "sha256:3e4841ff461b338e9c605e0cb5fd0009df53c93902754330c0a1eabe3305006f" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "opentelemetry-api", specifier = "<=1.35.0" }]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-redis"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_redis-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_redis-0.46b0.dev0-py3-none-any.whl", hash = "sha256:0450a74a2bf9ec73d2e671478570d9c70e0baf53d9bc618a7fca53aa78908950" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = "~=1.12" },
+    { name = "redis", marker = "extra == 'instruments'", specifier = ">=2.6" },
+    { name = "wrapt", specifier = ">=1.12.1" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-requests"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_requests-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_requests-0.46b0.dev0-py3-none-any.whl", hash = "sha256:12c0b4e31cb145822f6839cdde72b02aedab9fd21f234ca66a906e333112a67a" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "requests", marker = "extra == 'instruments'", specifier = "~=2.0" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-sqlalchemy"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_sqlalchemy-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "packaging" },
+    { name = "wrapt" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_sqlalchemy-0.46b0.dev0-py3-none-any.whl", hash = "sha256:5d2c8d8d1932b9246f356b28fb70547f655213121897b546b31cf7c462730c36" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = "~=1.12" },
+    { name = "packaging", specifier = ">=21.0" },
+    { name = "sqlalchemy", marker = "extra == 'instruments'" },
+    { name = "wrapt", specifier = ">=1.11.2" },
+]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-instrumentation-wsgi"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_instrumentation_wsgi-0.46b0.dev0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_instrumentation_wsgi-0.46b0.dev0-py3-none-any.whl", hash = "sha256:344a787bc34e23d1b673936a5da5386fb7ab86ba3f3801fb90166ae2fc1e4d22" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "opentelemetry-api", specifier = "<=1.35.0" }]
+provides-extras = ["instruments"]
+
+[[package]]
+name = "aliyun-opentelemetry-proto"
+version = "1.25.0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_proto-1.25.0-py3-none-any.whl" }
+dependencies = [
+    { name = "protobuf" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_proto-1.25.0-py3-none-any.whl", hash = "sha256:93bf2c0f4b62b7f63ead9f9e312e0014dd21efd05a237df07302baf05ce73dfb" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "protobuf", specifier = ">=3.20.0,<6.0" }]
+
+[[package]]
+name = "aliyun-opentelemetry-sdk"
+version = "1.25.0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_sdk-1.25.0-py3-none-any.whl" }
+dependencies = [
+    { name = "opentelemetry-api" },
+    { name = "typing-extensions" },
+]
+wheels = [
+    { filename = "aliyun_opentelemetry_sdk-1.25.0-py3-none-any.whl", hash = "sha256:d395a58aec995c79a1d4bbbe64fcda28330c1dba4f1f8a56883b8cc7af3727b5" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "typing-extensions", specifier = ">=3.7.4" },
+]
+
+[[package]]
+name = "aliyun-opentelemetry-semantic-conventions"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_semantic_conventions-0.46b0.dev0-py3-none-any.whl" }
+wheels = [
+    { filename = "aliyun_opentelemetry_semantic_conventions-0.46b0.dev0-py3-none-any.whl", hash = "sha256:73600dcf20a5d61353b6e6332363065dcd2bee27371eee45120c9f84a71e2de2" },
+]
+
+[[package]]
+name = "aliyun-opentelemetry-util-http"
+version = "0.46b0.dev0"
+source = { path = "aliyun-python-agent/aliyun_opentelemetry_util_http-0.46b0.dev0-py3-none-any.whl" }
+wheels = [
+    { filename = "aliyun_opentelemetry_util_http-0.46b0.dev0-py3-none-any.whl", hash = "sha256:3758f376072658d88380814dcc77fd5634bd0817d70620baa8e12043c18ef684" },
+]
+
+[[package]]
+name = "aliyun-sdk-extension-arms"
+version = "1.0.0"
+source = { path = "aliyun-python-agent/aliyun_sdk_extension_arms-1.0.0-py3-none-any.whl" }
+dependencies = [
+    { name = "chardet" },
+    { name = "cramjam" },
+    { name = "crcmod" },
+    { name = "jsonpath" },
+    { name = "opentelemetry-api" },
+    { name = "python-snappy" },
+]
+wheels = [
+    { filename = "aliyun_sdk_extension_arms-1.0.0-py3-none-any.whl", hash = "sha256:646631fb12d75e57e388f18407e7783985e585ed16c32c85bdbf397eeca3521e" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "chardet" },
+    { name = "cramjam", specifier = "==2.10.0" },
+    { name = "crcmod", specifier = "==1.7" },
+    { name = "jsonpath" },
+    { name = "opentelemetry-api", specifier = "<=1.35.0" },
+    { name = "python-snappy" },
+]
+
+[[package]]
+name = "aliyun-semantic-conventions"
+version = "1.2.0"
+source = { path = "aliyun-python-agent/aliyun_semantic_conventions-1.2.0-py3-none-any.whl" }
+wheels = [
+    { filename = "aliyun_semantic_conventions-1.2.0-py3-none-any.whl", hash = "sha256:d03f1ab5e0f765f45ee3a2ac2d822a00b8fd60576cc7e325dcdfcff5a2b461d7" },
+]
+
+[package.metadata]
+provides-extras = ["test"]
 
 [[package]]
 name = "annotated-types"
@@ -388,6 +982,15 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/4e/00/6d6814ddc19be2df62c8c898c4df6b5b1914f3bd024b780028caa392d186/apscheduler-3.11.0.tar.gz", hash = "sha256:4c622d250b0955a65d5d0eb91c33e6d43fd879834bf541e0a18661ae60460133" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/d0/ae/9a053dd9229c0fde6b1f1f33f609ccff1ee79ddda364c756a924c6d8563b/APScheduler-3.11.0-py3-none-any.whl", hash = "sha256:fc134ca32e50f5eadcc4938e3a4545ab19131435e851abb40b34d63d5141c6da" },
+]
+
+[[package]]
+name = "asgiref"
+version = "3.9.2"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/7f/bf/0f3ecda32f1cb3bf1dca480aca08a7a8a3bdc4bed2343a103f30731565c9/asgiref-3.9.2.tar.gz", hash = "sha256:a0249afacb66688ef258ffe503528360443e2b9a8d8c4581b6ebefa58c841ef1" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/c7/d1/69d02ce34caddb0a7ae088b84c356a625a93cd4ff57b2f97644c03fad905/asgiref-3.9.2-py3-none-any.whl", hash = "sha256:0b61526596219d70396548fc003635056856dba5d0d086f86476f10b33c75960" },
 ]
 
 [[package]]
@@ -445,6 +1048,15 @@ wheels = [
 ]
 
 [[package]]
+name = "chardet"
+version = "5.2.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/f3/0d/f7b6ab21ec75897ed80c17d79b15951a719226b9fababf1e40ea74d69079/chardet-5.2.0.tar.gz", hash = "sha256:1b3b6ff479a8c414bc3fa2c0852995695c4a026dcd6d0633b2dd092ca39c1cf7" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/38/6f/f5fbc992a329ee4e0f288c1fe0e2ad9485ed064cac731ed2fe47dcc38cbf/chardet-5.2.0-py3-none-any.whl", hash = "sha256:e1cf59446890a00105fe7b7912492ea04b6e6f06d4b742b2c788469e34c82970" },
+]
+
+[[package]]
 name = "charset-normalizer"
 version = "3.4.3"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -497,42 +1109,54 @@ wheels = [
 ]
 
 [[package]]
-name = "contourpy"
-version = "1.3.3"
+name = "cramjam"
+version = "2.10.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
-dependencies = [
-    { name = "numpy" },
-]
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/58/01/1253e6698a07380cd31a736d248a3f2a50a7c88779a1813da27503cadc2a/contourpy-1.3.3.tar.gz", hash = "sha256:083e12155b210502d0bca491432bb04d56dc3432f95a979b429f2848c3dbe880" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/e9/dc/ccc87820b189e35323433e80de450bf2fb8826a5b64834c740e7d5e66ce2/cramjam-2.10.0.tar.gz", hash = "sha256:e821dd487384ae8004e977c3b13135ad6665ccf8c9874e68441cad1146e66d8a" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/91/2e/c4390a31919d8a78b90e8ecf87cd4b4c4f05a5b48d05ec17db8e5404c6f4/contourpy-1.3.3-cp311-cp311-macosx_10_9_x86_64.whl", hash = "sha256:709a48ef9a690e1343202916450bc48b9e51c049b089c7f79a267b46cffcdaa1" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/0d/44/c4b0b6095fef4dc9c420e041799591e3b63e9619e3044f7f4f6c21c0ab24/contourpy-1.3.3-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:23416f38bfd74d5d28ab8429cc4d63fa67d5068bd711a85edb1c3fb0c3e2f381" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/30/2e/dd4ced42fefac8470661d7cb7e264808425e6c5d56d175291e93890cce09/contourpy-1.3.3-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:929ddf8c4c7f348e4c0a5a3a714b5c8542ffaa8c22954862a46ca1813b667ee7" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/f2/74/cc6ec2548e3d276c71389ea4802a774b7aa3558223b7bade3f25787fafc2/contourpy-1.3.3-cp311-cp311-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:9e999574eddae35f1312c2b4b717b7885d4edd6cb46700e04f7f02db454e67c1" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/03/b3/64ef723029f917410f75c09da54254c5f9ea90ef89b143ccadb09df14c15/contourpy-1.3.3-cp311-cp311-manylinux_2_26_s390x.manylinux_2_28_s390x.whl", hash = "sha256:0bf67e0e3f482cb69779dd3061b534eb35ac9b17f163d851e2a547d56dba0a3a" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/5f/4b/6157f24ca425b89fe2eb7e7be642375711ab671135be21e6faa100f7448c/contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:51e79c1f7470158e838808d4a996fa9bac72c498e93d8ebe5119bc1e6becb0db" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/98/56/f914f0dd678480708a04cfd2206e7c382533249bc5001eb9f58aa693e200/contourpy-1.3.3-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:598c3aaece21c503615fd59c92a3598b428b2f01bfb4b8ca9c4edeecc2438620" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/fb/d7/4a972334a0c971acd5172389671113ae82aa7527073980c38d5868ff1161/contourpy-1.3.3-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:322ab1c99b008dad206d406bb61d014cf0174df491ae9d9d0fac6a6fda4f977f" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/75/3e/f2cc6cd56dc8cff46b1a56232eabc6feea52720083ea71ab15523daab796/contourpy-1.3.3-cp311-cp311-win32.whl", hash = "sha256:fd907ae12cd483cd83e414b12941c632a969171bf90fc937d0c9f268a31cafff" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/98/4b/9bd370b004b5c9d8045c6c33cf65bae018b27aca550a3f657cdc99acdbd8/contourpy-1.3.3-cp311-cp311-win_amd64.whl", hash = "sha256:3519428f6be58431c56581f1694ba8e50626f2dd550af225f82fb5f5814d2a42" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/d9/b6/71771e02c2e004450c12b1120a5f488cad2e4d5b590b1af8bad060360fe4/contourpy-1.3.3-cp311-cp311-win_arm64.whl", hash = "sha256:15ff10bfada4bf92ec8b31c62bf7c1834c244019b4a33095a68000d7075df470" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/be/45/adfee365d9ea3d853550b2e735f9d66366701c65db7855cd07621732ccfc/contourpy-1.3.3-cp312-cp312-macosx_10_13_x86_64.whl", hash = "sha256:b08a32ea2f8e42cf1d4be3169a98dd4be32bafe4f22b6c4cb4ba810fa9e5d2cb" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/53/3e/405b59cfa13021a56bba395a6b3aca8cec012b45bf177b0eaf7a202cde2c/contourpy-1.3.3-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:556dba8fb6f5d8742f2923fe9457dbdd51e1049c4a43fd3986a0b14a1d815fc6" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/d4/1c/a12359b9b2ca3a845e8f7f9ac08bdf776114eb931392fcad91743e2ea17b/contourpy-1.3.3-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:92d9abc807cf7d0e047b95ca5d957cf4792fcd04e920ca70d48add15c1a90ea7" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/63/12/897aeebfb475b7748ea67b61e045accdfcf0d971f8a588b67108ed7f5512/contourpy-1.3.3-cp312-cp312-manylinux_2_26_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:b2e8faa0ed68cb29af51edd8e24798bb661eac3bd9f65420c1887b6ca89987c8" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/43/8a/a8c584b82deb248930ce069e71576fc09bd7174bbd35183b7943fb1064fd/contourpy-1.3.3-cp312-cp312-manylinux_2_26_s390x.manylinux_2_28_s390x.whl", hash = "sha256:626d60935cf668e70a5ce6ff184fd713e9683fb458898e4249b63be9e28286ea" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/cc/8f/ec6289987824b29529d0dfda0d74a07cec60e54b9c92f3c9da4c0ac732de/contourpy-1.3.3-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:4d00e655fcef08aba35ec9610536bfe90267d7ab5ba944f7032549c55a146da1" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/05/0a/a3fe3be3ee2dceb3e615ebb4df97ae6f3828aa915d3e10549ce016302bd1/contourpy-1.3.3-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:451e71b5a7d597379ef572de31eeb909a87246974d960049a9848c3bc6c41bf7" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/33/1d/acad9bd4e97f13f3e2b18a3977fe1b4a37ecf3d38d815333980c6c72e963/contourpy-1.3.3-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:459c1f020cd59fcfe6650180678a9993932d80d44ccde1fa1868977438f0b411" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/cf/8f/5847f44a7fddf859704217a99a23a4f6417b10e5ab1256a179264561540e/contourpy-1.3.3-cp312-cp312-win32.whl", hash = "sha256:023b44101dfe49d7d53932be418477dba359649246075c996866106da069af69" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/19/e8/6026ed58a64563186a9ee3f29f41261fd1828f527dd93d33b60feca63352/contourpy-1.3.3-cp312-cp312-win_amd64.whl", hash = "sha256:8153b8bfc11e1e4d75bcb0bff1db232f9e10b274e0929de9d608027e0d34ff8b" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/d1/e2/f05240d2c39a1ed228d8328a78b6f44cd695f7ef47beb3e684cf93604f86/contourpy-1.3.3-cp312-cp312-win_arm64.whl", hash = "sha256:07ce5ed73ecdc4a03ffe3e1b3e3c1166db35ae7584be76f65dbbe28a7791b0cc" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/a5/29/8dcfe16f0107943fa92388c23f6e05cff0ba58058c4c95b00280d4c75a14/contourpy-1.3.3-pp311-pypy311_pp73-macosx_10_15_x86_64.whl", hash = "sha256:cd5dfcaeb10f7b7f9dc8941717c6c2ade08f587be2226222c12b25f0483ed497" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/85/a9/8b37ef4f7dafeb335daee3c8254645ef5725be4d9c6aa70b50ec46ef2f7e/contourpy-1.3.3-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:0c1fc238306b35f246d61a1d416a627348b5cf0648648a031e14bb8705fcdfe8" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/0a/59/ebfb8c677c75605cc27f7122c90313fd2f375ff3c8d19a1694bda74aaa63/contourpy-1.3.3-pp311-pypy311_pp73-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:70f9aad7de812d6541d29d2bbf8feb22ff7e1c299523db288004e3157ff4674e" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/3c/37/21972a15834d90bfbfb009b9d004779bd5a07a0ec0234e5ba8f64d5736f4/contourpy-1.3.3-pp311-pypy311_pp73-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:5ed3657edf08512fc3fe81b510e35c2012fbd3081d2e26160f27ca28affec989" },
-    { url = "https://mirrors.aliyun.com/pypi/packages/0c/58/bd257695f39d05594ca4ad60df5bcb7e32247f9951fd09a9b8edb82d1daa/contourpy-1.3.3-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:3d1a3799d62d45c18bafd41c5fa05120b96a28079f2393af559b843d1a966a77" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/15/a3/493dd4a4791ae14e4011d5fe7082a7aca8d31255f5cb50f930ede68561ce/cramjam-2.10.0-cp311-cp311-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:fb73ee9616e3efd2cf3857b019c66f9bf287bb47139ea48425850da2ae508670" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/7a/26/22a5f8d408a0799b960ffcfa97f28c851e5800a904ef69988c3816819f79/cramjam-2.10.0-cp311-cp311-macosx_10_12_x86_64.whl", hash = "sha256:acef0e2c4d9f38428721a0ec878dee3fb73a35e640593d99c9803457dbb65214" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/33/e8/76d0ae48c64007542b5563ae81712cf1c571f0bbbab45b778112e61c92b7/cramjam-2.10.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:5b21b1672814ecce88f1da76635f0483d2d877d4cb8998db3692792f46279bf1" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/61/a1/cf686e49740404b8a336e8134c5c22a0c2de64f918db0081b80d01682b5f/cramjam-2.10.0-cp311-cp311-manylinux_2_12_i686.manylinux2010_i686.whl", hash = "sha256:7699d61c712bc77907c48fe63a21fffa03c4dd70401e1d14e368af031fde7c21" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/f1/f7/91b3bd99d903567ca2fd76fc600b4ce08a85e6c4800fc94f505ef9cf486e/cramjam-2.10.0-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:3484f1595eef64cefed05804d7ec8a88695f89086c49b086634e44c16f3d4769" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/0d/b4/3c9f9f32197c0ad7b33cc99bdf786c2bd4ccf97fdb82b07b6b211c896744/cramjam-2.10.0-cp311-cp311-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:38fba4594dd0e2b7423ef403039e63774086ebb0696d9060db20093f18a2f43e" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/93/f6/9b35acb94bcab5e2089a1ff4268a3b40cd640b4200e82a4d5bf419e6a64e/cramjam-2.10.0-cp311-cp311-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:b07fe3e48c881a75a11f722e1d5b052173b5e7c78b22518f659b8c9b4ac4c937" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/13/4e/0c92d0c2ac978d1a95d6ff00095e5abbaeba766b5ff531d9700212db480e/cramjam-2.10.0-cp311-cp311-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:3596b6ceaf85f872c1e56295c6ec80bb15fdd71e7ed9e0e5c3e654563dcc40a2" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/84/ed/1db09adb133c569afd98b3f507ff372a39c3c7947cd0c42e161b5e6e13aa/cramjam-2.10.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e1c03360c1760f8608dc5ce1ddd7e5491180765360cae8104b428d5f86fbe1b9" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/94/52/f7a45ba637a53bdde08fa98440341d04d7395de27a33dfd51b1211e35677/cramjam-2.10.0-cp311-cp311-musllinux_1_1_aarch64.whl", hash = "sha256:3e0b70fe7796b63b87cb7ebfaad0ebaca7574fdf177311952f74b8bda6522fb8" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/92/13/b2f101f98adbb1134d5f3a6ffd5859f88de705325e7eeeea8d57b0c106cd/cramjam-2.10.0-cp311-cp311-musllinux_1_1_armv7l.whl", hash = "sha256:d61a21e4153589bd53ffe71b553f93f2afbc8fb7baf63c91a83c933347473083" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/19/62/85fe4091085a2d0cbe1c6271aad8f678434680fbedc9ab9fb694186c6551/cramjam-2.10.0-cp311-cp311-musllinux_1_1_i686.whl", hash = "sha256:91ab85752a08dc875a05742cfda0234d7a70fadda07dd0b0582cfe991911f332" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/63/3c/039bbde86826d13c6d328de70fed824cd7c2ab830d0c8b3fbdf4f61fc4e4/cramjam-2.10.0-cp311-cp311-musllinux_1_1_x86_64.whl", hash = "sha256:c6afff7e9da53afb8d11eae27a20ee5709e2943b39af6c949b38424d0f271569" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/ee/69/77703decb6b354bed28adcf81b423e0085ce816a80102f1e395c81b68cf6/cramjam-2.10.0-cp311-cp311-win32.whl", hash = "sha256:adf484b06063134ae604d4fc826d942af7e751c9d0b2fcab5bf1058a8ebe242b" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/00/ba/6e7ba6bbc6bde49b62ddcbc0a670ae099d99bf5c7c5bfc3b1134aa9e2de7/cramjam-2.10.0-cp311-cp311-win_amd64.whl", hash = "sha256:9e20ebea6ec77232cd12e4084c8be6d03534dc5f3d027d365b32766beafce6c3" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/00/50/09b2cdeee0e757a902cb25559783b0d81aeea2b055034de55f57db64152f/cramjam-2.10.0-cp312-cp312-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:0acb17e3681138b48300b27d3409742c81d5734ec39c650a60a764c135197840" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/66/53/6baa9ef73833bd609df07c4334dccb3f7d2d43c4750f5fffadc878dbc2c9/cramjam-2.10.0-cp312-cp312-macosx_10_12_x86_64.whl", hash = "sha256:647553c44cf6b5ce2d9b56e743cc1eab886940d776b36438183e807bb5a7a42b" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/b9/53/514dbdda46c5ce2d32f7d92d2aa570c7b47f78d7cc6fd79ee3db4ac2dd2a/cramjam-2.10.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:5c52805c7ccb533fe42d3d36c91d237c97c3b6551cd6b32f98b79eeb30d0f139" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/fc/b8/07b88ee64f548ccd6d7f49589b8e5dffb5526e56572acee1a19fbd74cd5a/cramjam-2.10.0-cp312-cp312-manylinux_2_12_i686.manylinux2010_i686.whl", hash = "sha256:337ceb50bde7708b2a4068f3000625c23ceb1b2497edce2e21fd08ef58549170" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/ab/bc/6ffdb375a7699751ea6341704b56050c8df428485e8363962cd6a87d3ab8/cramjam-2.10.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:1c071765bdd5eefa3b2157a61e84d72e161b63f95eb702a0133fee293800a619" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/4e/46/45e7eb96960fbbf30b280142488b61afd7092a2430414f2539c72adf292e/cramjam-2.10.0-cp312-cp312-manylinux_2_17_armv7l.manylinux2014_armv7l.whl", hash = "sha256:8b40d46d2aa566f8e3def953279cce0191e47364b453cda492db12a84dd97f78" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/ba/46/0ff7c54a9e649ad092bbbcaa21ae2535d8f53687c04836421bd4f930d780/cramjam-2.10.0-cp312-cp312-manylinux_2_17_ppc64le.manylinux2014_ppc64le.whl", hash = "sha256:4c7bab3703babb93c9dd4444ac9797d01ec46cf521e247d3319bfb292414d053" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/1d/16/387beef4365f86ce3a45812d93e9ce230a2d7cd4ff0d81f7aad84a55d0d5/cramjam-2.10.0-cp312-cp312-manylinux_2_17_s390x.manylinux2014_s390x.whl", hash = "sha256:ba19308b8e19cdaadfbf47142f52b705d2cbfb8edd84a8271573e50fa7fa022d" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/6f/5e/2d9fa4d310c9fa7b1db0ba9f27ea64f2975810bb18ba64f2c13e5e5728c9/cramjam-2.10.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:de3e4be5aa71b73c2640c9b86e435ec033592f7f79787937f8342259106a63ae" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/a7/e7/00debcc4589b6b4a2b6d7a1d523eb09683f7a3cfea9d0a1f67ab20e9f36e/cramjam-2.10.0-cp312-cp312-musllinux_1_1_aarch64.whl", hash = "sha256:11c5ef0c70d6bdd8e1d8afed8b0430709b22decc3865eb6c0656aa00117a7b3d" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/af/d1/c62de1b4630108fa4da62ec579d9925171013cad195b44e4b49e58ee1d38/cramjam-2.10.0-cp312-cp312-musllinux_1_1_armv7l.whl", hash = "sha256:86b29e349064821ceeb14d60d01a11a0788f94e73ed4b3a5c3f9fac7aa4e2cd7" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/1d/c2/429af269a0146f6fe54993e9cb41a35b1c231387307480ec84c641bd3629/cramjam-2.10.0-cp312-cp312-musllinux_1_1_i686.whl", hash = "sha256:2c7008bb54bdc5d130c0e8581925dfcbdc6f0a4d2051de7a153bfced9a31910f" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/2f/6d/0534780537175dd09aa4322119ab919acddfda404771b9e61b0bad00a955/cramjam-2.10.0-cp312-cp312-musllinux_1_1_x86_64.whl", hash = "sha256:3a94fe7024137ed8bf200308000d106874afe52ff203f852f43b3547eddfa10e" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/5d/2d/990b77c8257ff30ec5cf75fc110248f00a236dd8180410362ed6a32846ad/cramjam-2.10.0-cp312-cp312-win32.whl", hash = "sha256:ce11be5722c9d433c5e1eb3980f16eb7d80828b9614f089e28f4f1724fc8973f" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/26/c7/baf6b960403313f9df3217f7b8039bb2e403559c95641e23a0b0056283c2/cramjam-2.10.0-cp312-cp312-win_amd64.whl", hash = "sha256:a01e89e99ba066dfa2df40fe99a2371565f4a3adc6811a73c8019d9929a312e8" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/5d/c9/03eae05fc36540ea92c1b136c727937bd82fd9a1f20986ac7c10191e9d40/cramjam-2.10.0-pp311-pypy311_pp73-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl", hash = "sha256:1e826469cfbb6dcd5b967591e52855073267835229674cfa3d327088805855da" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/de/34/e1066303c9dc9b6c9c8e5f820e277afa1c135ded170eb2190419af1e5df6/cramjam-2.10.0-pp311-pypy311_pp73-macosx_10_12_x86_64.whl", hash = "sha256:1a200b74220dcd80c2bb99e3bfe1cdb1e4ed0f5c071959f4316abd65f9ef1e39" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/81/dd/edc1207ebe09e2f1bb8a1e46dfba039bbc14f1875deed5f21f1002c3c51d/cramjam-2.10.0-pp311-pypy311_pp73-macosx_11_0_arm64.whl", hash = "sha256:2e419b65538786fc1f0cf776612262d4bf6c9449983d3fc0d0acfd86594fe551" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/64/47/53dbc9070c54001f96972ddf7eba168340114593eb891fe89dfd816ffc73/cramjam-2.10.0-pp311-pypy311_pp73-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:bf1321a40da930edeff418d561dfb03e6d59d5b8ab5cbab1c4b03ff0aa4c6d21" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/5e/23/ce7688d7fe92e870cf64001db5c396d778056d48b5384d387e0263e5133c/cramjam-2.10.0-pp311-pypy311_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:a04376601c8f9714fb3a6a0a1699b85aab665d9d952a2a31fb37cf70e1be1fba" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/50/58/da5ada423f010318958db6de98c188afa915e31f5ad4ac072c2e73563a53/cramjam-2.10.0-pp311-pypy311_pp73-win_amd64.whl", hash = "sha256:2c1eb6e6c3d5c1cc3f7c7f8a52e034340a3c454641f019687fa94077c05da5c2" },
 ]
+
+[[package]]
+name = "crcmod"
+version = "1.7"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/6b/b0/e595ce2a2527e169c3bcd6c33d2473c1918e0b7f6826a043ca1245dd4e5b/crcmod-1.7.tar.gz", hash = "sha256:dc7051a0db5f2bd48665a990d3ec1cc305a466a77358ca4492826f41f283601e" }
 
 [[package]]
 name = "cryptography"
@@ -596,6 +1220,18 @@ dependencies = [
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/06/f9/3d26ce8c81b5536afdad1b580483f290d319ac6e9af714d812c8851a0f5d/darabonba-core-1.0.3.tar.gz", hash = "sha256:82a0a9b2ffe8cd7d707192975d1c6352da82fcb1c80ea78b0b440202cd7a77d4" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/e5/f6/d18085ab93cea36a6685c3a846ad8ad06db628a59e4b28a214b61a33d0c0/darabonba_core-1.0.3-py3-none-any.whl", hash = "sha256:106c61970732cca5ee26798eed5f7baef114bba27d0fb7a28fd4065aa113a1a2" },
+]
+
+[[package]]
+name = "deprecated"
+version = "1.2.18"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "wrapt" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/98/97/06afe62762c9a8a86af0cfb7bfdab22a43ad17138b07af5b1a58442690a2/deprecated-1.2.18.tar.gz", hash = "sha256:422b6f6d859da6f2ef57857761bfb392480502a64c3028ca9bbe86085d72115d" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/6e/c6/ac0b6c1e2d138f1002bcf799d330bd6d85084fece321e662a14223794041/Deprecated-1.2.18-py2.py3-none-any.whl", hash = "sha256:bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec" },
 ]
 
 [[package]]
@@ -694,6 +1330,18 @@ wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/f3/74/87601e0fb0369b7a2baf404ea921769c53b7ae00dee7dcfe5162c8c6dbf0/frozenlist-1.7.0-cp312-cp312-win32.whl", hash = "sha256:426c7bc70e07cfebc178bc4c2bf2d861d720c4fff172181eeb4a4c41d4ca2ad3" },
     { url = "https://mirrors.aliyun.com/pypi/packages/0b/15/c026e9a9fc17585a9d461f65d8593d281fedf55fbf7eb53f16c6df2392f9/frozenlist-1.7.0-cp312-cp312-win_amd64.whl", hash = "sha256:563b72efe5da92e02eb68c59cb37205457c977aa7a449ed1b37e6939e5c47c6a" },
     { url = "https://mirrors.aliyun.com/pypi/packages/ee/45/b82e3c16be2182bff01179db177fe144d58b5dc787a7d4492c6ed8b9317f/frozenlist-1.7.0-py3-none-any.whl", hash = "sha256:9a5af342e34f7e97caf8c995864c7a396418ae2859cc6fdf1b1073020d516a7e" },
+]
+
+[[package]]
+name = "googleapis-common-protos"
+version = "1.70.0"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "protobuf" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/39/24/33db22342cf4a2ea27c9955e6713140fedd51e8b141b5ce5260897020f1a/googleapis_common_protos-1.70.0.tar.gz", hash = "sha256:0e1b44e0ea153e6594f9f394fef15193a68aaaea2d843f83e2742717ca753257" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/86/f1/62a193f0227cf15a920390abe675f386dec35f7ae3ffe6da582d3ade42c7/googleapis_common_protos-1.70.0-py3-none-any.whl", hash = "sha256:b8bfcca8c25a2bb253e0e0b0adaf8c00773e5e6af6fd92397576680b807e0fd8" },
 ]
 
 [[package]]
@@ -847,6 +1495,12 @@ wheels = [
 ]
 
 [[package]]
+name = "jsonpath"
+version = "0.82.2"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/cf/a1/693351acd0a9edca4de9153372a65e75398898ea7f8a5c722ab00f464929/jsonpath-0.82.2.tar.gz", hash = "sha256:d87ef2bcbcded68ee96bc34c1809b69457ecec9b0c4dd471658a12bd391002d1" }
+
+[[package]]
 name = "jsonpointer"
 version = "3.0.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -992,16 +1646,16 @@ wheels = [
 
 [[package]]
 name = "langchain-openai"
-version = "0.3.33"
+version = "0.3.23"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 dependencies = [
     { name = "langchain-core" },
     { name = "openai" },
     { name = "tiktoken" },
 ]
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/ff/66/4245ffe1fed8cd3812be9d228be50baa406cbb0ef5bd7cb1d98d82dcfe37/langchain_openai-0.3.33.tar.gz", hash = "sha256:2dec058332ea9e8977cd91df6515b95952e187ac7484f349c3fe91d936a92375" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/74/f1/575120e829430f9bdcfc2c5c4121f04b1b5a143d96e572ff32399b787ef2/langchain_openai-0.3.23.tar.gz", hash = "sha256:73411c06e04bc145db7146a6fcf33dd0f1a85130499dcae988829a4441ddaa66" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/67/31/af0486b7ad8a49f3c5c852ca2b3a7f6d8526cc71a405045dd959c36ec5db/langchain_openai-0.3.33-py3-none-any.whl", hash = "sha256:2d52aab6d2af61da9bb9470616ce782128f4be59df965caee3dece30ae6b2bc4" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/71/65/88060305d5d627841bc8da7e9fb31fb603e5b103b4e5ec5b4d1a7edfbc3b/langchain_openai-0.3.23-py3-none-any.whl", hash = "sha256:624794394482c0923823f0aac44979968d77fdcfa810e42d4b0abd8096199a40" },
 ]
 
 [[package]]
@@ -1350,7 +2004,7 @@ wheels = [
 
 [[package]]
 name = "openai"
-version = "1.108.2"
+version = "1.84.0"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 dependencies = [
     { name = "anyio" },
@@ -1362,9 +2016,9 @@ dependencies = [
     { name = "tqdm" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://mirrors.aliyun.com/pypi/packages/8c/ff/1dc7bec988cfbab80c2b0ee61d5178915117a4f02f68777d528219e84866/openai-1.108.2.tar.gz", hash = "sha256:e6ce793e0ef8a52d343850a5411edbd5b21214f64a8d29cdca0fcb929e8e3155" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/91/a3/128caf24e116f48fad3e4d5122cdf84db06c5127911849d51663c66158c8/openai-1.84.0.tar.gz", hash = "sha256:4caa43bdab262cc75680ce1a2322cfc01626204074f7e8d9939ab372acf61698" }
 wheels = [
-    { url = "https://mirrors.aliyun.com/pypi/packages/13/2d/1cb19289feef689206cd8995d7be6b5d76b7e8d64fd51438acecc11ee395/openai-1.108.2-py3-none-any.whl", hash = "sha256:4c7caa23845a49aebd8f65e01b35739b5b2df5e621d4666cbe55f0973fae81b7" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/2a/10/f245db006a860dbc1f2e2c8382e0a1762c7753e7971ba43a1dc3f3ec1404/openai-1.84.0-py3-none-any.whl", hash = "sha256:7ec4436c3c933d68dc0f5a0cef0cb3dbc0864a54d62bddaf2ed5f3d521844711" },
 ]
 
 [[package]]
@@ -1379,6 +2033,25 @@ sdist = { url = "https://mirrors.aliyun.com/pypi/packages/99/c9/4509bfca6bb43220
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/1d/5a/3f8d078dbf55d18442f6a2ecedf6786d81d7245844b2b20ce2b8ad6f0307/opentelemetry_api-1.35.0-py3-none-any.whl", hash = "sha256:c4ea7e258a244858daf18474625e9cc0149b8ee354f37843415771a40c25ee06" },
 ]
+
+[[package]]
+name = "opentelemetry-instrumentation-extension-alibaba"
+version = "0.1.0.dev7"
+source = { path = "aliyun-python-agent/opentelemetry_instrumentation_extension_alibaba-0.1.0.dev7-py3-none-any.whl" }
+wheels = [
+    { filename = "opentelemetry_instrumentation_extension_alibaba-0.1.0.dev7-py3-none-any.whl", hash = "sha256:b3995308b6c87580feec59dad180db6b259deee4adf80ee3a62889ea0173e339" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "aliyun-opentelemetry-api", marker = "extra == 'aliyun'", specifier = "~=1.11" },
+    { name = "aliyun-opentelemetry-instrumentation", marker = "extra == 'aliyun'", specifier = "~=0.45b0" },
+    { name = "opentelemetry-api", marker = "extra == 'default'", specifier = "~=1.11" },
+    { name = "opentelemetry-instrumentation", marker = "extra == 'default'", specifier = "~=0.45b0" },
+    { name = "opentelemetry-semantic-conventions", marker = "extra == 'test'", specifier = "~=0.45b0" },
+    { name = "opentelemetry-test-utils", marker = "extra == 'test'", specifier = "~=0.45b0" },
+]
+provides-extras = ["aliyun", "default", "instruments", "test"]
 
 [[package]]
 name = "orjson"
@@ -1567,6 +2240,20 @@ wheels = [
 ]
 
 [[package]]
+name = "protobuf"
+version = "5.29.5"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/43/29/d09e70352e4e88c9c7a198d5645d7277811448d76c23b00345670f7c8a38/protobuf-5.29.5.tar.gz", hash = "sha256:bc1463bafd4b0929216c35f437a8e28731a2b7fe3d98bb77a600efced5a15c84" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/5f/11/6e40e9fc5bba02988a214c07cf324595789ca7820160bfd1f8be96e48539/protobuf-5.29.5-cp310-abi3-win32.whl", hash = "sha256:3f1c6468a2cfd102ff4703976138844f78ebd1fb45f49011afc5139e9e283079" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/81/7f/73cefb093e1a2a7c3ffd839e6f9fcafb7a427d300c7f8aef9c64405d8ac6/protobuf-5.29.5-cp310-abi3-win_amd64.whl", hash = "sha256:3f76e3a3675b4a4d867b52e4a5f5b78a2ef9565549d4037e06cf7b0942b1d3fc" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/dd/73/10e1661c21f139f2c6ad9b23040ff36fee624310dc28fba20d33fdae124c/protobuf-5.29.5-cp38-abi3-macosx_10_9_universal2.whl", hash = "sha256:e38c5add5a311f2a6eb0340716ef9b039c1dfa428b28f25a7838ac329204a671" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/6c/04/98f6f8cf5b07ab1294c13f34b4e69b3722bb609c5b701d6c169828f9f8aa/protobuf-5.29.5-cp38-abi3-manylinux2014_aarch64.whl", hash = "sha256:fa18533a299d7ab6c55a238bf8629311439995f2e7eca5caaff08663606e9015" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/85/e4/07c80521879c2d15f321465ac24c70efe2381378c00bf5e56a0f4fbac8cd/protobuf-5.29.5-cp38-abi3-manylinux2014_x86_64.whl", hash = "sha256:63848923da3325e1bf7e9003d680ce6e14b07e55d0473253a690c3a8b8fd6e61" },
+    { url = "https://mirrors.aliyun.com/pypi/packages/7e/cc/7e77861000a0691aeea8f4566e5d3aa716f2b1dece4a24439437e41d3d25/protobuf-5.29.5-py3-none-any.whl", hash = "sha256:6cf42630262c59b2d8de33954443d94b746c952b01434fc58a417fdbd2e84bd5" },
+]
+
+[[package]]
 name = "pycparser"
 version = "2.23"
 source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
@@ -1698,6 +2385,18 @@ source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
 sdist = { url = "https://mirrors.aliyun.com/pypi/packages/f3/87/f44d7c9f274c7ee665a29b885ec97089ec5dc034c7f3fafa03da9e39a09e/python_multipart-0.0.20.tar.gz", hash = "sha256:8dd0cab45b8e23064ae09147625994d090fa46f5b0d1e13af944c331a7fa9d13" }
 wheels = [
     { url = "https://mirrors.aliyun.com/pypi/packages/45/58/38b5afbc1a800eeea951b9285d3912613f2603bdf897a4ab0f4bd7f405fc/python_multipart-0.0.20-py3-none-any.whl", hash = "sha256:8a62d3a8335e06589fe01f2a3e178cdcc632f3fbe0d492ad9ee0ec35aab1f104" },
+]
+
+[[package]]
+name = "python-snappy"
+version = "0.7.3"
+source = { registry = "https://mirrors.aliyun.com/pypi/simple/" }
+dependencies = [
+    { name = "cramjam" },
+]
+sdist = { url = "https://mirrors.aliyun.com/pypi/packages/39/66/9185fbb6605ba92716d9f77fbb13c97eb671cd13c3ad56bd154016fbf08b/python_snappy-0.7.3.tar.gz", hash = "sha256:40216c1badfb2d38ac781ecb162a1d0ec40f8ee9747e610bcfefdfa79486cee3" }
+wheels = [
+    { url = "https://mirrors.aliyun.com/pypi/packages/86/c1/0ee413ddd639aebf22c85d6db39f136ccc10e6a4b4dd275a92b5c839de8d/python_snappy-0.7.3-py3-none-any.whl", hash = "sha256:074c0636cfcd97e7251330f428064050ac81a52c62ed884fc2ddebbb60ed7f50" },
 ]
 
 [[package]]
