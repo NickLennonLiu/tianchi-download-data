@@ -6,31 +6,25 @@ import logging
 import json
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
-from ..mcp.minimal_mcp_client import MinimalMCPClient
+from tools.paas_data_tools import umodel_get_logs
 from ..utils.evidence_chain import EvidenceChain
 
 
 class MinimalLogAgent:
-    """修复后的最小日志代理 - 专注于有效的配置，支持本地模式"""
+    """修复后的最小日志代理 - 专注于有效的配置，支持离线模式"""
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
         
-        if local_mode:
-            # 本地模式：使用本地数据加载器
+        if offline_mode:
+            # 离线模式：使用本地数据加载器
             from ..utils.local_data_loader import get_local_data_loader
             self.local_loader = get_local_data_loader(debug=debug)
-            self.logger.info(f"✅ MinimalLogAgent初始化完成 (本地模式, 问题ID: {problem_id})")
+            self.logger.info(f"✅ MinimalLogAgent初始化完成 (离线模式, 问题ID: {problem_id})")
         else:
-            # MCP模式：初始化MCP客户端
-            self.mcp_client = MinimalMCPClient(debug=debug)
-            
-            # Initialize MCP connection
-            if not self.mcp_client._initialize_connection():
-                raise RuntimeError("Failed to initialize MCP connection")
             
             # 使用排查验证的有效配置 (移除其他无效的log_sets)
             self.effective_log_config = {
@@ -40,7 +34,7 @@ class MinimalLogAgent:
                 'log_set_domain': 'apm'
             }
             
-            self.logger.info(f"✅ MinimalLogAgent初始化完成 (MCP模式)")
+            self.logger.info(f"✅ MinimalLogAgent初始化完成 (在线模式)")
             if self.debug:
                 self.logger.info(f"🔧 使用有效配置: {self.effective_log_config}")
     
@@ -53,8 +47,17 @@ class MinimalLogAgent:
             self.logger.info(f"🔍 获取日志数据 - 使用修复后的配置")
             self.logger.info(f"   时间范围: {start_time} ~ {end_time}")
             
-            # 直接调用MinimalMCPClient的get_logs方法
-            logs = self.mcp_client.get_logs(start_timestamp, end_timestamp)
+            # 直接调用LangChain工具
+            result = umodel_get_logs.invoke({
+                "domain": self.effective_log_config['domain'],
+                "entity_set_name": self.effective_log_config['entity_set_name'],
+                "log_set_name": self.effective_log_config['log_set_name'],
+                "log_set_domain": self.effective_log_config['log_set_domain'],
+                "from_time": start_timestamp,
+                "to_time": end_timestamp
+            })
+            
+            logs = result.data if result and not result.error else []
             
             if logs:
                 self.logger.info(f"✅ 成功获取 {len(logs)} 条日志")
@@ -166,10 +169,10 @@ class MinimalLogAgent:
     
     def _fetch_log_data(self, start_time: datetime, end_time: datetime) -> List[Dict[str, Any]]:
         """根据模式获取日志数据"""
-        if self.local_mode:
-            # 本地模式：从本地文件加载数据
+        if self.offline_mode:
+            # 离线模式：从本地文件加载数据
             if not self.problem_id:
-                self.logger.error("❌ 本地模式需要指定problem_id")
+                self.logger.error("❌ 离线模式需要指定problem_id")
                 return []
             
             # 判断是故障期还是基线期数据
@@ -180,13 +183,13 @@ class MinimalLogAgent:
             self.logger.info(f"📂 从本地加载 {self.problem_id} {data_type} 日志数据")
             return self.local_loader.load_logs(self.problem_id, data_type)
         else:
-            # MCP模式：从MCP服务获取数据  
+            # 在线模式：从MCP服务获取数据  
             return self._fetch_mcp_log_data(start_time, end_time)
     
     def analyze(self, evidence_chain: EvidenceChain) -> Dict[str, Any]:
-        """分析日志数据 - 支持本地模式"""
+        """分析日志数据 - 支持离线模式"""
         
-        mode_desc = "本地模式" if self.local_mode else "MCP模式"
+        mode_desc = "离线模式" if self.offline_mode else "在线模式"
         self.logger.info(f"🔍 开始日志分析 ({mode_desc})")
         
         # 获取日志数据 - 根据模式选择数据源

@@ -43,7 +43,6 @@ RESPONSE_OUTPUT_CONFIG = {
 
 model = ChatOpenAI(
     model="qwen3-coder-plus",
-    # model="claude-4-sonnet",
     api_key=os.getenv("DASHSCOPE_API_KEY"),
     base_url=os.getenv(
         "OPENAI_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -52,13 +51,3 @@ model = ChatOpenAI(
     extra_body={"max_input_tokens": 997952},
     max_retries=10,
 )
-
-# Mock client for testing - replace with actual MCP client when available
-class MockMCPClient:
-    async def get_tools(self):
-        return []  # Return empty list for now
-
-# client = MockMCPClient()
-
-# 使用简化的MCP客户端 - 更高效的真实数据获取
-client = MinimalMCPClient(debug=os.getenv("MCP_DEBUG", "false").lower() == "true")

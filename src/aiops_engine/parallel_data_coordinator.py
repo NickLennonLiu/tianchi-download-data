@@ -62,29 +62,29 @@ class ParallelDataCoordinator:
     """A1层：并行数据获取协调器
     
     基于现有的三个专业agents，实现并行数据采集和统一协调
-    支持本地模式和MCP模式
+    支持离线模式和在线模式
     """
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
         
         # 初始化三个专业agents - 根据模式传递参数
         try:
-            if local_mode:
-                self.log_agent = MinimalLogAgent(debug=debug, local_mode=True, problem_id=problem_id)
-                self.metric_agent = MinimalMetricAgent(debug=debug, local_mode=True, problem_id=problem_id)
-                self.trace_agent = MinimalTraceAgent(debug=debug, local_mode=True, problem_id=problem_id)
+            if offline_mode:
+                self.log_agent = MinimalLogAgent(debug=debug, offline_mode=True, problem_id=problem_id)
+                self.metric_agent = MinimalMetricAgent(debug=debug, offline_mode=True, problem_id=problem_id)
+                self.trace_agent = MinimalTraceAgent(debug=debug, offline_mode=True, problem_id=problem_id)
                 
-                mode_desc = f"本地模式 (问题ID: {problem_id})"
+                mode_desc = f"离线模式 (问题ID: {problem_id})"
             else:
                 self.log_agent = MinimalLogAgent(debug=debug)
                 self.metric_agent = MinimalMetricAgent(debug=debug)
                 self.trace_agent = MinimalTraceAgent(debug=debug)
                 
-                mode_desc = "MCP模式"
+                mode_desc = "在线模式"
                 
             self.logger.info(f"✅ 三个数据采集agents初始化完成 ({mode_desc})")
         except Exception as e:

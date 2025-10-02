@@ -20,9 +20,9 @@ class AIOpsIntegrationAdapter:
     负责将AIOps引擎的结果转换为现有框架期望的格式
     """
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
         
@@ -30,10 +30,10 @@ class AIOpsIntegrationAdapter:
         try:
             self.aiops_engine = AIOpsRCAEngine(
                 debug=debug, 
-                local_mode=local_mode, 
+                offline_mode=offline_mode, 
                 problem_id=problem_id
             )
-            mode_desc = f"本地模式 (问题ID: {problem_id})" if local_mode else "MCP模式"
+            mode_desc = f"离线模式 (问题ID: {problem_id})" if offline_mode else "在线模式"
             self.logger.info(f"✅ AIOps集成适配器初始化完成 ({mode_desc})")
         except Exception as e:
             self.logger.error(f"❌ AIOps引擎初始化失败: {e}")

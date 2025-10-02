@@ -4,32 +4,27 @@ Real Metric Agent for RCA Data Collection - Using Real MCP Data
 import logging
 from datetime import datetime
 from typing import List, Dict, Any
-from ..mcp.minimal_mcp_client import MinimalMCPClient
+from tools.paas_entity_tools import umodel_get_entities
+from tools.paas_data_tools import umodel_get_golden_metrics
 from ..utils.evidence_chain import EvidenceChain
 import ast
 
 class MinimalMetricAgent:
-    """Minimal metric agent for data collection - 支持本地模式."""
+    """Minimal metric agent for data collection - 支持离线模式."""
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
-        if local_mode:
-            # 本地模式：使用本地数据加载器
+        if offline_mode:
+            # 离线模式：使用本地数据加载器
             from ..utils.local_data_loader import get_local_data_loader
             self.local_loader = get_local_data_loader(debug=debug)
-            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (本地模式, 问题ID: {problem_id})")
+            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (离线模式, 问题ID: {problem_id})")
         else:
-            # MCP模式：初始化MCP客户端
-            self.mcp_client = MinimalMCPClient(debug=debug)
             
-            # Initialize MCP connection
-            if not self.mcp_client._initialize_connection():
-                raise RuntimeError("Failed to initialize MCP connection")
-            
-            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (MCP模式)")
+            self.logger.info(f"✅ MinimalMetricAgent初始化完成 (在线模式)")
         
         # Service to Entity ID mapping (cached)
         self._service_entity_mapping = None
@@ -40,33 +35,35 @@ class MinimalMetricAgent:
                             "frontend-web", "image-provider", "inventory","payment", 
                             "product-catalog", "quote", "recommendation", "shipping"]
         
-    def _get_service_entity_mapping(self) -> Dict[str, str]:
+    def _get_service_entity_mapping(self, start_time: datetime, end_time: datetime) -> Dict[str, str]:
         """Get service name to entity ID mapping (cached)."""
         if self._service_entity_mapping is not None:
             return self._service_entity_mapping
             
-        if self.local_mode:
-            self.logger.info("⚠️ 本地模式不需要服务实体映射")
+        if self.offline_mode:
+            self.logger.info("⚠️ 离线模式不需要服务实体映射")
             return {}
         self._service_entity_mapping = {}
         try:
-            # 使用sls_execute_spl获取APM服务实体
+            # 使用umodel_get_entities获取APM服务实体
+            # 使用问题的实际时间范围 - 必须提供！
+            from_ts = int(start_time.timestamp())
+            to_ts = int(end_time.timestamp())
+            self.logger.info(f"🔍 使用问题时间范围查询服务实体: {start_time} ~ {end_time}")
             
             query_params = {
-                "workspace": self.mcp_client.workspace,
-                "regionId": self.mcp_client.region_id,
                 "domain": "apm",
                 "entity_set_name": "apm.service",
-                "from_time": int((datetime.now().timestamp() - 3600)),
-                "to_time": int(datetime.now().timestamp())
+                "from_time": from_ts,
+                "to_time": to_ts
             }
             
-            result = self.mcp_client.call_tool("umodel_get_entities", query_params)
+            result = umodel_get_entities.invoke(query_params)
             
-            self.logger.info(f"📊 service查询结果: isError={result.get('isError', False) if result else 'No result'}, 有content={bool(result and 'structuredContent' in result)}")
+            self.logger.info(f"📊 service查询结果: error={result.error if result else 'No result'}, 有data={bool(result and result.data)}")
             
-            if result and not result.get("isError", False) and "structuredContent" in result:
-                content = result["structuredContent"]['result']['data']
+            if result and not result.error and result.data:
+                content = result.data
                 self.logger.info(f"🔍 service响应content项数: {len(content)}")
                 self.logger.info(f"🔍 找到service_records: {len(content)}条记录")                    
                 for item in content:
@@ -86,8 +83,8 @@ class MinimalMetricAgent:
         
     def _try_fetch_k8s_golden_metrics(self, start_time: datetime, end_time: datetime) -> Dict[str, Any]:
         """Fetch real K8s golden metrics with application pod identification."""
-        if self.local_mode:
-            self.logger.info("⚠️ K8s指标在本地模式下不通过此方法获取，应由_fetch_metric_data处理")
+        if self.offline_mode:
+            self.logger.info("⚠️ K8s指标在离线模式下不通过此方法获取，应由_fetch_metric_data处理")
             return {}
         
         try:
@@ -121,22 +118,20 @@ class MinimalMetricAgent:
                     self.logger.info(f"🔍 查找{pod['name']}的metrics_records...")
                     
                     query_params = {    
-                        "workspace": self.mcp_client.workspace,
-                        "regionId": self.mcp_client.region_id,
                         "domain": "k8s",
                         "entity_set_name": "k8s.pod",
-                        "entity_ids": pod['entity_id'],
+                        "entity_ids": [pod['entity_id']],
                         "from_time": start_ts,
                         "to_time": end_ts
                     }
 
-                    result = self.mcp_client.call_tool("umodel_get_golden_metrics", query_params)
+                    result = umodel_get_golden_metrics.invoke(query_params)
                     
                     # Parse real metrics response
-                    self.logger.info(f"📊 K8s查询结果: isError={result.get('isError', False) if result else 'No result'}, 有content={bool(result and 'structuredContent' in result)}")
+                    self.logger.info(f"📊 K8s查询结果: error={result.error if result else 'No result'}, 有data={bool(result and result.data)}")
                     
-                    if result and not result.get("isError", False) and "structuredContent" in result:
-                        content = result["structuredContent"]['result']['data']
+                    if result and not result.error and result.data:
+                        content = result.data
                         self.logger.info(f"🔍 K8s响应content项数: {len(content)}")
                         self.logger.info(f"🔍 找到metrics_records: {len(content)}条记录")                    
                         
@@ -161,14 +156,12 @@ class MinimalMetricAgent:
     def _get_pod_application_mapping(self, start_ts: int, end_ts: int) -> Dict[str, Dict]:
         """获取pod到应用的映射关系"""
         business_apps = {}
-        if self.local_mode:
+        if self.offline_mode:
             return {"business_apps": {}}
         
         try:
             
             query_params = {
-                "workspace": self.mcp_client.workspace,
-                "regionId": self.mcp_client.region_id,
                 "domain": "k8s",
                 "entity_set_name": "k8s.pod",
                 "from_time": start_ts,
@@ -177,13 +170,13 @@ class MinimalMetricAgent:
             }
 
             
-            result = self.mcp_client.call_tool("umodel_get_entities", query_params)
+            result = umodel_get_entities.invoke(query_params)
 
-            self.logger.info(f"📊 K8s查询结果: isError={result.get('isError', False) if result else 'No result'}, 有content={bool(result and 'structuredContent' in result)}")
+            self.logger.info(f"📊 K8s查询结果: error={result.error if result else 'No result'}, 有data={bool(result and result.data)}")
             
 
-            if result and not result.get("isError", False) and "structuredContent" in result:
-                content = result["structuredContent"]['result']['data']
+            if result and not result.error and result.data:
+                content = result.data
                 self.logger.info(f"🔍 K8s响应content项数: {len(content)}")
                 self.logger.info(f"🔍 找到pod实体: {len(content)}条记录")                    
                 
@@ -310,8 +303,8 @@ class MinimalMetricAgent:
 
     def _try_fetch_apm_golden_metrics(self, service_name: str, start_time: datetime, end_time: datetime) -> Dict[str, Any]:
         """Fetch real APM service metrics using umodel_get_golden_metrics."""
-        if self.local_mode:
-            self.logger.info("⚠️ APM指标在本地模式下不通过此方法获取，应由_fetch_metric_data处理")
+        if self.offline_mode:
+            self.logger.info("⚠️ APM指标在离线模式下不通过此方法获取，应由_fetch_metric_data处理")
             return {}
         
         try:
@@ -320,7 +313,7 @@ class MinimalMetricAgent:
             
             # 获取服务实体映射
             
-            service_mapping = self._get_service_entity_mapping()
+            service_mapping = self._get_service_entity_mapping(start_time, end_time)
             if not service_mapping or service_name not in service_mapping:
                 self.logger.warning(f"⚠️ 服务 '{service_name}' 未找到实体映射")
                 return {}
@@ -330,22 +323,20 @@ class MinimalMetricAgent:
             
             # 使用umodel_get_golden_metrics工具
             query_params = {
-                "workspace": self.mcp_client.workspace,
-                "regionId": self.mcp_client.region_id,
                 "domain": "apm",
                 "entity_set_name": "apm.service",
-                "entity_ids": entity_id,
+                "entity_ids": [entity_id],
                 "from_time": start_ts,
                 "to_time": end_ts
             }
             
-            result = self.mcp_client.call_tool("umodel_get_golden_metrics", query_params)
+            result = umodel_get_golden_metrics.invoke(query_params)
             
             # Parse APM metrics response
-            self.logger.info(f"📊 APM查询结果: isError={result.get('isError', False) if result else 'No result'}")
+            self.logger.info(f"📊 APM查询结果: error={result.error if result else 'No result'}")
             
-            if result and not result.get("isError", False) and "structuredContent" in result:
-                content = result["structuredContent"]['result']['data']
+            if result and not result.error and result.data:
+                content = result.data
                 self.logger.info(f"🔍 APM响应content项数: {len(content)}")
                 
                 apm_metrics = {service_name: {'entity_id': entity_id}}
@@ -371,10 +362,10 @@ class MinimalMetricAgent:
 
     def _fetch_metric_data(self, start_time: datetime, end_time: datetime) -> Dict[str, Any]:
         """根据模式获取指标数据"""
-        if self.local_mode:
-            # 本地模式：从本地文件加载数据
+        if self.offline_mode:
+            # 离线模式：从本地文件加载数据
             if not self.problem_id:
-                self.logger.error("❌ 本地模式需要指定problem_id")
+                self.logger.error("❌ 离线模式需要指定problem_id")
                 return {"k8s_metrics": {}, "apm_metrics": {}}
             
             # 判断是故障期还是基线期数据  
@@ -389,7 +380,7 @@ class MinimalMetricAgent:
                 'apm_service_metrics': metric_data.get("apm_metrics", {})
             }
         else:
-            # MCP模式：从MCP服务获取数据
+            # 在线模式：从MCP服务获取数据
         # Fetch K8s golden metrics
             k8s_metrics = self._try_fetch_k8s_golden_metrics(start_time, end_time)
         
@@ -422,8 +413,8 @@ class MinimalMetricAgent:
         }
         
     def analyze(self, evidence_chain: EvidenceChain) -> Dict[str, Any]:
-        """分析指标数据 - 支持本地模式"""
-        mode_desc = "本地模式" if self.local_mode else "MCP模式"
+        """分析指标数据 - 支持离线模式"""
+        mode_desc = "离线模式" if self.offline_mode else "在线模式"
         self.logger.info(f"📊 开始指标分析 ({mode_desc})")
         
         # 获取指标数据

@@ -4,33 +4,27 @@ Real Trace Agent for RCA Data Collection - Using Real MCP Data
 import logging
 from datetime import datetime
 from typing import List, Dict, Any
-from ..mcp.minimal_mcp_client import MinimalMCPClient
+from tools.paas_data_tools import umodel_search_traces, umodel_get_traces
 from ..utils.evidence_chain import EvidenceChain
 
 
 class MinimalTraceAgent:
-    """Minimal trace agent for data collection - 支持本地模式"""
+    """Minimal trace agent for data collection - 支持离线模式"""
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
         
-        if local_mode:
-            # 本地模式：使用本地数据加载器
+        if offline_mode:
+            # 离线模式：使用本地数据加载器
             from ..utils.local_data_loader import get_local_data_loader
             self.local_loader = get_local_data_loader(debug=debug)
-            self.logger.info(f"✅ MinimalTraceAgent初始化完成 (本地模式, 问题ID: {problem_id})")
+            self.logger.info(f"✅ MinimalTraceAgent初始化完成 (离线模式, 问题ID: {problem_id})")
         else:
-            # MCP模式：初始化MCP客户端
-            self.mcp_client = MinimalMCPClient(debug=debug)
             
-            # Initialize MCP connection
-            if not self.mcp_client._initialize_connection():
-                raise RuntimeError("Failed to initialize MCP connection")
-            
-            self.logger.info(f"✅ MinimalTraceAgent初始化完成 (MCP模式)")
+            self.logger.info(f"✅ MinimalTraceAgent初始化完成 (在线模式)")
         
     def _fetch_mcp_trace_data(self, start_time: datetime, end_time: datetime) -> List[Dict[str, Any]]:
         """Fetch real trace data from MCP server."""
@@ -42,22 +36,20 @@ class MinimalTraceAgent:
             spans = []
             
             # First search for trace IDs
-            search_result = self.mcp_client.call_tool("umodel_search_traces", {
+            search_result = umodel_search_traces.invoke({
                 "domain": "apm",
                 "entity_set_name": "apm.service",
                 "trace_set_domain": "apm", 
                 "trace_set_name": "apm.trace.common",
-                "workspace": self.mcp_client.workspace,
-                "regionId": self.mcp_client.region_id,
                 "from_time": start_timestamp,
                 "to_time": end_timestamp,
                 "limit": 50
             })
             
-            # Parse MCP response format (content/isError instead of result)
+            # Parse LangChain response format
             trace_ids = []
-            if search_result and not search_result.get("isError", False) and "structuredContent" in search_result:
-                content = search_result["structuredContent"]["result"]["data"]
+            if search_result and not search_result.error and search_result.data:
+                content = search_result.data
                 
                 # Extract trace IDs from content - correct parsing logic
                 for item in content:
@@ -68,22 +60,19 @@ class MinimalTraceAgent:
                 
                 # Get detailed spans for each trace ID
                 for trace_id in trace_ids:  # Limit to 20 traces
-                    trace_result = self.mcp_client.call_tool("umodel_get_traces", {
+                    trace_result = umodel_get_traces.invoke({
                         "domain": "apm",
                         "entity_set_name": "apm.service",
-                        "trace_ids": trace_id,  # Should be string, not list
+                        "trace_ids": [trace_id],  # Now properly a list
                         "trace_set_domain": "apm",
                         "trace_set_name": "apm.trace.common", 
-                        "workspace": self.mcp_client.workspace,
-                        "regionId": self.mcp_client.region_id,
-                        "limit": 10000,
                         "from_time": start_timestamp,  # 添加时间参数 - 关键修复！
                         "to_time": end_timestamp       # 添加时间参数 - 关键修复！
                     })
                     
                     # Parse trace spans from response
-                    if trace_result and not trace_result.get("isError", False) and "structuredContent" in trace_result:
-                        content = trace_result["structuredContent"]['result']['data']
+                    if trace_result and not trace_result.error and trace_result.data:
+                        content = trace_result.data
                         
                         # Extract spans from content
                         for span_item in content:
@@ -142,10 +131,10 @@ class MinimalTraceAgent:
     
     def _fetch_trace_data(self, start_time: datetime, end_time: datetime) -> List[Dict[str, Any]]:
         """根据模式获取链路数据"""
-        if self.local_mode:
-            # 本地模式：从本地文件加载数据
+        if self.offline_mode:
+            # 离线模式：从本地文件加载数据
             if not self.problem_id:
-                self.logger.error("❌ 本地模式需要指定problem_id")
+                self.logger.error("❌ 离线模式需要指定problem_id")
                 return []
             
             # 判断是故障期还是基线期数据
@@ -155,13 +144,13 @@ class MinimalTraceAgent:
             self.logger.info(f"🔗 从本地加载 {self.problem_id} {data_type} 链路数据")
             return self.local_loader.load_traces(self.problem_id, data_type)
         else:
-            # MCP模式：从MCP服务获取数据
+            # 在线模式：从MCP服务获取数据
             return self._fetch_mcp_trace_data(start_time, end_time)
     
     def analyze(self, evidence_chain: EvidenceChain) -> Dict[str, Any]:
-        """分析链路数据 - 支持本地模式"""
+        """分析链路数据 - 支持离线模式"""
         
-        mode_desc = "本地模式" if self.local_mode else "MCP模式"
+        mode_desc = "离线模式" if self.offline_mode else "在线模式"
         self.logger.info(f"🔗 开始链路分析 ({mode_desc})")
         
         # 获取链路数据 - 根据模式选择数据源

@@ -19,28 +19,28 @@ class AIOpsRCAEngine:
     """AIOps根因分析引擎
     
     方案A的完整实现：数据驱动 + 算法智能 + LLM辅助
-    支持本地模式和MCP模式
+    支持离线模式和在线模式
     """
     
-    def __init__(self, debug: bool = False, local_mode: bool = False, problem_id: str = None):
+    def __init__(self, debug: bool = False, offline_mode: bool = False, problem_id: str = None):
         self.debug = debug
-        self.local_mode = local_mode
+        self.offline_mode = offline_mode
         self.problem_id = problem_id
         self.logger = logging.getLogger(__name__)
         
         # 初始化各个组件
         try:
-            # 数据协调器需要传递本地模式参数
+            # 数据协调器需要传递离线模式参数
             self.data_coordinator = ParallelDataCoordinator(
-                debug=debug, local_mode=local_mode, problem_id=problem_id
+                debug=debug, offline_mode=offline_mode, problem_id=problem_id
             )
             
-            # 其他组件不需要本地模式参数（它们处理的是已收集的数据）
+            # 其他组件不需要离线模式参数（它们处理的是已收集的数据）
             self.anomaly_detector = AnomalyDetectionEngine(debug=debug)
             self.correlation_analyzer = CorrelationAnalysisEngine(debug=debug)
             self.expert_rules = ExpertRulesEngine(debug=debug)
             
-            mode_desc = f"本地模式 (问题ID: {problem_id})" if local_mode else "MCP模式"
+            mode_desc = f"离线模式 (问题ID: {problem_id})" if offline_mode else "在线模式"
             self.logger.info(f"✅ AIOps RCA引擎初始化完成 ({mode_desc})")
             
         except Exception as e:

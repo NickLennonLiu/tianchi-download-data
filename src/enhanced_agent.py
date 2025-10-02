@@ -25,7 +25,7 @@ async def enhanced_compute_plan_execute(
     problem_id: str = "unknown",
     use_aiops: bool = True,
     debug: bool = False,
-    local_mode: bool = False,
+    offline_mode: bool = False,
     use_react_agent: bool = True  # 新参数：是否使用基于异常的ReactAgent
 ) -> Any:
     """Enhanced计算分析 - 支持传统AIOps和基于异常的ReactAgent两种模式
@@ -37,7 +37,7 @@ async def enhanced_compute_plan_execute(
         problem_id: 问题ID
         use_aiops: 是否使用AIOps引擎
         debug: 是否调试模式
-        local_mode: 是否本地模式
+        offline_mode: 是否离线模式
         use_react_agent: 是否使用基于异常的ReactAgent
         
     Returns:
@@ -46,7 +46,7 @@ async def enhanced_compute_plan_execute(
     
     logger = logging.getLogger(__name__)
     
-    mode_desc = "本地模式" if local_mode else "MCP模式"
+    mode_desc = "离线模式" if offline_mode else "在线模式"
     rca_mode = "ReactAgent异常分析" if use_react_agent else ("AIOps引擎" if use_aiops else "传统方法")
     
     logger.info(f"🚀 Enhanced计算分析开始")
@@ -64,14 +64,14 @@ async def enhanced_compute_plan_execute(
                 candidate_root_causes=candidate_root_causes,
                 problem_id=problem_id,
                 debug=debug,
-                local_mode=local_mode
+                offline_mode=offline_mode
             )
         
         elif use_aiops:
             # 传统AIOps引擎模式
             from src.aiops_engine.integration_adapter import AIOpsIntegrationAdapter
             
-            adapter = AIOpsIntegrationAdapter(debug=debug, local_mode=local_mode, problem_id=problem_id)
+            adapter = AIOpsIntegrationAdapter(debug=debug, offline_mode=offline_mode, problem_id=problem_id)
             analysis = await adapter.analyze(
                 time_range=time_range,
                 candidate_root_causes=candidate_root_causes,
@@ -103,7 +103,7 @@ async def enhanced_anomaly_based_rca(
     candidate_root_causes: List[str],
     problem_id: str = "unknown",
     debug: bool = False,
-    local_mode: bool = False
+    offline_mode: bool = False
 ) -> Any:
     """基于异常检测的智能RCA分析
     
@@ -117,7 +117,7 @@ async def enhanced_anomaly_based_rca(
         candidate_root_causes: 候选根因列表
         problem_id: 问题ID
         debug: 调试模式
-        local_mode: 本地模式
+        offline_mode: 离线模式
         
     Returns:
         分析结果
@@ -137,7 +137,7 @@ async def enhanced_anomaly_based_rca(
         logger.info("🔍 Step 1: 运行异常检测...")
         
         # 创建AIOps引擎仅用于数据收集和异常检测
-        aiops_engine = AIOpsRCAEngine(debug=debug, local_mode=local_mode, problem_id=problem_id)
+        aiops_engine = AIOpsRCAEngine(debug=debug, offline_mode=offline_mode, problem_id=problem_id)
         
         # 收集数据
         data_bundle = await aiops_engine.data_coordinator.collect_comprehensive_data(
@@ -190,7 +190,7 @@ async def enhanced_compute_plan_execute_legacy(
     problem_id: str = "unknown",
     use_aiops: bool = True,
     debug: bool = False,
-    local_mode: bool = False
+    offline_mode: bool = False
 ) -> Any:
     """Legacy接口，调用新的enhanced_compute_plan_execute"""
     return await enhanced_compute_plan_execute(
@@ -200,7 +200,7 @@ async def enhanced_compute_plan_execute_legacy(
         problem_id=problem_id,
         use_aiops=use_aiops,
         debug=debug,
-        local_mode=local_mode,
+        offline_mode=offline_mode,
         use_react_agent=True  # 默认使用新的ReactAgent模式
     )
 
@@ -223,7 +223,7 @@ if __name__ == "__main__":
                 problem_id="test_005",
                 use_react_agent=True,  # 使用新的基于异常的分析
                 debug=True,
-                local_mode=False
+                offline_mode=False
             )
             
             print(f"🎯 分析结果: {result.root_causes}")
