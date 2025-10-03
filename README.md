@@ -10,21 +10,41 @@ An intelligent AIOps system for automated root cause analysis using LangChain an
 
 ## Quick Start
 
+### Environment Variables
+
+The system uses standard Alibaba Cloud SDK environment variables:
+
+- `OPENAI_API_KEY` - OpenAI API key for LLM
+- `OPENAI_BASE_URL` - API endpoint
+- `ALIBABA_CLOUD_ACCESS_KEY_ID` - Alibaba Cloud access key ID
+- `ALIBABA_CLOUD_ACCESS_KEY_SECRET` - Alibaba Cloud access key secret
+- `ALIBABA_CLOUD_ROLE_ARN` - RAM role ARN for AssumeRole (see: https://developer.aliyun.com/article/1679516)
+- `ALIBABA_CLOUD_ROLE_SESSION_NAME` - Session name for AssumeRole
+
+These are read by the Alibaba Cloud SDK via `alibabacloud_credentials.utils.auth_util`.
+
+```bash
+# Configure LLM
+export OPENAI_API_KEY="your-api-key"
+export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+# Configure Alibaba Cloud credentials
+export ALIBABA_CLOUD_ACCESS_KEY_ID="your-access-key-id"
+export ALIBABA_CLOUD_ACCESS_KEY_SECRET="your-access-key-secret"
+# If you registered _before_ Mon 22 Sep 2025:
+export ALIBABA_CLOUD_ROLE_ARN="acs:ram::1672753017899339:role/tianchi-user-a"
+# If you registered _after_  Mon 22 Sep 2025:
+# export ALIBABA_CLOUD_ROLE_ARN="acs:ram::1672753017899339:role/tianchi-user-1"
+export ALIBABA_CLOUD_ROLE_SESSION_NAME="my-sls-access"
+```
+
+### Setup and Run
+
 ```bash
 # Setup
 python3.11 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
-
-# Configure LLM
-export OPENAI_API_KEY="your-api-key"
-export OPENAI_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
-
-# Configure Alibaba Cloud credentials (see: https://developer.aliyun.com/article/1679516)
-export ALIBABA_CLOUD_ACCESS_KEY_ID="your-access-key-id"
-export ALIBABA_CLOUD_ACCESS_KEY_SECRET="your-access-key-secret"
-export ALIBABA_CLOUD_ROLE_ARN="acs:ram::account-id:role/role-name"
-export ALIBABA_CLOUD_ROLE_SESSION_NAME="session-name"  # optional
 
 # Run analysis on single problem with online mode
 python run_aiops_rca.py dataset/B榜题目.jsonl --single-problem 002
@@ -59,19 +79,6 @@ python run_aiops_rca.py dataset/B榜题目.jsonl --offline-mode
 python run_aiops_rca.py dataset/B榜题目.jsonl
 ```
 
-## Environment Variables
-
-The system uses standard Alibaba Cloud SDK environment variables:
-
-- `OPENAI_API_KEY` - OpenAI API key for LLM (required)
-- `OPENAI_BASE_URL` - API endpoint (default: DashScope compatible mode)
-- `ALIBABA_CLOUD_ACCESS_KEY_ID` - Alibaba Cloud access key ID (for online mode)
-- `ALIBABA_CLOUD_ACCESS_KEY_SECRET` - Alibaba Cloud access key secret (for online mode)
-- `ALIBABA_CLOUD_ROLE_ARN` - RAM role ARN for AssumeRole (optional)
-- `ALIBABA_CLOUD_ROLE_SESSION_NAME` - Session name for AssumeRole (optional)
-
-These are read by the Alibaba Cloud SDK via `alibabacloud_credentials.utils.auth_util`.
-
 ## Project Structure
 
 ```
@@ -97,4 +104,6 @@ Results are saved to:
 
 ## License
 
-Mozilla Public License 2.0 (MPL-2.0)
+This Source Code Form is subject to the terms of the Mozilla Public
+License, v. 2.0. If a copy of the MPL was not distributed with this
+file, You can obtain one at https://mozilla.org/MPL/2.0/.
