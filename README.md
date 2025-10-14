@@ -4,6 +4,9 @@ An intelligent AIOps system for automated root cause analysis using LangChain an
 
 ## Quick Start
 
+### Fetching Data
+Please refer to [数据获取文档](https://developer.aliyun.com/article/1674195) to fetch the input data.
+
 ### Environment Variables
 
 The system uses standard Alibaba Cloud SDK environment variables:
