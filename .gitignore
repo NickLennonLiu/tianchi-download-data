@@ -1,3 +1,4 @@
+.cursor/*
 results/
 nacos-data/
 *.jsonl
