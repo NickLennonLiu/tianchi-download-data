@@ -2,6 +2,12 @@
 
 An intelligent AIOps system for automated root cause analysis using LangChain and LLMs.
 
+## Features
+
+- **Dual Analysis Modes**: ReactAgent (AI-powered) or AIOps Engine (rule-based)
+- **Dual Data Sources**: Online (real-time SDK) or Offline (cached files)
+- **Observability**: Metrics, logs, and distributed traces analysis
+
 ## Quick Start
 
 ### Environment Variables

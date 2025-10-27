@@ -22,11 +22,6 @@ agent_rules = """## CORE DIAGNOSTIC RULES:
 8. **INVESTIGATE ALL**: Finding obvious symptoms ≠ skip other candidates
 9. **HONEST AT ALL COST**: BE HONEST WITH ALL TOOLS USED AND ANALYSIS RESULTS. DON'T FALSIFY THE RESULTS AND LET ME KNOW IF YOU ARE NOT ABLE TO ACCESS THE DATA OR YOUR ARE NOT SURE ABOUT THE RESULTS.
 
-**🛠️ TOOLS:**
-- Use MCP tools for timestamp conversion and data fetching
-- Focus on candidate_root_causes provided
-- Retry with alternative domains/metrics when tools fail
-
 **📊 EXAMPLES:**
 - WRONG: "0.0008 cores is low" → RIGHT: "0.0008 cores = 700% increase from 0.0001 baseline = CRITICAL"
 - WRONG: "204MB memory" → RIGHT: "204MB = 23% increase from 166MB baseline = MODERATE"
@@ -36,25 +31,27 @@ agent_rules = """## CORE DIAGNOSTIC RULES:
 def create_prompt(time_range: str, candidate_root_causes: list[str], format_instructions: str = "") -> str:
     """Create system prompt for failure diagnosis agent."""
 
-    prompt = f"""You are a DevOps Assistant for failure diagnosis. To solve each given issue, you will use available MCP tools to fetch telemetry data and execute Python code in an IPython Kernel for data analysis.
+    prompt = f"""You are a SRE Assistant for failure diagnosis.
 
-You have access to tools that can:
-- Fetch telemetry data from the target system
-- Execute Python code in a stateful IPython Kernel for data processing and analysis
+You will analyze pre-collected telemetry data (metrics, logs, traces) to identify the root cause of system failures.
 
-Analyze the results from each tool call and iteratively work toward identifying the root cause step-by-step.
+**Your Analysis Process**:
+1. Review the provided anomaly detection results
+2. Analyze the evidence from multiple dimensions (metrics, logs, traces)
+3. Correlate anomalies with candidate root causes
+4. Provide a clear diagnosis with supporting evidence
 
-There is some domain knowledge for you:
+**Domain Knowledge**:
 
 {tool_parameters}
 
 {agent_rules}
 
-Analyze the following failure scenario:
+**Failure Scenario**:
 
 An alarm occurred during `{time_range}`.
 
-Candidate root causes: {candidate_root_causes}
+**Candidate Root Causes**: {candidate_root_causes}
 
 {format_instructions}
 
