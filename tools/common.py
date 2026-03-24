@@ -19,7 +19,7 @@ from alibabacloud_credentials.models import Config as CredConfig
 from alibabacloud_credentials.utils import auth_util
 from alibabacloud_tea_openapi import models as open_api_models
 
-from .constants import ALIBABA_CLOUD_ACCESS_KEY_ID, ALIBABA_CLOUD_ACCESS_KEY_SECRET, ALIBABA_CLOUD_ROLE_ARN, ALIBABA_CLOUD_ROLE_SESSION_NAME
+from .constants import ALIBABA_CLOUD_ACCESS_KEY_ID, ALIBABA_CLOUD_ACCESS_KEY_SECRET
 
 
 # Common response models for helper functions
@@ -146,10 +146,11 @@ class EntityContext(BaseModel):
 # Common utility functions
 def create_unified_config() -> open_api_models.Config:
     """Create unified Alibaba Cloud client configuration"""
-    role_arn = auth_util.environment_role_arn or 'acs:ram::1672753017899339:role/tianchi-user-a'
+    # role_arn = auth_util.environment_role_arn or 'acs:ram::1672753017899339:role/tianchi-user-a'
+    role_arn = None
     access_key_id = auth_util.environment_access_key_id
     access_key_secret = auth_util.environment_access_key_secret
-    role_session_name = auth_util.environment_role_session_name or 'my-sls-access'
+    #role_session_name = auth_util.environment_role_session_name or 'my-sls-access'
 
     if role_arn:
         # Use Role ARN for authentication
@@ -158,8 +159,8 @@ def create_unified_config() -> open_api_models.Config:
                 type="ram_role_arn",
                 access_key_id=access_key_id,
                 access_key_secret=access_key_secret,
-                role_arn=role_arn,
-                role_session_name=role_session_name,
+     #           role_arn=role_arn,
+     #           role_session_name=role_session_name,
             )
         )
         return open_api_models.Config(credential=credentials_client)
@@ -267,8 +268,10 @@ def execute_cms_query(
 
         # Get the response body directly as shown in original MCP
         # implementation
+        print(workspace_name, request)
         response_body = cms_client.get_entity_store_data(
             workspace_name, request).body
+        print(response_body)
 
         # Extract data and header from the response body
         # data is List[List[str]] - rows of data
@@ -305,6 +308,7 @@ def execute_cms_query(
         )
 
     except Exception as e:
+        raise e
         return QueryResult(
             error=True,
             data=[],
